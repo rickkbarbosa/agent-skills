@@ -7,7 +7,7 @@ programmatic API for querying Graylog logs, designed to be called
 from Hermes tools, cron jobs, or interactive agent sessions.
 
 Usage (CLI):
-  python3 graylog.py logs --host my-eth-validator03-mainnet --minutes 30
+  python3 graylog.py logs --host my-server-name --minutes 30
   python3 graylog.py logs --host 10.0.0.50 --minutes 120 --app nginx --level error --csv
   python3 graylog.py logs -H myserver -m 60 --limit 500 --json
 
