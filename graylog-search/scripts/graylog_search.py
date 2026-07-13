@@ -2,6 +2,8 @@
 """
 graylog_search.py — Query Graylog API for host logs from the last X minutes.
 
+Python stdlib only. No external dependencies.
+
 Supports credential sources (in priority order):
   1. CLI arguments: --token / --username + --password
   2. Environment variables: GL_TOKEN / GL_USERNAME + GL_PASSWORD, GL_URL
@@ -16,36 +18,25 @@ Usage:
   python3 graylog_search.py --token $GL_TOKEN -g https://graylog.example.com -H myserver -m 15 --json
   python3 graylog_search.py --host 10.0.0.50 --minutes 120 --app nginx --level error --limit 500
 
-Author:  Ricardo Barbosa (original)
-Version: 0.3 — Hermes Skill Edition
+Author:  Rickk Barbosa
+Version: 2.0.0 — Python stdlib edition
 """
 
 import argparse
+import base64
 import csv
 import json
 import os
 import re
-import sys
 import ssl
+import sys
+import subprocess
+import shutil
+import urllib.request
+import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
-
-try:
-    import requests
-except ImportError:
-    print("FATAL: 'requests' library required. Install with: pip install requests", file=sys.stderr)
-    sys.exit(2)
-
-try:
-    from requests.auth import HTTPBasicAuth
-except ImportError:
-    HTTPBasicAuth = None
-
-try:
-    from tabulate import tabulate
-    HAS_TABULATE = True
-except ImportError:
-    HAS_TABULATE = False
+from io import StringIO
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -79,7 +70,6 @@ def _parse_env_file(path: str) -> dict:
         m = re.match(r'^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$', line)
         if m:
             key, val = m.group(1), m.group(2)
-            # Strip quotes if present
             if len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'"):
                 val = val[1:-1]
             env[key] = val
@@ -90,7 +80,6 @@ def _resolve_env_file(args_env_file: str | None) -> dict:
     """Try to load env from user-supplied path or auto-detect locations."""
     if args_env_file:
         return _parse_env_file(args_env_file)
-    # Auto-detect: check env var hint, then well-known paths
     for hint in ENV_FILE_HINTS:
         path = os.environ.get(hint) or hint
         if path and Path(path).is_file():
@@ -99,15 +88,7 @@ def _resolve_env_file(args_env_file: str | None) -> dict:
 
 
 def _resolve_vault(item: str = "graylog", field: str | None = None) -> str | None:
-    """Try vault-resolver for on-demand credential resolution (optional).
-
-    Only works if ``vault-resolver`` CLI is installed (Hermes/Vaultwarden
-    integration).  The resolver path can be configured via ``VAULT_RESOLVER``
-    env var; falls back to ``vault-resolver`` on ``$PATH``.  Silently returns
-    ``None`` when unavailable — no error.
-    """
-    import shutil  # noqa: F811
-    import subprocess  # noqa: F811
+    """Try vault-resolver for on-demand credential resolution (optional)."""
     resolver = os.environ.get("VAULT_RESOLVER") or shutil.which("vault-resolver")
     if not resolver:
         return None
@@ -142,14 +123,14 @@ def _resolve_credentials(args) -> tuple[str, str, str | None, str | None]:
     if not url:
         url = _resolve_vault("graylog", "url")
     if not url:
-        url = "http://localhost:9000"  # final fallback
+        url = "http://localhost:9000"
 
     # --- Token (Token Auth) ---
     token = args.token
     if not token:
         token = os_env.get(ENV_VAR_MAP["token"]) or env.get(ENV_VAR_MAP["token"])
     if not token:
-        token = _resolve_vault("graylog", "token")
+        token = _resolve_vault("graylog", "password")
 
     # --- Username + Password (Basic Auth) ---
     username = args.username or None
@@ -159,7 +140,6 @@ def _resolve_credentials(args) -> tuple[str, str, str | None, str | None]:
     if not password:
         password = os_env.get(ENV_VAR_MAP["password"]) or env.get(ENV_VAR_MAP["password"])
     if not username or not password:
-        # Fallback: vault item "graylog" can hold password + field username
         if not username:
             vault_user = _resolve_vault("graylog", "username")
             if vault_user:
@@ -186,7 +166,6 @@ def build_query(value: str) -> str:
 def format_timestamp(ts: str) -> str:
     """Normalize ISO-8601 timestamp to YYYY-MM-DD HH:MM:SS."""
     try:
-        # Handle Z suffix, +00:00, and other ISO variants
         cleaned = ts.replace("Z", "+00:00") if ts.endswith("Z") else ts
         dt = datetime.fromisoformat(cleaned)
         return dt.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
@@ -194,7 +173,48 @@ def format_timestamp(ts: str) -> str:
         return ts
 
 
-def fetch_logs(base_url: str, auth, query: str, minutes: int, limit: int):
+def _make_request(url: str, headers: dict, params: dict) -> dict:
+    """HTTP GET with stdlib urllib, returns parsed JSON."""
+    query_string = "&".join(f"{k}={urllib.request.quote(str(v))}" for k, v in params.items())
+    full_url = f"{url}?{query_string}"
+
+    ssl_ctx = ssl.create_default_context()
+    ssl_ctx.check_hostname = False
+    ssl_ctx.verify_mode = ssl.CERT_NONE
+
+    req = urllib.request.Request(full_url, headers=headers, method="GET")
+    try:
+        with urllib.request.urlopen(req, context=ssl_ctx, timeout=30) as resp:
+            body = resp.read().decode("utf-8")
+            return json.loads(body)
+    except urllib.error.HTTPError as e:
+        print(f"Error {e.code} from Graylog API.", file=sys.stderr)
+        try:
+            detail = json.loads(e.read().decode("utf-8"))
+            print("Details:", json.dumps(detail, indent=2), file=sys.stderr)
+        except Exception:
+            print("Response:", e.reason[:500] if e.reason else "", file=sys.stderr)
+        sys.exit(1)
+    except urllib.error.URLError as e:
+        print(f"Connection error: {e.reason}", file=sys.stderr)
+        sys.exit(1)
+
+
+def _build_auth_header(auth) -> dict:
+    """Build Authorization header from an auth tuple or token."""
+    headers = {"Accept": "application/json", "X-Requested-By": "cli"}
+    if auth:
+        if isinstance(auth, tuple) and len(auth) == 2:
+            # (token_value, "token") or (username, password)
+            if auth[1] == "token":
+                headers["Authorization"] = f"Basic {base64.b64encode(f'{auth[0]}:token'.encode()).decode()}"
+            else:
+                raw = base64.b64encode(f"{auth[0]}:{auth[1]}".encode()).decode()
+                headers["Authorization"] = f"Basic {raw}"
+    return headers
+
+
+def fetch_logs(base_url: str, auth, query: str, minutes: int, limit: int) -> dict:
     """Call Graylog REST API /search/universal/relative."""
     url = f"{base_url.rstrip('/')}/api/search/universal/relative"
     params = {
@@ -202,21 +222,8 @@ def fetch_logs(base_url: str, auth, query: str, minutes: int, limit: int):
         "range": str(minutes * 60),
         "limit": str(limit),
     }
-    headers = {"Accept": "application/json", "X-Requested-By": "cli"}
-
-    resp = requests.get(
-        url, params=params, auth=auth, headers=headers,
-        verify=False, timeout=30,
-    )
-    if resp.status_code != 200:
-        print(f"Error {resp.status_code} from Graylog API.", file=sys.stderr)
-        try:
-            detail = resp.json()
-            print("Details:", json.dumps(detail, indent=2), file=sys.stderr)
-        except Exception:
-            print("Response:", resp.text[:500], file=sys.stderr)
-        sys.exit(1)
-    return resp.json()
+    headers = _build_auth_header(auth)
+    return _make_request(url, headers, params)
 
 
 def process_logs(data: dict, fields=None, app_filter=None, level_filter=None):
@@ -245,19 +252,52 @@ def process_logs(data: dict, fields=None, app_filter=None, level_filter=None):
 # ---------------------------------------------------------------------------
 
 
+def _column_widths(rows, headers):
+    """Calculate max width per column."""
+    widths = [len(h) for h in headers]
+    for row in rows:
+        for i, val in enumerate(row):
+            widths[i] = max(widths[i], len(str(val)))
+    return widths
+
+
+def _table_row(values, widths):
+    """Format a single table row with padding."""
+    return "| " + " | ".join(str(v).ljust(w) for v, w in zip(values, widths)) + " |"
+
+
+def _table_separator(widths):
+    """Format a separator line."""
+    return "+-" + "-+-".join("-" * w for w in widths) + "-+"
+
+
 def print_table(rows, fields=None):
-    """Print rows as a formatted table."""
+    """Print rows as a formatted table (stdlib-only)."""
     if fields is None:
         fields = DEFAULT_FIELDS
-    if HAS_TABULATE:
-        print(tabulate(rows, headers=fields, tablefmt="pretty"))
-    else:
-        header = " | ".join(fields)
-        sep = "-" * min(len(header), 80)
-        print(header)
-        print(sep)
-        for row in rows:
-            print(" | ".join(str(v) for v in row))
+    if not rows:
+        print("(no results)")
+        return
+    widths = _column_widths(rows, fields)
+    sep = _table_separator(widths)
+    print(sep)
+    print(_table_row(fields, widths))
+    print(sep)
+    for row in rows:
+        print(_table_row(row, widths))
+    print(sep)
+
+
+def format_table_string(rows, fields=None) -> str:
+    """Return a string table (for programmatic use)."""
+    buf = StringIO()
+    stdout_orig = sys.stdout
+    sys.stdout = buf
+    try:
+        print_table(rows, fields)
+    finally:
+        sys.stdout = stdout_orig
+    return buf.getvalue()
 
 
 def export_csv(rows, fields=None, csv_file=None):
@@ -276,6 +316,17 @@ def export_csv(rows, fields=None, csv_file=None):
         writer.writerows(rows)
 
 
+def format_csv_string(rows, fields=None) -> str:
+    """Return CSV string (for programmatic use)."""
+    if fields is None:
+        fields = DEFAULT_FIELDS
+    buf = StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(fields)
+    writer.writerows(rows)
+    return buf.getvalue()
+
+
 def export_json(rows, fields=None, json_file=None):
     """Write rows as JSON array to file or stdout."""
     if fields is None:
@@ -287,6 +338,14 @@ def export_json(rows, fields=None, json_file=None):
         print(f"[+] Saved {len(rows)} results to {json_file}")
     else:
         print(json.dumps(data, indent=2, ensure_ascii=False))
+
+
+def format_json_string(rows, fields=None) -> str:
+    """Return JSON string (for programmatic use)."""
+    if fields is None:
+        fields = DEFAULT_FIELDS
+    data = [{fields[i]: row[i] for i in range(len(fields))} for row in rows]
+    return json.dumps(data, indent=2, ensure_ascii=False)
 
 
 # ---------------------------------------------------------------------------
@@ -360,8 +419,8 @@ def main():
             "or add item 'graylog' in Vaultwarden"
         )
 
-    # Build auth
-    auth = HTTPBasicAuth(token, "token") if token else HTTPBasicAuth(username, password)
+    # Build auth tuple: (value, type) where type is "token" or the password
+    auth = (token, "token") if token else (username, password)
 
     # Build query and filters
     query = build_query(args.host)

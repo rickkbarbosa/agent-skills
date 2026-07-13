@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 720" width="820" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8f9fa"/>
+      <stop offset="100%" stop-color="#e9ecef"/>
+    </linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a237e"/>
+      <stop offset="100%" stop-color="#283593"/>
+    </linearGradient>
+    <linearGradient id="box-cli" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3f2fd"/>
+      <stop offset="100%" stop-color="#bbdefb"/>
+    </linearGradient>
+    <linearGradient id="box-api" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fce4ec"/>
+      <stop offset="100%" stop-color="#f8bbd0"/>
+    </linearGradient>
+    <linearGradient id="box-output" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f5e9"/>
+      <stop offset="100%" stop-color="#c8e6c9"/>
+    </linearGradient>
+    <linearGradient id="box-auth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff3e0"/>
+      <stop offset="100%" stop-color="#ffe0b2"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="820" height="720" rx="12" fill="url(#bg)"/>
+
+  <!-- Title bar -->
+  <rect x="0" y="0" width="820" height="56" rx="12" fill="url(#header)"/>
+  <rect x="0" y="40" width="820" height="16" fill="url(#header)"/>
+  <text x="410" y="38" text-anchor="middle" fill="white" font-family="monospace" font-size="22" font-weight="bold">graylog-search — Architecture</text>
+
+  <!-- CLI Box -->
+  <rect x="60" y="85" width="300" height="100" rx="10" fill="url(#box-cli)" filter="url(#shadow)"/>
+  <text x="210" y="112" text-anchor="middle" fill="#1565c0" font-family="monospace" font-size="14" font-weight="bold">Standalone CLI</text>
+  <text x="210" y="132" text-anchor="middle" fill="#1565c0" font-family="monospace" font-size="11">graylog_search.py</text>
+  <text x="210" y="152" text-anchor="middle" fill="#1565c0" font-family="monospace" font-size="11">argparse + urllib.request</text>
+  <text x="210" y="172" text-anchor="middle" fill="#1565c0" font-family="monospace" font-size="11">Python stdlib only</text>
+
+  <!-- Hermes API Box -->
+  <rect x="460" y="85" width="300" height="100" rx="10" fill="url(#box-cli)" filter="url(#shadow)"/>
+  <text x="610" y="112" text-anchor="middle" fill="#1565c0" font-family="monospace" font-size="14" font-weight="bold">Hermes Wrapper</text>
+  <text x="610" y="132" text-anchor="middle" fill="#1565c0" font-family="monospace" font-size="11">graylog.py</text>
+  <text x="610" y="152" text-anchor="middle" fill="#1565c0" font-family="monospace" font-size="11">GraylogClient class</text>
+  <text x="610" y="172" text-anchor="middle" fill="#1565c0" font-family="monospace" font-size="11">Vaultwarden integration</text>
+
+  <!-- Arrow CLI → Auth -->
+  <line x1="210" y1="185" x2="210" y2="225" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <!-- Arrow API → Auth -->
+  <line x1="610" y1="185" x2="610" y2="225" stroke="#1565c0" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Auth Chain Box -->
+  <rect x="160" y="228" width="500" height="90" rx="10" fill="url(#box-auth)" filter="url(#shadow)"/>
+  <text x="410" y="255" text-anchor="middle" fill="#e65100" font-family="monospace" font-size="14" font-weight="bold">Credential Resolution Chain</text>
+  <text x="410" y="275" text-anchor="middle" fill="#e65100" font-family="monospace" font-size="11">CLI args  →  env vars  →  .env file  →  Vaultwarden</text>
+  <text x="410" y="295" text-anchor="middle" fill="#e65100" font-family="monospace" font-size="11">--token / --username    GL_TOKEN / GL_URL    .env / graylog.env    vault-resolver</text>
+
+  <!-- Arrow Auth → Request -->
+  <line x1="410" y1="318" x2="410" y2="360" stroke="#e65100" stroke-width="2"/>
+
+  <!-- Arrow down center -->
+  <line x1="410" y1="360" x2="410" y2="395" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Graylog API Box -->
+  <rect x="160" y="398" width="500" height="110" rx="10" fill="url(#box-api)" filter="url(#shadow)"/>
+  <text x="410" y="425" text-anchor="middle" fill="#c62828" font-family="monospace" font-size="14" font-weight="bold">Graylog REST API</text>
+  <text x="410" y="445" text-anchor="middle" fill="#c62828" font-family="monospace" font-size="11">GET /api/search/universal/relative</text>
+  <text x="410" y="465" text-anchor="middle" fill="#c62828" font-family="monospace" font-size="11">?query=(source:"host" OR message:"host")</text>
+  <text x="410" y="485" text-anchor="middle" fill="#c62828" font-family="monospace" font-size="11">&amp;range=1800&amp;limit=200</text>
+
+  <!-- Arrow API → Parse -->
+  <line x1="410" y1="508" x2="410" y2="545" stroke="#c62828" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <!-- Output Box -->
+  <rect x="110" y="548" width="600" height="70" rx="10" fill="url(#box-output)" filter="url(#shadow)"/>
+  <text x="410" y="574" text-anchor="middle" fill="#2e7d32" font-family="monospace" font-size="14" font-weight="bold">Output Formats</text>
+  <text x="410" y="598" text-anchor="middle" fill="#2e7d32" font-family="monospace" font-size="11">Pretty Table (default)  |  CSV (--csv)  |  JSON (--json)</text>
+
+  <!-- Down arrow markers -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1565c0"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#c62828"/>
+    </marker>
+  </defs>
+
+  <!-- Legend -->
+  <rect x="60" y="640" width="700" height="60" rx="8" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+  <text x="80" y="660" fill="#666" font-family="monospace" font-size="11" font-weight="bold">Legend:</text>
+  <rect x="140" y="648" width="14" height="14" rx="3" fill="url(#box-cli)"/>
+  <text x="160" y="660" fill="#333" font-family="monospace" font-size="11">Script layer</text>
+  <rect x="260" y="648" width="14" height="14" rx="3" fill="url(#box-auth)"/>
+  <text x="280" y="660" fill="#333" font-family="monospace" font-size="11">Auth layer</text>
+  <rect x="370" y="648" width="14" height="14" rx="3" fill="url(#box-api)"/>
+  <text x="390" y="660" fill="#333" font-family="monospace" font-size="11">API layer</text>
+  <rect x="470" y="648" width="14" height="14" rx="3" fill="url(#box-output)"/>
+  <text x="490" y="660" fill="#333" font-family="monospace" font-size="11">Output layer</text>
+  <text x="600" y="660" fill="#666" font-family="monospace" font-size="11">v2.0.0</text>
+</svg>

@@ -1,7 +1,7 @@
 ---
 name: graylog-search
 description: "Query Graylog SIEM for host logs by hostname or IP, with flexible credential sources and multiple output formats (table/CSV/JSON). Use when you need to investigate recent log activity on any monitored host."
-version: 1.0.0
+version: 2.0.0
 author: Rickk Barbosa
 license: MIT
 platforms: [linux, darwin]
@@ -20,9 +20,10 @@ metadata:
   openclaw:
     os: [linux, darwin]
     requires:
-      bins: [python3, pip]
+      bins: [python3]
+      optional_bins: []
     install:
-      pip: "requests"
+      pip: null
 required_environment_variables:
   - name: GL_URL
     prompt: "Graylog server URL"
@@ -40,6 +41,8 @@ Query Graylog logs by hostname or IP for the last N minutes. Supports
 multiple credential sources (CLI flags / env vars / `.env` file / Vaultwarden),
 output formats (table / CSV / JSON), and optional filters (application_name,
 loglevel).
+
+**Python stdlib only** — zero external dependencies.
 
 ## When to use this skill
 
@@ -69,26 +72,25 @@ loglevel).
 
 ```
 graylog-search/
-├── SKILL.md                     ← This file (skill specification)
+├── SKILL.md                     ← Skill specification
+├── README.md                    ← Public documentation
+├── .gitignore                   ← Secrets, Python, OS artifacts
 ├── .env.example                 ← Template for local credential setup
+├── release.json                 ← Publication metadata
 ├── scripts/
-│   ├── graylog_search.py        ← Standalone CLI (zero Hermes dependency)
-│   └── graylog.py               ← Hermes wrapper with programmatic API
+│   ├── graylog_search.py        ← Standalone CLI (Python stdlib)
+│   └── graylog.py               ← Hermes wrapper + Python API
+├── docs/
+│   └── diagrama.svg             ← Architecture diagram
+├── examples/
+│   └── usage-basic.sh           ← Basic usage examples
 └── references/
     └── guide.md                 ← Extended usage guide and examples
 ```
 
 ## Quick Start
 
-### 1. Install dependencies
-
-```bash
-pip install requests
-# Optional: prettier tables
-pip install tabulate
-```
-
-### 2. Setup credentials
+### 1. Setup credentials
 
 **Option A — CLI arguments (quickest):**
 
@@ -111,12 +113,12 @@ python3 scripts/graylog_search.py --host myserver --minutes 30
 **Option C — `.env` file:**
 
 ```bash
-cp .env.example graylog.env
-# Edit graylog.env with your GL_URL and GL_TOKEN
+cp .env.example .env
+# Edit .env with your GL_URL and GL_TOKEN
 python3 scripts/graylog_search.py --host myserver --minutes 30
 ```
 
-### 3. Run a search
+### 2. Run a search
 
 ```bash
 # Basic — last 30 minutes
@@ -153,8 +155,8 @@ Both scripts resolve credentials in this priority (first match wins):
 
 ### `scripts/graylog_search.py` — Standalone CLI
 
-Zero Hermes dependencies. Pure CLI with argparse. Use this when you just
-want to query Graylog from a shell, cron, or any script.
+Zero external dependencies. Python stdlib only. Pure CLI with argparse.
+Use this when you just want to query Graylog from a shell, cron, or any script.
 
 ```bash
 python3 scripts/graylog_search.py --host <hostname|IP> --minutes <N> [options]
@@ -185,10 +187,10 @@ Output:
 ### `scripts/graylog.py` — Hermes / Python API
 
 Provides `GraylogClient` for programmatic use within Hermes Agent or
-any Python code.  Auto-resolves credentials from Vaultwarden first.
+any Python code. Auto-resolves credentials from Vaultwarden first.
 
 ```python
-from scripts.graylog import GraylogClient
+from graylog import GraylogClient
 
 # Auto-resolves creds from env / .env / vault
 client = GraylogClient()
@@ -212,23 +214,72 @@ The token will be resolved automatically — no CLI flags or env vars needed.
 
 ## Dependencies
 
-| Dependency | Required | Install |
-|-----------|----------|---------|
-| Python 3 | Yes | System |
-| `requests` | Yes | `pip install requests` |
-| `tabulate` | No (recommended) | `pip install tabulate` |
-| `vault-resolver` | No (Hermes only) | Part of Hermes Agent setup |
+| Dependency  | Required | Notes                          |
+|-------------|----------|--------------------------------|
+| Python 3    | Yes      | System                         |
+| `vault-resolver` | No  | For Vaultwarden integration    |
+
+**Zero pip packages.** All HTTP, JSON, CSV, and table formatting use Python stdlib.
+
+## Credential pitfalls
+
+### Vault-item naming: use `graylog/password`, not `graylog/token`
+
+The Vaultwarden item stores the access token in `login.password`,
+**not** in a custom field. Both scripts send `{"ids": ["graylog/password"]}`
+to vault-resolver.
+
+**Right:** `_resolve_vault("graylog", "password")` → `graylog/password` → ✅
+**Wrong:** `_resolve_vault("graylog", "token")` → `graylog/token` → ❌
+
+### Custom field `url` for the server address
+
+The Graylog base URL is stored as a **custom field** named `url` on the same
+vault item: `_resolve_vault("graylog", "url")` → `graylog/url`.
+
+If `graylog/url` returns an error, supply the URL via `--graylog-url` flag or
+`GL_URL` env var.
 
 ## Security
 
 - **Credentials** are resolved on-demand — never stored in logs, never written
-  to disk outside of `/dev/shm/hermes-env/` (when using Hermes+Vaultwarden).
+  to disk outside of ephemeral memory.
 - `.env` files should be `.gitignore`d and never committed to version control.
 - HTTPS requests to Graylog use `verify=False` by default (self-signed certs
   are common in internal Graylog deployments). Override by editing the
-  `fetch_logs()` call or setting an env var.
+  `_make_request()` call or setting an env var.
 - The vault-resolver integration is **optional** — the skill works fully with
   CLI arguments, env vars, or `.env` files alone.
+
+## Multi-platform
+
+### Hermes Agent
+
+```bash
+# Load the skill
+hermes skills load graylog-search
+
+# Use via conversation
+"Check Graylog logs for validator03 in the last hour"
+```
+
+### OpenClaw / mcporter
+
+```bash
+# Via mcporter
+mcporter run graylog-search --host myserver --minutes 30
+
+# Or direct CLI
+python3 scripts/graylog_search.py --host myserver --minutes 30
+```
+
+### Standalone (any platform)
+
+```bash
+python3 scripts/graylog_search.py --host myserver --minutes 30 \
+  --graylog-url https://graylog.example.com \
+  --token "your-token"
+```
 
 ## Hermes Agent Integration
 
@@ -252,19 +303,10 @@ hermes cron create \
   --prompt "Query Graylog for errors on all production hosts in the last 24h. Summarize any critical patterns."
 ```
 
-## Publishing / Exporting
-
-To publish this skill:
-
-1. Remove any `.env` files and hardcoded paths
-2. Keep `.env.example` as documentation
-3. The vault item name ("graylog") is configurable via
-   `GraylogClient(vault_item=...)` or the `VAULT_RESOLVER` env var
-4. All paths are relative within the skill directory
-5. The `graylog_search.py` script is fully standalone (only requires `requests`)
-
 ## Changelog
 
+- **2.0.0** — Refactored to Python stdlib (zero pip dependencies),
+  improved table formatting, cleaner architecture.
 - **1.0.0** — Initial public release: refactored credential resolution,
   removed hardcoded paths, added `metadata.openclaw`, publication-ready docs.
 

@@ -1,13 +1,13 @@
 {
   "slug": "graylog-search",
   "displayName": "graylog-search",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Rickk Barbosa",
   "license": "MIT",
   "platforms": ["linux", "darwin"],
   "sourceDir": ".",
   "packageFile": "graylog-search.skill",
-  "shortDescription": "Query Graylog SIEM logs by hostname or IP with flexible credential sources and multiple output formats.",
+  "shortDescription": "Query Graylog SIEM logs by hostname or IP — Python stdlib, zero external deps, flexible credential sources, multiple output formats.",
   "tags": ["graylog", "siem", "logs", "observability", "devops", "security"],
-  "changelog": "Initial public release — dual-platform (Hermes + OpenClaw), refactored credential resolution, removed hardcoded paths, publication-ready documentation and packaging."
+  "changelog": "v2.0.0 — Refactored to Python stdlib (zero pip dependencies), improved table formatting, cleaner architecture. v1.0.0 — Initial public release."
 }

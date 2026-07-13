@@ -9,13 +9,22 @@ for logs matching a hostname or IP within a recent time window.
 ## How It Works
 
 ```
-User query → graylog.py (vault-resolver → creds) → Graylog REST API
-                                                    /api/search/universal/relative
-                                                    ?query=(source:"host" OR message:"host")
-                                                    &range=1800 (30min in seconds)
-                                                    &limit=200
-                                                    ↓
-                         Formatted output: table | CSV | JSON | inline summary
+User / Agent
+    │
+    ▼
+graylog_search.py / graylog.py
+    │
+    ├── Credential resolution: CLI → env → .env → Vaultwarden
+    │
+    ▼
+Graylog REST API
+  /api/search/universal/relative
+  ?query=(source:"host" OR message:"host")
+  &range=1800 (30min in seconds)
+  &limit=200
+    │
+    ▼
+Formatted output: table | CSV | JSON
 ```
 
 ## Credential Resolution Order
@@ -46,46 +55,71 @@ Optionally, for Basic Auth fallback, add custom fields `username` and `password`
 ## Filters
 
 ### application_name (--app)
+
 Filter by which application emitted the log. Common values:
-- `nginx`, `httpd`, `apache` — web servers
-- `sshd`, `systemd` — system services
-- `geth`, `lighthouse` — ethereum consensus clients
-- `docker`, `containerd` — container runtimes
+
+| Application    | Description                          |
+|----------------|--------------------------------------|
+| `nginx`        | Web server                           |
+| `httpd`        | Apache web server                    |
+| `sshd`         | SSH daemon                           |
+| `systemd`      | System services                      |
+| `consensus`    | Ethereum consensus client (Lighthouse) |
+| `geth`         | Ethereum execution client            |
+| `docker`       | Container runtime                    |
 
 Comma-separated multiple values: `--app nginx,httpd`
 
 ### loglevel (--level)
-Filter by log severity level. Common Graylog levels:
-- `error`, `err` — Errors
-- `warning`, `warn` — Warnings
-- `info` — Informational
-- `debug` — Debug
 
-Comma-separated: `--level error,warning`
+Filter by log severity. Graylog uses numeric levels (0–7):
+
+| Level | Numeric | Description      |
+|-------|---------|------------------|
+| EMERG | 0       | System unusable  |
+| ALERT | 1       | Immediate action |
+| CRIT  | 2       | Critical         |
+| ERROR | 3       | Error            |
+| WARN  | 4       | Warning          |
+| NOTICE| 5       | Normal but significant |
+| INFO  | 6       | Informational    |
+| DEBUG | 7       | Debug            |
+
+Filter examples: `--level 3` (errors only), `--level 3,4` (errors + warnings),
+`--level error,warning` (case-insensitive fallback).
 
 ## Output Formats
 
 ### Table (default)
+
 ```
 +---------------------+---------------------------+--------------------+-------+----------+
 | timestamp           | source                    | application_name   | level | message  |
 +---------------------+---------------------------+--------------------+-------+----------+
-| 2025-10-06 14:23:01 | myserver | nginx              | error | ...      |
+| 2025-10-06 14:23:01 | myserver                  | nginx              | 3     | ...      |
 +---------------------+---------------------------+--------------------+-------+----------+
 ```
 
 ### CSV (--csv)
-Useful for importing into spreadsheets or further processing.
+
+For importing into spreadsheets or further processing.
+
+```
+timestamp,source,application_name,level,message
+2025-10-06 14:23:01,myserver,nginx,3,connection refused...
+```
 
 ### JSON (--json)
+
 Structured output for programmatic consumption:
+
 ```json
 [
   {
     "timestamp": "2025-10-06 14:23:01",
     "source": "myserver",
     "application_name": "nginx",
-    "level": "error",
+    "level": "3",
     "message": "connection refused ..."
   }
 ]
@@ -94,43 +128,48 @@ Structured output for programmatic consumption:
 ## Common Use Cases
 
 ### Investigate a host alert
-```
+
+```bash
 # Check last 30 minutes for errors on a host
-python3 graylog_search.py --host myserver --minutes 30 --level error
+python3 scripts/graylog_search.py --host myserver --minutes 30 --level 3
 
 # Longer window with more results
-python3 graylog_search.py --host myserver --minutes 120 --limit 1000
+python3 scripts/graylog_search.py --host myserver --minutes 120 --limit 1000
 ```
 
 ### Compare across hosts
-```
+
+```bash
 # Run sequentially and diff the JSON outputs
-python3 graylog_search.py -H host-a -m 60 --json > host-a.json
-python3 graylog_search.py -H host-b -m 60 --json > host-b.json
+python3 scripts/graylog_search.py -H host-a -m 60 --json > host-a.json
+python3 scripts/graylog_search.py -H host-b -m 60 --json > host-b.json
+diff <(jq '.[].message' host-a.json) <(jq '.[].message' host-b.json)
 ```
 
 ### Application-specific troubleshooting
-```
+
+```bash
 # Only nginx logs from a host
-python3 graylog_search.py -H host-web-01 -m 30 --app nginx
+python3 scripts/graylog_search.py -H host-web-01 -m 30 --app nginx
 
 # Only errors from any source
-python3 graylog_search.py -H 10.0.0.50 -m 60 --level error --csv
+python3 scripts/graylog_search.py -H 10.0.0.50 -m 60 --level 3 --csv
 ```
 
 ### Export for analysis
-```
+
+```bash
 # Save to CSV for spreadsheet
-python3 graylog_search.py -H validator03 -m 120 --csv validator03-logs.csv
+python3 scripts/graylog_search.py -H validator03 -m 120 --csv validator03-logs.csv
 
 # Save to JSON for further processing
-python3 graylog_search.py -H validator03 -m 120 --json validator03-logs.json
+python3 scripts/graylog_search.py -H validator03 -m 120 --json validator03-logs.json
 ```
 
 ## Programmatic Use (from Hermes)
 
 ```python
-from scripts.graylog import GraylogClient
+from graylog import GraylogClient
 
 client = GraylogClient()
 
@@ -143,7 +182,7 @@ rows = client.search(
     minutes=60,
     limit=500,
     app_filter=["nginx", "sshd"],
-    level_filter=["error", "warning"],
+    level_filter=["3", "4"],
 )
 
 # Format output
@@ -171,42 +210,61 @@ hermes cron create \
 
 ## Security Notes
 
-- The `verify=False` flag is set on HTTPS requests (internal Graylog instances
-  commonly use self-signed certificates). For production environments with valid
-  TLS, you can change this to `verify=True`.
+- The `verify=False` SSL context is used for HTTPS requests (internal Graylog
+  instances commonly use self-signed certificates). For production environments
+  with valid TLS, edit `_make_request()` to use `ssl.create_default_context()`.
 - Credentials are never written to logs or disk.
 - When using vault-resolver, tokens are held in memory only for the duration
   of the API call and then discarded.
 - The `.env` file approach is intended for local/development use only.
-  In production environments, prefer CLI flags, dedicated secrets manager, or
-  env vars set by your orchestration layer.
+  In production environments, prefer CLI flags or env vars set by your
+  orchestration layer.
 
 ## Dependencies
 
-| Package | Required | Notes |
-|---------|----------|-------|
-| `requests` | Yes | HTTP client for Graylog API |
-| `tabulate` | No | Prettier table formatting (recommended) |
-| `vault-resolver` | No | For on-demand vault credential resolution in Hermes |
+| Component    | Required | Notes                              |
+|--------------|----------|------------------------------------|
+| Python 3.8+  | Yes      | Tested on 3.10–3.13                |
+| `vault-resolver` | No   | For Vaultwarden integration        |
 
-Install: `pip install requests tabulate`
+**Zero pip packages.** All HTTP, JSON, CSV, and table formatting use Python
+stdlib (`urllib.request`, `json`, `csv`, `argparse`, `base64`).
 
 ## Troubleshooting
 
 ### "No credentials found"
-- Check if Vaultwarden has item `graylog` with password + field `url`
-- Check if `GL_URL` and `GL_TOKEN` are set in env or .env file
-- Run with explicit `--token` and `--graylog-url` to isolate the issue
+
+- Set `GL_URL` and `GL_TOKEN` env vars
+- Pass `--graylog-url` and `--token` as CLI args
+- Create Vaultwarden item `graylog` with password + url field
+- Check if `.env` file exists and contains the vars
 
 ### "Error 401" from Graylog
-- Token expired or invalid. Generate a new token in Graylog UI.
-- For Basic Auth, verify username/password are correct.
+
+Token expired or invalid. Generate a new token in Graylog UI:
+- System → Users → your-user → Tokens → Create new token
 
 ### "Error 403" from Graylog
-- The token/user doesn't have search permissions.
-- Check user roles in Graylog: need at least "Reader" role.
+
+The token/user doesn't have search permissions:
+- Check user roles in Graylog: needs at least "Reader" role
+
+### Connection refused / timeout
+
+- Verify Graylog URL is correct and reachable
+- Check if Graylog is running
+- Check firewall rules
+
+### "No logs found"
+
+- Verify hostname matches exactly (case-sensitive in Graylog)
+- Increase `--minutes` window
+- Remove `--app` or `--level` filters to broaden search
+- Increase `--limit` (default 200)
 
 ### Slow queries
+
 - Reduce `--minutes` window
 - Add `--app` or `--level` filters to narrow results
-- Reduce `--limit` (default 200, max practical ~5000)
+- Reduce `--limit` (max practical ~5000)
+- Check Graylog server load / index health
