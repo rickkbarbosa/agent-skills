@@ -1,0 +1,15 @@
+{
+  "slug": "ssh-executor",
+  "version": "2.4.0",
+  "displayName": "SSH Executor",
+  "description": "Lightweight SSH remote execution — key-based auth only. Vault-backed keys via ssh-agent. No sudo, no password auth. Minimal attack surface.",
+  "author": "Rickk Barbosa & Gabi",
+  "license": "MIT",
+  "tags": ["ssh", "remote", "cross-platform", "devops", "multiplexing", "security-hardened"],
+  "platforms": ["hermes", "openclaw", "claude-code", "codex", "generic"],
+  "os": ["linux", "darwin"],
+  "requires": {
+    "bins": ["bash", "python3", "base64"],
+    "optional_bins": ["ssh", "ssh-agent", "ssh-add", "ssh-keygen"]
+  }
+}

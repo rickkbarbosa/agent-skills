@@ -1,42 +1,47 @@
 # ssh-executor
 
-This release continues the packaging cleanup of **ssh-executor** and explicitly declares all runtime requirements used by the bundled helper.
+**v2.4.0 — Base (key-only)** — Lightweight SSH remote command execution with minimal attack surface.
 
-## What changed in 1.0.3
+## What changed in 2.4.0
 
-- declares `python3` in skill metadata alongside `ssh` and `bash`
-- keeps bundled script references aligned with `scripts/ssh-run.sh`
-- keeps the release bundle coherent with `SKILL.md`, `scripts/`, and `references/`
+The skill was split into two editions:
 
-## Recommended upload artifact
+| | **ssh-executor** (base) | **ssh-executor-full** |
+|---|---|---|
+| Auth | Key only (`--key`, `--vault-key`) | Key + password (`--ssh-pass-*`) |
+| Sudo | ❌ Not available | ✅ vault / env / prompt |
+| `sshpass` dependency | ❌ | ✅ (optional) |
+| Dangerous gate (`SSH_EXECUTOR_ALLOW_DANGEROUS`) | ❌ | ✅ |
+| Code size | 270 lines (native) | 481 lines (native) |
+| Audit surface | Minimal | Complete |
 
-For publication, upload the packaged skill artifact:
+## Features
 
-- `ssh-executor.skill`
-
-The outer `.zip` is for storage, review, and backup. The `.skill` is the actual distributable bundle.
+- **Key-based auth only** — no password, no sudo, no `sshpass`
+- **Vault integration** — SSH keys stored in Vaultwarden, loaded via ssh-agent
+- **ControlMaster multiplexing** — 1 TCP connection, reused across multiple commands
+- **Strict host-key checking** — no blind `StrictHostKeyChecking=no`
+- **JSON output** — structured, parseable results
+- **Safety guardrails** — dangerous commands require `--confirm-dangerous`
 
 ## Included files
 
-- `ssh-executor.skill`
-- `ssh-executor.skill.sha256`
-- `SKILL.md`
-- `scripts/ssh-run.sh`
-- `references/safety.md`
-- `release.json`
-- `README.md`
+- `SKILL.md` — full skill documentation
+- `scripts/ssh-run.sh` — dispatcher
+- `scripts/ssh-run-native.sh` — native SSH backend (key-only)
+- `scripts/ssh-keys.sh` — key management
+- `scripts/ssh-client.py` — Paramiko backend (shared)
+- `references/safety.md` — safety guidelines (base)
+- `references/` — vault integration, troubleshooting, and field guides
+- `manifest.json` — skill metadata
+- `release.json` — release info
+- `LICENSE.md` — MIT
+- `README.md` — this file
 
 ## Public metadata
 
 - **Slug:** `ssh-executor`
-- **Display name:** `ssh-executor`
-- **Version:** `1.0.3`
-- **Tags:** `ssh, remote-exec, ops, automation, linux`
+- **Version:** `2.4.0`
+- **Tags:** `ssh, remote, cross-platform, devops, multiplexing, security-hardened`
 
-Short description:
-
-> Run key-based SSH commands with alias support, structured output, tmux-friendly workflows, and confirmation guardrails for dangerous operations.
-
-Changelog:
-
-> Metadata declaration release. Adds explicit `python3` runtime requirement, keeps bundled script references aligned, and preserves a coherent public release bundle.
+> Key-only SSH execution with vault-backed keys, ControlMaster multiplexing, and strict host-key verification. Zero sudo, zero password auth.

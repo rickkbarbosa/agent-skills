@@ -13,10 +13,11 @@
 
 ## Host-key policy
 
-- Existing ssh config policy wins if you do not pass `--host-key-checking`.
-- `yes`: best for known sensitive hosts with preloaded host keys.
-- `accept-new`: acceptable for first contact on low-risk hosts when the user asked to connect.
-- `no`: avoid unless the user explicitly understands the risk.
+- **Default is strict: `StrictHostKeyChecking=yes`.** Unknown hosts are rejected — the user must explicitly verify and accept the host key before connecting.
+- `yes`: **default and only safe option** for most deployments. Requires the host key to be in `~/.ssh/known_hosts`.
+- `no`: **do not use** unless the user explicitly understands and accepts the man-in-the-middle risk. Required only for ephemeral environments where host keys change frequently.
+- Existing ssh config policy wins if you do not pass `--host-key-checking`, but the script's default is `yes` (strict) when no config entry exists.
+- **`accept-new` has been removed.** It was a security antipattern — auto-trusting unknown hosts on first contact without fingerprint verification.
 
 ## Commands that always need confirmation
 
@@ -25,7 +26,6 @@ Ask the user before running any command that:
 - restarts, stops, or disables services (`systemctl restart|stop|disable`, `service`, `initctl`)
 - installs, removes, or upgrades packages (`apt`, `apt-get`, `dnf`, `yum`, `apk`, `pacman`, `dpkg`, `rpm`)
 - reboots or shuts down the host (`reboot`, `shutdown`, `poweroff`)
-- uses `sudo`
 - deletes, rotates, or truncates data (`truncate`, `dd`, logrotate actions)
 - changes containers, databases, firewalls, or network state (`docker rm|down|kill`, `kubectl delete`, `iptables`, `ufw`, `firewall-cmd`, `ip link set`, `ip addr add|del`, `nmcli`)
 - writes to disk or pipes output to a file (`>`, `>>`, `| tee`, `dd`)
@@ -41,3 +41,16 @@ The script returns a guardrail error (exit code 99) for commands matching the he
 - **Do not paste private keys or passwords into chat** under any circumstance.
 - The script's JSON output intentionally **omits key paths, SSH config paths, and resolved identity file paths** to avoid leaking credential metadata to logs, chat, or memory files.
 - If an SSH alias resolves to a privileged account by default, configure a separate alias for inspection or explicitly pass `--user` with a low-privilege user.
+
+## stdout/stderr## stdout/stderr contract
+
+All scripts follow a strict output contract for security and parseability:
+
+| Stream | Content | Format |
+|--------|---------|--------|
+| **stdout** | Pure JSON result | `{"success": bool, "exit_code": int, "stdout": "...", "stderr": "...", ...}` |
+| **stderr** | Status messages (vault, warnings, progress) | Free text |
+
+- **Never** parse stdout without going through JSON — vault status messages on stdout indicate an outdated `ssh-keys.sh`.
+- The `"command"` field in JSON always shows the **original** user command, even when wrapped with sudo/base64 internally.
+- The `"sudo": true` field indicates privileged execution.
