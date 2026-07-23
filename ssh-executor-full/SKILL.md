@@ -398,7 +398,7 @@ This way, `--vault-key` will work normally in future sessions.
 | `⚠️ SECURITY WARNING: Host-key checking disabled` in stderr | `--host-key-checking no` was passed — connection is MITM-vulnerable | Confirm with the user that they understand and accept the risk. Prefer adding the host key to `known_hosts` instead. |
 | `Host key verification failed` despite host key in known_hosts | `~/.ssh/config` has `UserKnownHostsFile /dev/null` — SSH ignores known hosts. Strict checking has no trust store. | Native backend now forces `-o UserKnownHostsFile=${HOME}/.ssh/known_hosts` when strict. Grep config for `UserKnownHostsFile` directives pointing to `/dev/null`. See `references/testing-pitfalls-2026-07-23.md`. |
 | `ssh-keys.sh restore` exits 1 but prints "✓ loaded" (ghost failure) | `set -e` + trap with `shred -u` on already-deleted temp file. EXIT trap fires after success path deleted file. | Fixed: trap uses `rm -f`. Explicit `shred -u` runs in code paths; trap is safety net. See `references/testing-pitfalls-2026-07-23.md`. |
-| Temp key survives `kill -9` | `trap` cannot catch SIGKILL. If the process is hard-killed during `ssh-keys.sh restore`, the temp file at `/dev/shm/ssh-vault-*` (or `/tmp/ssh-vault-*` as fallback) remains. | Known limitation. List and clean stale temp keys periodically: `ls -la /dev/shm/ssh-vault-* /tmp/ssh-vault-*`. The files are cleaned on next normal invocation when the same key name is restored. |
+| Temp key survives `kill -9` | `trap` cannot catch SIGKILL. If the process is hard-killed during `ssh-keys.sh restore`, the temp file at `/dev/shm/ssh-vault-*` (or `/tmp/ssh-vault-*` as fallback) remains. | Use `ssh-keys.sh cleanup` to list stale keys and `ssh-keys.sh cleanup --force` to shred them. The files are also cleaned on next normal invocation when the same key name is restored. |
 
 ### Ensuring vault-resolver is accessible
 
@@ -438,7 +438,7 @@ scripts/ssh-run.sh --host <host> [--user <user>] [--port <port>] \
 scripts/ssh-run.sh --list-aliases              # list aliases from ~/.ssh/config
 ```
 
-`--vault-key <name>` retrieves the SSH key from Vaultwarden (item `ssh-<name>`) and loads it into `ssh-agent` — never touches disk.
+`--vault-key <name>` retrieves the SSH key from Vaultwarden (item `ssh-<name>`) and loads it into `ssh-agent`. With an active agent, the key stays in memory. Without `ssh-agent`, a temp file in RAM-backed `/dev/shm` is used as fallback (cleaned by trap handlers; see security caveats).
 `--control-persist <sec>` how long the multiplexing socket stays alive (default: 180).
 `--control-close` closes the master socket immediately after the command.
 `--pty` allocates a pseudo-terminal (needed for `sudo` in non-interactive sessions).
@@ -455,6 +455,8 @@ Manages SSH keys in Vaultwarden.
 scripts/ssh-keys.sh store <name> <path>          # store local key in vault
 scripts/ssh-keys.sh restore <name>               # load from vault into agent (or temp file)
 scripts/ssh-keys.sh restore-to-file <name> <out> # write from vault to file
+scripts/ssh-keys.sh cleanup                         # list stale temp key files
+scripts/ssh-keys.sh cleanup --force                 # shred stale temp key files
 scripts/ssh-keys.sh agent-status                 # show keys loaded in agent
 ```
 
@@ -478,6 +480,40 @@ listening on any port.
 Detailed security rules for remote execution. Read when in doubt about what is considered destructive or how to handle sensitive hosts.
 
 ### `references/security-audit-2026-07-clawhub.md`
+Complete ClawHub SkillSpector audit history across versions. Documents all findings, fixes, and false-positive classifications from v2.1.0 (47 findings) through v2.3.6.
+
+---
+
+## Editions (v2.4.0+)
+
+The skill is split into two editions, built from the same source via `build.sh`:
+
+| Edition | Package | Auth | Sudo | Lines |
+|---------|---------|------|------|-------|
+| **Base** | `ssh-executor-<ver>.zip` | Key only | No | 270 |
+| **Full** | `ssh-executor-full-<ver>.zip` | Key + password | Yes | 481 |
+
+**Base** is the default. No sudo, no password auth, no `sshpass` — minimal attack surface.  
+**Full** adds sudo + SSH password auth behind `SSH_EXECUTOR_ALLOW_DANGEROUS=1`.
+
+### Source layout
+
+```
+scripts/
+├── ssh-run-native.sh        ← full (sudo + password)
+├── ssh-run-native-base.sh   ← stripped (key-only)
+├── ssh-run.sh / ssh-run-base.sh
+├── ssh-keys.sh / ssh-client.py  ← shared
+
+SKILL.md / SKILL.base.md     ← full / stripped docs
+references/
+├── safety.md / safety.base.md
+└── ...
+
+build.sh                     ← bash build.sh <version>
+```
+
+Design: separate files over marker-based stripping. Simpler to maintain and audit.
 ClawHub SkillSpector security audit results (47 findings). Documents all high-confidence vulnerabilities found and how they were fixed in v2.2.0. Read when maintaining or extending the skill to avoid reintroducing known issues: host-key bypass, credential mismanagement, key exfiltration, undeclared MCP capabilities.
 
 ### `references/remote-backup-cleanup.md`

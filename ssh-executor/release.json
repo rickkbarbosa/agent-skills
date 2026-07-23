@@ -1,9 +1,9 @@
 {
   "slug": "ssh-executor",
   "displayName": "SSH Executor",
-  "version": "2.4.0",
-  "packageFile": "ssh-executor-2.4.0.zip",
-  "shortDescription": "v2.4.0 base — Key-only SSH. Zero sudo, zero password auth.",
+  "version": "2.4.1",
+  "packageFile": "ssh-executor-2.4.1.zip",
+  "shortDescription": "v2.4.1 base — Key-only SSH. Zero sudo, zero password auth.",
   "tags": ["ssh", "remote", "cross-platform", "devops", "multiplexing", "security-hardened"],
-  "changelog": "v2.4.0 — Split into base (key-only) and full (sudo+password) editions. Base version has minimal attack surface: no sudo, no password auth, no sshpass dependency."
+  "changelog": "v2.4.1 — Split into base (key-only) and full (sudo+password) editions. Base version has minimal attack surface: no sudo, no password auth, no sshpass dependency."
 }

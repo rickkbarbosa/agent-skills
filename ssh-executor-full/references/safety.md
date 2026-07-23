@@ -42,6 +42,7 @@ The script returns a guardrail error (exit code 99) for commands matching the he
 - **Do not paste private keys or passwords into chat** under any circumstance.
 - The script's JSON output intentionally **omits key paths, SSH config paths, and resolved identity file paths** to avoid leaking credential metadata to logs, chat, or memory files.
 - If an SSH alias resolves to a privileged account by default, configure a separate alias for inspection or explicitly pass `--user` with a low-privilege user.
+- **Stale temp key cleanup:** If `ssh-keys.sh restore` is interrupted by `kill -9`, temp key files at `/dev/shm/ssh-vault-*` or `/tmp/ssh-vault-*` may persist. Run `ssh-keys.sh cleanup` to list them and `ssh-keys.sh cleanup --force` to shred and remove.
 
 ## Sudo password handling
 

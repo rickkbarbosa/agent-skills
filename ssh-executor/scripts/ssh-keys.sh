@@ -17,6 +17,7 @@
 #   ssh-keys.sh restore-to-file <name> <path>   — Write vault key to a file
 #   ssh-keys.sh list                            — List vault SSH keys
 #   ssh-keys.sh agent-status                    — Show loaded agent keys
+#   ssh-keys.sh cleanup [--force]               — List/remove stale temp key files
 # =============================================================================
 set -euo pipefail
 
@@ -31,6 +32,8 @@ Usage:
   ssh-keys.sh restore-to-file <name> <path>   — Write vault key to a specific file
   ssh-keys.sh list                            — List vault SSH keys
   ssh-keys.sh agent-status                    — Show loaded agent keys
+  ssh-keys.sh cleanup                         — List stale temp key files
+  ssh-keys.sh cleanup --force                 — Remove stale temp key files (shred)
 
 Examples:
   ssh-keys.sh store prod-server ~/.ssh/id_rsa_prod
@@ -228,6 +231,52 @@ cmd_list() {
   echo "  (e.g., vault item 'ssh-prod-server' → key name 'prod-server')"
 }
 
+# --- Cleanup ---
+
+cmd_cleanup() {
+  local force="${1:-}"
+  local found=0
+
+  echo "Scanning for stale temp key files..." >&2
+  echo "" >&2
+
+  for pat in "/dev/shm/ssh-vault-"* "/tmp/ssh-vault-"*; do
+    [[ -f "$pat" ]] || continue
+    found=$((found + 1))
+    local age
+    age="$(stat -c '%Y' "$pat" 2>/dev/null || echo '0')"
+    local now
+    now="$(date +%s)"
+    local seconds_ago=$((now - age))
+    local pretty_age
+    if [[ $seconds_ago -lt 60 ]]; then
+      pretty_age="${seconds_ago}s ago"
+    elif [[ $seconds_ago -lt 3600 ]]; then
+      pretty_age="$((seconds_ago / 60))m ago"
+    elif [[ $seconds_ago -lt 86400 ]]; then
+      pretty_age="$((seconds_ago / 3600))h ago"
+    else
+      pretty_age="$((seconds_ago / 86400))d ago"
+    fi
+    local size
+    size="$(stat -c '%s' "$pat" 2>/dev/null || echo '?')"
+
+    if [[ "$force" == "--force" ]]; then
+      shred -u "$pat" 2>/dev/null && rm -f "$pat"
+      echo "  ✓ Removed: $pat ($pretty_age, ${size}B)" >&2
+    else
+      echo "  $pat  ($pretty_age, ${size}B)" >&2
+    fi
+  done
+
+  if [[ $found -eq 0 ]]; then
+    echo "  No stale temp key files found." >&2
+  elif [[ "$force" != "--force" ]]; then
+    echo "" >&2
+    echo "  Run 'ssh-keys.sh cleanup --force' to remove them." >&2
+  fi
+}
+
 # --- Agent Status ---
 
 cmd_agent_status() {
@@ -275,6 +324,9 @@ case "$ACTION" in
     ;;
   agent-status)
     cmd_agent_status
+    ;;
+  cleanup)
+    cmd_cleanup "${2:-}"
     ;;
   help|--help|-h)
     usage

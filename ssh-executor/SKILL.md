@@ -290,7 +290,7 @@ This way, `--vault-key` will work normally in future sessions.
 | `⚠️ SECURITY WARNING: Host-key checking disabled` in stderr | `--host-key-checking no` was passed — connection is MITM-vulnerable | Confirm with the user that they understand and accept the risk. Prefer adding the host key to `known_hosts` instead. |
 | `Host key verification failed` despite host key in known_hosts | `~/.ssh/config` has `UserKnownHostsFile /dev/null` — SSH ignores known hosts. Strict checking has no trust store. | Native backend now forces `-o UserKnownHostsFile=${HOME}/.ssh/known_hosts` when strict. Grep config for `UserKnownHostsFile` directives pointing to `/dev/null`. See `references/testing-pitfalls-2026-07-23.md`. |
 | `ssh-keys.sh restore` exits 1 but prints "✓ loaded" (ghost failure) | `set -e` + trap with `shred -u` on already-deleted temp file. EXIT trap fires after success path deleted file. | Fixed: trap uses `rm -f`. Explicit `shred -u` runs in code paths; trap is safety net. See `references/testing-pitfalls-2026-07-23.md`. |
-| Temp key survives `kill -9` | `trap` cannot catch SIGKILL. If the process is hard-killed during `ssh-keys.sh restore`, the temp file at `/dev/shm/ssh-vault-*` (or `/tmp/ssh-vault-*` as fallback) remains. | Known limitation. List and clean stale temp keys periodically: `ls -la /dev/shm/ssh-vault-* /tmp/ssh-vault-*`. The files are cleaned on next normal invocation when the same key name is restored. |
+| Temp key survives `kill -9` | `trap` cannot catch SIGKILL. If the process is hard-killed during `ssh-keys.sh restore`, the temp file at `/dev/shm/ssh-vault-*` (or `/tmp/ssh-vault-*` as fallback) remains. | Use `ssh-keys.sh cleanup` to list stale keys and `ssh-keys.sh cleanup --force` to shred them. The files are also cleaned on next normal invocation when the same key name is restored. |
 
 ### Ensuring vault-resolver is accessible
 
@@ -329,7 +329,7 @@ scripts/ssh-run.sh --host <host> [--user <user>] [--port <port>] \
 scripts/ssh-run.sh --list-aliases              # list aliases from ~/.ssh/config
 ```
 
-`--vault-key <name>` retrieves the SSH key from Vaultwarden (item `ssh-<name>`) and loads it into `ssh-agent` — never touches disk.
+`--vault-key <name>` retrieves the SSH key from Vaultwarden (item `ssh-<name>`) and loads it into `ssh-agent`. With an active agent, the key stays in memory. Without `ssh-agent`, a temp file in RAM-backed `/dev/shm` is used as fallback (cleaned by trap handlers; see security caveats).
 `--control-persist <sec>` how long the multiplexing socket stays alive (default: 180).
 `--control-close` closes the master socket immediately after the command.
 
@@ -340,6 +340,8 @@ Manages SSH keys in Vaultwarden.
 scripts/ssh-keys.sh store <name> <path>          # store local key in vault
 scripts/ssh-keys.sh restore <name>               # load from vault into agent (or temp file)
 scripts/ssh-keys.sh restore-to-file <name> <out> # write from vault to file
+scripts/ssh-keys.sh cleanup                         # list stale temp key files
+scripts/ssh-keys.sh cleanup --force                 # shred stale temp key files
 scripts/ssh-keys.sh agent-status                 # show keys loaded in agent
 ```
 
