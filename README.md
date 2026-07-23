@@ -1,6 +1,6 @@
-# Openclaw Skills
+# Agent Skills
 
-Uma coleção de skills reutilizáveis para o **Openclaw**, publicados no **ClawHub**. Cada skill encapsula funcionalidades específicas para automação, monitoramento e gerenciamento remoto.
+Uma coleção de skills reutilizáveis para o **Openclaw** e **Hermes**, publicados no **ClawHub**. Cada skill encapsula funcionalidades específicas para automação, monitoramento e gerenciamento remoto.
 
 ## 📁 Skills Disponíveis
 
