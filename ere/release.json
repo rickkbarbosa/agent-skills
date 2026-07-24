@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "date": "2026-07-23",
+  "changelog": {
+    "1.0.0": [
+      "MVP: Pipeline de 9 etapas (preservação → estilo → estrutura → ritmo → léxico → conectores → introdução → contexto → revisão)",
+      "5 perfis editoriais: default, technical, corporate, creative, minimal",
+      "Catálogo de 33 padrões de IA a detectar/remover",
+      "Análise quantitativa: Flesch, diff, quality score composto",
+      "Zero dependências externas (Python stdlib apenas)"
+    ]
+  },
+  "upcoming": [
+    "Fase 2: Brand Voice Skill (aprendizado com artigos aprovados)",
+    "Fase 2: SEO Intent Skill + SEO Annotation Tool",
+    "Fase 2: Multichannel Adaptation Skill",
+    "Fase 3: Compliance & Risk Skill",
+    "Fase 3: Human Review Copilot com diffs explicáveis"
+  ]
+}
