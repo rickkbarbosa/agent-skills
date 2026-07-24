@@ -192,13 +192,13 @@ if [[ "$HOST_KEY_CHECKING" == "yes" ]]; then
   SSH_ARGS+=( -o "UserKnownHostsFile=${KNOWN_HOSTS_FILE}" )
 fi
 
-# Key-based auth
-  SSH_ARGS+=(
-    -o BatchMode=yes
-    -o PreferredAuthentications=publickey
-    -o PasswordAuthentication=no
-  )
-  SSH_BIN="ssh"
+# Key-based auth only (no sudo, no password in base edition)
+SSH_ARGS+=(
+  -o BatchMode=yes
+  -o PreferredAuthentications=publickey
+  -o PasswordAuthentication=no
+)
+SSH_BIN="ssh"
 
 # SSH multiplexing: reuse connection socket to avoid audit-log spam
 # One TCP handshake per ControlPersist window instead of one per command
@@ -208,7 +208,7 @@ SSH_ARGS+=(
   -o "ControlPersist=${CONTROL_PERSIST}s"
 )
 
-# Force PTY allocation (needed for sudo in non-interactive sessions)
+# Force PTY allocation for interactive commands (e.g., journalctl, htop)
 [[ "$PTY_MODE" -eq 1 ]] && SSH_ARGS+=( -t -t )
 
 RESOLVED_FILE="$(mktemp)"

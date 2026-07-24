@@ -1,6 +1,6 @@
 {
   "slug": "ssh-executor-full",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "displayName": "SSH Executor (Full)",
   "description": "Full SSH remote execution with sudo support, password auth, vault integration, ControlMaster multiplexing, and environment-level dangerous-ops gate.",
   "author": "Rickk Barbosa & Gabi",

@@ -55,7 +55,7 @@ has_ssh_client() {
 # ---------------------------------------------------------------------------
 run_native() {
   local args=("$@")
-  exec /usr/bin/env bash "$SCRIPT_DIR/ssh-run-native-base.sh" "${args[@]}"
+  exec /usr/bin/env bash "$SCRIPT_DIR/ssh-run-native.sh" "${args[@]}"
 }
 
 # ---------------------------------------------------------------------------
