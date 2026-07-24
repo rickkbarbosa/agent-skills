@@ -5,7 +5,7 @@
   "author": "Gabi Pereira Torres <gabi@rickkbarbosa.com>",
   "license": "MIT",
   "tags": ["editorial", "refinement", "writing", "humanization", "text-quality"],
-  "platforms": ["hermes", "openclaw", "claude-code", "generic"],
+  "platforms": ["hermes", "openclaw", "claude-code", "codex", "generic"],
   "requires": {
     "bins": ["python3"],
     "python": "3.10+"

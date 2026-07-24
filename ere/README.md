@@ -44,7 +44,7 @@ ere/
 ├── scripts/
 │   └── ere.py                 # Análise quantitativa
 ├── profiles/
-│   └── default.yaml            # Perfis editoriais
+│   └── default.yaml            # Perfis editoriais (5 perfis)
 ├── references/
 │   ├── patterns.md             # Catálogo de 33 padrões IA
 │   └── ERE.md                  # SDD original (referência)

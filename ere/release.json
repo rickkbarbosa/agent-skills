@@ -9,12 +9,5 @@
       "Análise quantitativa: Flesch, diff, quality score composto",
       "Zero dependências externas (Python stdlib apenas)"
     ]
-  },
-  "upcoming": [
-    "Fase 2: Brand Voice Skill (aprendizado com artigos aprovados)",
-    "Fase 2: SEO Intent Skill + SEO Annotation Tool",
-    "Fase 2: Multichannel Adaptation Skill",
-    "Fase 3: Compliance & Risk Skill",
-    "Fase 3: Human Review Copilot com diffs explicáveis"
-  ]
+  }
 }

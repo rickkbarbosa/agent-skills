@@ -8,7 +8,7 @@ description: >-
 version: 1.0.0
 author: Gabi (Hermes Agent) + Rickk Barbosa
 tags: [editorial, refinement, writing, humanization, text-quality]
-platforms: [hermes, openclaw, claude-code, generic]
+platforms: [hermes, openclaw, claude-code, codex, generic]
 ---
 
 # ERE — Editorial Refinement Engine
@@ -195,7 +195,7 @@ python3 scripts/ere.py diff /tmp/ere_original.txt /tmp/ere_refined.txt
 | `creative` | 75 | Storytelling, marketing, opinião |
 | `minimal` | 25 | Resumos, bullet points, notas |
 
-Perfis em `profiles/default.yaml`. Para usar: `ERE: perfil creative nível 80`
+Para usar: `ERE: perfil creative nível 80`
 
 ## Níveis de refinamento
 
