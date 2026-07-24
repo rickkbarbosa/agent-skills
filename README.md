@@ -57,6 +57,25 @@ Buscar logs no Graylog via API com CLI standalone e suporte a Hermes. Este skill
 
 ---
 
+### 4. **ERE — Editorial Refinement Engine**
+Localização: `ere/`
+
+Transforma texto gerado por LLMs em conteúdo editorialmente refinado: mais natural, menos previsível, com variação de ritmo, léxico, estrutura e estilo. Preserva fatos, entidades e citações — alternativa com mais profundidade que o humanizer tradicional. Este skill permite:
+
+- Pipeline de 9 motores editoriais (preservação, estilo, ritmo, léxico, conectores, estrutura, introdução, contexto, revisão)
+- 5 perfis editoriais: `default` (jornalístico), `technical`, `corporate`, `creative`, `minimal`
+- 4 níveis de intensidade (0–100): correções leves até reescrita profunda
+- Análise quantitativa com Flesch Reading Ease, desvio padrão de frases, voz passiva e quality score
+- Invocação por gatilho: `ERE: perfil creative nível 80`
+
+**Requisitos:** `python3` (stdlib apenas, zero dependências)
+**Sistemas Operacionais:** Linux, macOS
+
+**Leia mais:** [ere/SKILL.md](ere/SKILL.md)
+**ClawHub:** https://clawhub.ai/rickkbarbosa/ere
+
+---
+
 ## 🚀 Como Usar
 
 Cada skill é um pacote independente contendo:
@@ -95,6 +114,14 @@ openclaw-skills/
 │   ├── .env.example
 │   ├── scripts/
 │   └── references/
+├── ere/
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── manifest.json
+│   ├── release.json
+│   ├── scripts/
+│   ├── profiles/
+│   └── references/
 └── zabbix-connector/
     ├── SKILL.md
     ├── zabbix.skill
@@ -111,6 +138,7 @@ openclaw-skills/
 - **SSH Executor:** Use autenticação baseada em chave privada. Nunca compartilhe chaves privadas via chat ou logs.
 - **Zabbix Connector:** Proteja as credenciais de API. Configure um arquivo `.env` local; nunca inclua credenciais reais no repositório.
 - **Graylog Search:** Proteja o token de API. Configure via `.env` ou vault; o token nunca deve ser incluído no repositório.
+- **ERE:** Nenhuma credencial necessária. O skill opera apenas sobre o texto fornecido — não envia dados para APIs externas, não armazena conteúdo. Processamento 100% local.
 - Sempre confirme operações destrutivas antes de executá-las.
 - Respeite as políticas de chave de host SSH.
 
@@ -122,6 +150,7 @@ Para questões sobre um skill específico, consulte a documentação dentro do d
 - [SSH Executor - Regras de Segurança](ssh-executor/SKILL.md#safety-rules)
 - [Zabbix Connector - Regras de Segurança](zabbix-connector/SKILL.md#security-rules)
 - [Graylog Search - SKILL.md](graylog-search/SKILL.md)
+- [ERE - Pipeline Editorial](ere/SKILL.md)
 
 ---
 
@@ -134,7 +163,7 @@ Para questões sobre um skill específico, consulte a documentação dentro do d
 
 # Openclaw Skills
 
-A collection of reusable skills for **Openclaw**, published on **ClawHub**. Each skill encapsulates specific functionalities for automation, monitoring, and remote management.
+A collection of reusable skills for **Openclaw** and **Hermes**, published on **ClawHub**. Each skill encapsulates specific functionalities for automation, monitoring, remote management, and content refinement.
 
 ## 📁 Available Skills
 
@@ -191,6 +220,25 @@ Search logs via the Graylog API with a standalone CLI and Hermes support. This s
 
 ---
 
+### 4. **ERE — Editorial Refinement Engine**
+Location: `ere/`
+
+Transforms LLM-generated text into editorially refined content: more natural, less predictable, with variation in rhythm, vocabulary, structure, and style. Preserves facts, entities, and quotes — a deeper alternative to traditional humanizers. This skill provides:
+
+- 9-engine editorial pipeline (preservation, style, rhythm, lexicon, connectors, structure, intro, context, review)
+- 5 editorial profiles: `default` (journalistic), `technical`, `corporate`, `creative`, `minimal`
+- 4 intensity levels (0–100): from light corrections to deep rewriting
+- Quantitative analysis with Flesch Reading Ease, sentence deviation, passive voice, and quality score
+- Trigger-based invocation: `ERE: refine with creative profile, level 80`
+
+**Requirements:** `python3` (stdlib only, zero dependencies)
+**Operating Systems:** Linux, macOS
+
+**Learn more:** [ere/SKILL.md](ere/SKILL.md)
+**ClawHub:** https://clawhub.ai/rickkbarbosa/ere
+
+---
+
 ## 🚀 How to Use
 
 Each skill is an independent package containing:
@@ -229,6 +277,14 @@ openclaw-skills/
 │   ├── .env.example
 │   ├── scripts/
 │   └── references/
+├── ere/
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── manifest.json
+│   ├── release.json
+│   ├── scripts/
+│   ├── profiles/
+│   └── references/
 └── zabbix-connector/
     ├── SKILL.md
     ├── zabbix.skill
@@ -245,6 +301,7 @@ openclaw-skills/
 - **SSH Executor:** Use private key-based authentication. Never share private keys via chat or logs.
 - **Zabbix Connector:** Protect API credentials. Configure a local `.env` file; never include real credentials in the repository.
 - **Graylog Search:** Protect the API token. Configure via `.env` or vault; the token must never be included in the repository.
+- **ERE:** No credentials needed. The skill operates solely on supplied text — no external API calls, no content storage. 100% local processing.
 - Always confirm destructive operations before executing them.
 - Respect SSH host key policies.
 
@@ -256,6 +313,7 @@ For questions about a specific skill, consult the documentation within the skill
 - [SSH Executor - Security Rules](ssh-executor/SKILL.md#safety-rules)
 - [Zabbix Connector - Security Rules](zabbix-connector/SKILL.md#security-rules)
 - [Graylog Search - SKILL.md](graylog-search/SKILL.md)
+- [ERE - Editorial Pipeline](ere/SKILL.md)
 
 ---
 
