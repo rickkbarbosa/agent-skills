@@ -1,6 +1,8 @@
 # ERE — Editorial Refinement Engine
 
-Skill para o Hermes Agent que transforma texto gerado por LLMs em conteúdo editorialmente refinado.
+Skill multi-agente que transforma texto gerado por LLMs em conteúdo
+editorialmente refinado. Compatível com **Hermes Agent**, **OpenClaw**,
+**Claude Code** e **Codex**.
 
 ## O que faz
 
@@ -18,9 +20,31 @@ para produzir texto com qualidade de editor humano — não apenas "indetectáve
 
 ## Instalação
 
+### Hermes Agent
+
 ```bash
-# Copiar para o diretório de skills do Hermes
 cp -r ere/ ~/.hermes/skills/ere/
+```
+
+### OpenClaw
+
+```bash
+cp -r ere/ ~/.openclaw/skills/ere/
+# ou empacote como .skill (tar.gz do diretório)
+```
+
+### Claude Code
+
+```bash
+mkdir -p .claude/skills/ere
+cp -r ere/* .claude/skills/ere/
+```
+
+### Codex
+
+```bash
+mkdir -p .agents/skills/ere
+cp -r ere/* .agents/skills/ere/
 ```
 
 ## Uso
@@ -40,22 +64,35 @@ ERE: refina e analisa
 
 ```
 ere/
-├── SKILL.md                    # Instruções para o agente
+├── SKILL.md                    # Instruções para o agente (dual-platform)
+├── CLAUDE.md                   # Contexto para Claude Code / Codex
+├── AGENTS.md                   # Regras de workspace
 ├── scripts/
-│   └── ere.py                 # Análise quantitativa
+│   └── ere.py                 # Análise quantitativa (stdlib)
 ├── profiles/
 │   └── default.yaml            # Perfis editoriais (5 perfis)
 ├── references/
 │   ├── patterns.md             # Catálogo de 33 padrões IA
 │   └── ERE.md                  # SDD original (referência)
+├── manifest.json               # Metadados de distribuição
+├── release.json                # Changelog de releases
 └── README.md
 ```
 
 ## Requisitos
 
 - Python 3.10+ (stdlib apenas — sem dependências externas)
-- Hermes Agent ou qualquer harness que suporte skills em Markdown
+- Qualquer harness de agente que suporte skills em Markdown
+
+## Compatibilidade
+
+| Agente | Arquivo de entrada |
+|--------|--------------------|
+| Hermes Agent | `SKILL.md` (metadata.hermes) |
+| OpenClaw | `SKILL.md` (metadata.openclaw) |
+| Claude Code | `SKILL.md` + `CLAUDE.md` |
+| Codex | `SKILL.md` + `AGENTS.md` |
 
 ## Licença
 
-MIT — mesmo modelo do humanizer original.
+MIT

@@ -1,14 +1,31 @@
 {
   "name": "ere",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Editorial Refinement Engine — transforma texto gerado por LLMs em conteúdo editorialmente refinado com variação de ritmo, léxico, estrutura e estilo. Preserva fatos e entidades.",
-  "author": "Gabi Pereira Torres <gabi@rickkbarbosa.com>",
+  "author": "Rickk Barbosa",
   "license": "MIT",
   "tags": ["editorial", "refinement", "writing", "humanization", "text-quality"],
   "platforms": ["hermes", "openclaw", "claude-code", "codex", "generic"],
   "requires": {
     "bins": ["python3"],
     "python": "3.10+"
+  },
+  "metadata": {
+    "hermes": {
+      "category": "productivity",
+      "related_skills": [],
+      "requires_toolsets": ["terminal"]
+    },
+    "openclaw": {
+      "os": ["linux", "darwin"],
+      "requires": {
+        "bins": ["python3"],
+        "optional_bins": []
+      },
+      "install": {
+        "pip": null
+      }
+    }
   },
   "files": {
     "skill": "SKILL.md",

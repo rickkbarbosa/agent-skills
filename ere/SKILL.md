@@ -5,10 +5,24 @@ description: >-
   editorialmente refinado: mais natural, menos previsível, com variação de
   ritmo, léxico, estrutura e estilo. Preserva fatos, entidades e citações.
   Alternativa com mais profundidade que o humanizer tradicional.
-version: 1.0.0
+version: 1.1.0
 author: Gabi (Hermes Agent) + Rickk Barbosa
+license: MIT
+platforms: [linux, darwin]
 tags: [editorial, refinement, writing, humanization, text-quality]
-platforms: [hermes, openclaw, claude-code, codex, generic]
+metadata:
+  hermes:
+    tags: [editorial, refinement, writing, humanization, text-quality]
+    category: productivity
+    related_skills: []
+    requires_toolsets: [terminal]
+  openclaw:
+    os: [linux, darwin]
+    requires:
+      bins: [python3]
+      optional_bins: []
+    install:
+      pip: null
 ---
 
 # ERE — Editorial Refinement Engine
@@ -263,9 +277,20 @@ returns the `default` profile silently. Verify with `ere.py profile <name>` befo
 The `pgpy` library fails with `ModuleNotFoundError: No module named 'imghdr'` because
 `imghdr` was removed from stdlib in Python 3.13. ERE uses only stdlib for this reason.
 
+## Arquivos
+
 | Arquivo | Função |
 |---------|--------|
 | `scripts/ere.py` | Análise quantitativa: readability, diff, quality score |
 | `profiles/default.yaml` | Perfis editoriais: default, technical, corporate, creative, minimal |
 | `references/patterns.md` | Catálogo de padrões de IA a evitar (33 padrões) |
-| `references/architecture.md` | Documento de arquitetura completo (SDD original) |
+| `references/ERE.md` | Documento de arquitetura completo (SDD original) |
+
+## Compatibilidade entre agentes
+
+| Agente | Como carrega |
+|--------|--------------|
+| Hermes Agent | `SKILL.md` (metadata.hermes) |
+| OpenClaw | `SKILL.md` (metadata.openclaw) |
+| Claude Code | `.claude/skills/ere/SKILL.md` + `CLAUDE.md` |
+| Codex | `.agents/skills/ere/SKILL.md` + `AGENTS.md` |

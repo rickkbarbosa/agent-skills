@@ -1,7 +1,13 @@
 {
-  "version": "1.0.0",
-  "date": "2026-07-23",
+  "version": "1.1.0",
+  "date": "2026-08-23",
   "changelog": {
+    "1.1.0": [
+      "Frontmatter dual-platform: metadata.hermes + metadata.openclaw (template SKILL)",
+      "Compatibilidade multi-agente: CLAUDE.md (Claude Code/Codex) e AGENTS.md (workspace rules)",
+      "Sanitização: remoção de referências internas (projeto, pipeline) e markers de citação do documento de arquitetura",
+      "Manifest sem dados pessoais (autor genérico, sem email)"
+    ],
     "1.0.0": [
       "MVP: Pipeline de 9 etapas (preservação → estilo → estrutura → ritmo → léxico → conectores → introdução → contexto → revisão)",
       "5 perfis editoriais: default, technical, corporate, creative, minimal",
