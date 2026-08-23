@@ -1,6 +1,6 @@
 {
   "name": "ere",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Editorial Refinement Engine — transforma texto gerado por LLMs em conteúdo editorialmente refinado com variação de ritmo, léxico, estrutura e estilo. Preserva fatos e entidades.",
   "author": "Rickk Barbosa",
   "license": "MIT",
@@ -31,7 +31,7 @@
     "skill": "SKILL.md",
     "scripts": ["scripts/ere.py"],
     "profiles": ["profiles/default.yaml"],
-    "references": ["references/patterns.md", "references/ERE.md"]
+    "references": ["references/patterns.md", "references/writing-principles.md", "references/ERE.md"]
   },
   "entrypoint": "SKILL.md"
 }

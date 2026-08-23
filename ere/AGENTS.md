@@ -10,6 +10,7 @@ de qualidade, preservando fatos, entidades e citações.
 - `scripts/ere.py` — análise quantitativa (stdlib Python, zero deps)
 - `profiles/default.yaml` — 5 perfis editoriais configuráveis
 - `references/patterns.md` — 33 padrões de "AI writing" a evitar
+- `references/writing-principles.md` — princípios dos clássicos de escrita (Gopen & Swan, Strunk & White, Othon Garcia)
 - `references/ERE.md` — SDD / documento de arquitetura
 - `CLAUDE.md` — contexto para Claude Code / Codex
 - `README.md` — documentação pública

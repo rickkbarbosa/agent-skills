@@ -5,7 +5,7 @@ description: >-
   editorialmente refinado: mais natural, menos previsível, com variação de
   ritmo, léxico, estrutura e estilo. Preserva fatos, entidades e citações.
   Alternativa com mais profundidade que o humanizer tradicional.
-version: 1.1.0
+version: 1.2.0
 author: Gabi (Hermes Agent) + Rickk Barbosa
 license: MIT
 platforms: [linux, darwin]
@@ -228,6 +228,55 @@ Para usar: `ERE: perfil creative nível 80`
 4. **SEMPRE varie.** Ritmo, léxico, conectores, estrutura — a variação é o que torna o texto humano.
 5. **O texto refinado deve ser indistinguível de um texto escrito por um bom editor humano** — não por uma IA tentando não parecer IA.
 
+## Princípios dos clássicos de escrita
+
+O ERE incorpora orientações de três obras de referência sobre refinamento de
+escrita. O catálogo completo (46 princípios + checklist de anti-padrões,
+organizados por categoria) está em `references/writing-principles.md`.
+Fontes: **[GS]** *The Science of Scientific Writing* (Gopen & Swan),
+**[SW]** *The Elements of Style* (Strunk & White), **[OG]** *Comunicação em
+Prosa Moderna* (Othon M. Garcia).
+
+### Mapeamento para o pipeline
+
+| Etapa do pipeline | Princípios aplicáveis |
+|---|---|
+| 1. Preservação | F1, F2 (fatos vs. indícios; validade das declarações) |
+| 2. Estilo | D1 (voz ativa), D2 (declarações positivas), D3 (segundo plano), C7 (substantivos/verbos), C6 (palavras simples) |
+| 3. Estrutura | A1 (planejamento), A2 (parágrafo-unidade), A3 (tópico frasal), A4 (desenvolvimento), A5 (coerência), A7 (um desenho) |
+| 4. Ritmo | B5 (uma unidade, um ponto), B8 (desdobrar períodos), E3 (fronteira de orações) |
+| 5. Léxico | C2 (precisão), C3 (generalização+especificação), C4 (concreto), C5 (omitir palavras), C8 (qualificadores) |
+| 6. Conectores | A5 (transição), E3 (pontuação de fronteira) |
+| 7. Introdução | A3 (tópico frasal), B7 (contexto antes do novo) |
+| 8. Contexto | C3 (especificação), B7 (contexto primeiro) |
+| 9. Revisão | B2 (posição de ênfase), B3 (posição de tópico), B4 (dado-novo), F4 (falácias), F5 (lacunas lógicas) |
+
+### Regras de ouro dos clássicos (as mais transformadoras)
+
+1. **Sujeito seguido do verbo** [GS] — nada com mais de ~8-10 palavras entre eles; material interposto é lido como interrupção e perde importância.
+2. **Posição de ênfase no fim** [GS][SW] — feche cada frase com a informação nova que merece destaque; nunca com verbo fraco ou anticlimático.
+3. **Dado no início, novo no fim** [GS] — posição de tópico = informação já mencionada (liga para trás); posição de ênfase = novidade. É o "problema nº 1 da escrita profissional".
+4. **Uma unidade, um ponto** [GS] — "frase longa demais" = mais candidatos a ênfase do que posições disponíveis. Divida ou crie posições secundárias (; e :).
+5. **Desdobre períodos labirínticos** [OG] — >35-40 palavras ou 3+ subordinadas antes da principal = reescreva, não pontue.
+6. **Aproxime termos relacionados** [OG][SW] — modificador longe do modificado gera ambiguidade; quando conflitar ênfase vs. clareza, a clareza vence.
+7. **Toda generalização exige especificação** [OG] — declaração geral precisa de fato, dado, exemplo ou razão logo a seguir; tópico frasal + desenvolvimento é o padrão.
+8. **Omita palavras desnecessárias** [SW] — "every word tell"; corte "a questão de saber se", "devido ao fato de que", qualificadores de enchimento (muito, bastante, meio).
+9. **Declarações positivas** [SW] — diga o que é, não o que não é; elimine condicionais de hesitação (poderia, talvez) sem incerteza real.
+10. **Clareza acima da forma** [OG] — elegância oca e fraseado bonito falseiam as ideias; se o sentido exigir releitura, reescreva.
+11. **Ação no verbo** [GS] — "quem faz o quê?"; ação central escondida em nominalização ou verbo vazio perde as pistas estruturais.
+12. **Fatos ≠ indícios** [OG] — evidência de indício pede "parece/provavelmente/sugere"; inferência apresentada como fato é falácia.
+
+### Anti-padrões mais frequentes
+
+- Comma splice e frase quebrada no meio de oração dependente [SW]
+- Frase que termina com material fraco ocupando a posição de ênfase [GS]
+- Informação nova estreando na posição de tópico [GS]
+- Termos genéricos onde caberia palavra específica ("árvore" → "palmeira") [OG]
+- Superlativos gratuitos e "um dos mais" [SW]
+- Petição de princípio: a declaração usada como prova ("dizer a mesma coisa com outras palavras") [OG]
+- Falsa causalidade: correlação tratada como causa [OG]
+- Passiva sem agente quando o agente é conhecido [SW][GS]
+
 ## Exemplo
 
 ### Entrada
@@ -284,6 +333,7 @@ The `pgpy` library fails with `ModuleNotFoundError: No module named 'imghdr'` be
 | `scripts/ere.py` | Análise quantitativa: readability, diff, quality score |
 | `profiles/default.yaml` | Perfis editoriais: default, technical, corporate, creative, minimal |
 | `references/patterns.md` | Catálogo de padrões de IA a evitar (33 padrões) |
+| `references/writing-principles.md` | Princípios dos clássicos de escrita: 46 regras + anti-padrões (Gopen & Swan, Strunk & White, Othon Garcia) |
 | `references/ERE.md` | Documento de arquitetura completo (SDD original) |
 
 ## Compatibilidade entre agentes
