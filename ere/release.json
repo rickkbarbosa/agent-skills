@@ -1,7 +1,11 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "date": "2026-08-23",
   "changelog": {
+    "1.3.0": [
+      "Português pt-BR (references/portuguese-writing-principles.md): 33 regras específicas da língua + checklist de anti-padrões, aprofundamento de Comunicação em Prosa Moderna (Othon M. Garcia) — ordem de colocação/inversão, período tenso vs frouxo, falsa coordenação, frase de arrastão/ladainha/fragmentária, paralelismo e correlações, gerúndio, concordância/regência, colocação pronominal, polissemia, anfibologia, pleonasmo, preciosismo, clichês, cacofonia/eco",
+      "SKILL.md: seção 'Português (pt-BR)' com 12 regras de ouro da língua + anti-padrões pt-BR mais frequentes"
+    ],
     "1.2.0": [
       "Princípios dos clássicos de escrita (references/writing-principles.md): 46 regras + checklist de anti-padrões consolidados de The Science of Scientific Writing (Gopen & Swan), The Elements of Style (Strunk & White) e Comunicação em Prosa Moderna (Othon M. Garcia)",
       "SKILL.md: seção 'Princípios dos clássicos de escrita' com mapeamento das regras para as 9 etapas do pipeline + 12 regras de ouro + anti-padrões mais frequentes"

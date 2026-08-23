@@ -11,6 +11,7 @@ de qualidade, preservando fatos, entidades e citações.
 - `profiles/default.yaml` — 5 perfis editoriais configuráveis
 - `references/patterns.md` — 33 padrões de "AI writing" a evitar
 - `references/writing-principles.md` — princípios dos clássicos de escrita (Gopen & Swan, Strunk & White, Othon Garcia)
+- `references/portuguese-writing-principles.md` — regras específicas do português pt-BR (Othon Garcia)
 - `references/ERE.md` — SDD / documento de arquitetura
 - `CLAUDE.md` — contexto para Claude Code / Codex
 - `README.md` — documentação pública

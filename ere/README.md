@@ -74,6 +74,7 @@ ere/
 ├── references/
 │   ├── patterns.md             # Catálogo de 33 padrões IA
 │   ├── writing-principles.md   # Princípios dos clássicos (Gopen & Swan, Strunk & White, Othon Garcia)
+│   ├── portuguese-writing-principles.md  # Regras do português pt-BR (Othon Garcia)
 │   └── ERE.md                  # SDD original (referência)
 ├── manifest.json               # Metadados de distribuição
 ├── release.json                # Changelog de releases

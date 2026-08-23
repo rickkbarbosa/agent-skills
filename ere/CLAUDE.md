@@ -49,5 +49,7 @@ python3 scripts/ere.py profile technical         # inspeciona perfil
 Requires Python 3.10+ (stdlib only). Documento de arquitetura completo em
 `references/ERE.md`; catálogo de padrões de IA em `references/patterns.md`;
 princípios dos clássicos de escrita (Gopen & Swan, Strunk & White, Othon
-Garcia) em `references/writing-principles.md` — consulte o catálogo ao
-refinar estrutura, clareza, precisão ou argumentação.
+Garcia) em `references/writing-principles.md` — consulte ao refinar
+estrutura, clareza, precisão ou argumentação. Para texto em português,
+consulte também `references/portuguese-writing-principles.md` (ordem de
+colocação, colocação pronominal, regência, gerúndio, vícios de linguagem).

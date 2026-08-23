@@ -5,7 +5,7 @@ description: >-
   editorialmente refinado: mais natural, menos previsível, com variação de
   ritmo, léxico, estrutura e estilo. Preserva fatos, entidades e citações.
   Alternativa com mais profundidade que o humanizer tradicional.
-version: 1.2.0
+version: 1.3.0
 author: Gabi (Hermes Agent) + Rickk Barbosa
 license: MIT
 platforms: [linux, darwin]
@@ -277,6 +277,42 @@ Prosa Moderna* (Othon M. Garcia).
 - Falsa causalidade: correlação tratada como causa [OG]
 - Passiva sem agente quando o agente é conhecido [SW][GS]
 
+## Português (pt-BR)
+
+Refinar texto em português exige regras próprias da língua — ordem de
+colocação, colocação pronominal, regência, gerúndio, vícios de linguagem.
+O catálogo completo (33 princípios organizados em G/H/I/J/K + checklist de
+anti-padrões pt-BR) está em `references/portuguese-writing-principles.md`,
+extraído de *Comunicação em Prosa Moderna* (Othon M. Garcia).
+
+### Regras de ouro do português
+
+1. **Ordem direta é a norma; inversão só com propósito** [G1] — anteponha termo apenas para ênfase, clareza, ritmo ou eufonia; inversão gratuita soa empolada.
+2. **Antepôs objeto/predicativo? Retome com pronome** [G2] — "o homem... fê-lo"; sem a retomada (torneio pleonástico), a inversão fica truncada.
+3. **"E" nem sempre é adição** [G5] — falsa coordenação: causa → "porque", consequência → "por isso", oposição → "mas". Explicite a relação lógica.
+4. **Período tenso: principal no fim para suspense; frouxo: principal primeiro para texto direto** [G3] — nunca alongue a prótase além da atenção do leitor.
+5. **Frase de arrastão e ladainha são defeitos** [G7][G8] — "Então... mas aí... então..."; parágrafo amarrado por "e" — subordine e varie conectivos.
+6. **Gerúndio: ação secundária, nunca adjetivo** [I1] — "tendo objeto próprio" → "com objeto próprio"; evite "vou estar fazendo".
+7. **Anfibolia: o leitor precisa saber quem faz o quê** [J3] — "O pai viu o filho sair" é ambíguo; pronome com referente único.
+8. **Pleonasmo vicioso é erro; intencional é ênfase** [J4] — corte "subir para cima", "planejamento prévio"; preserve "vi com meus próprios olhos" só com carga expressiva real.
+9. **Preciosismo é vício, não virtude** [J5] — "óbito" → "morte"; se a palavra exige dicionário e há sinônimo comum, substitua.
+10. **Cacofonia e eco quebram a leitura** [K1] — leia em voz alta: "boca dela", série de "ção".
+11. **Colocação pronominal: norma culta sem artificialidade** [I5] — próclise após negativas/advérbios/relativos; ênclise em início; sem "me parece" em texto formal quando a norma pede atração.
+12. **Carga valorativa contamina texto objetivo** [J8] — "burocrata" vs. "funcionário"; troque pelo termo neutro se o fato não sustenta o juízo.
+
+### Anti-padrões pt-BR mais frequentes
+
+- Falsa coordenação: "e" escondendo causa/consequência/oposição [G5]
+- Frase de arrastão: "Então... mas aí... então... aí..." [G7]
+- Fragmento vicioso: gerúndio isolado por ponto por descuido [G10]
+- Correlações quebradas: "não tanto... mas também" [H2]
+- Solecismos: "haviam pessoas", "fazem cinco anos", "a gente vamos" [I3]
+- Regência errada: "assistir o filme", "preferir X do que Y" [I4]
+- Pleonasmo vicioso: "subir para cima", "entrar para dentro", "surpresa inesperada" [J4]
+- Clichês: "vale ressaltar", "cabe destacar", "frio de rachar" [J6]
+- Muletas retóricas: "no que tange a", "com vistas a", "faz-se mister" [J9]
+- Cacofonia: "boca dela", "cada lado" [K1]
+
 ## Exemplo
 
 ### Entrada
@@ -334,6 +370,7 @@ The `pgpy` library fails with `ModuleNotFoundError: No module named 'imghdr'` be
 | `profiles/default.yaml` | Perfis editoriais: default, technical, corporate, creative, minimal |
 | `references/patterns.md` | Catálogo de padrões de IA a evitar (33 padrões) |
 | `references/writing-principles.md` | Princípios dos clássicos de escrita: 46 regras + anti-padrões (Gopen & Swan, Strunk & White, Othon Garcia) |
+| `references/portuguese-writing-principles.md` | Português pt-BR: 33 regras da língua (ordem, colocação pronominal, regência, gerúndio, vícios) + anti-padrões (Othon Garcia) |
 | `references/ERE.md` | Documento de arquitetura completo (SDD original) |
 
 ## Compatibilidade entre agentes
