@@ -1,0 +1,98 @@
+# Release automatizada de skills — agent-skills
+#
+# Dispara ao push de tag no formato v<versão>-<skill> (ex.: v1.3.0-ere,
+# v2.4.2-ssh-executor). Empacota o diretório da skill e cria a release
+# com os artefatos do template dual-platform:
+#   - <skill>-<versão>.zip       → Hermes (extrair em ~/.hermes/skills/)
+#   - <skill>-<versão>.skill     → OpenClaw (tar.gz do diretório)
+#   - <skill>-<versão>.sha256    → checksum de ambos
+#
+# O corpo da release é gerado a partir do changelog em <skill>/release.json.
+# Não requer PAT: usa o GITHUB_TOKEN automático do Actions.
+
+name: release-skill
+
+on:
+  push:
+    tags:
+      - 'v*-*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract skill name and version from tag
+        id: meta
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"        # v1.3.0-ere
+          SKILL="${TAG##*-}"                    # ere (último segmento)
+          VERSION="${TAG%-*}"                   # v1.3.0
+          VERSION="${VERSION#v}"                # 1.3.0
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "skill=$SKILL" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Tag: $TAG | Skill: $SKILL | Versão: $VERSION"
+
+      - name: Validate skill directory
+        run: |
+          SKILL="${{ steps.meta.outputs.skill }}"
+          if [ ! -f "$SKILL/SKILL.md" ]; then
+            echo "❌ Diretório '$SKILL' não contém SKILL.md. A tag deve ser v<versão>-<nome-do-diretório-da-skill>."
+            exit 1
+          fi
+          echo "✅ Skill válida: $SKILL"
+
+      - name: Build artifacts
+        run: |
+          SKILL="${{ steps.meta.outputs.skill }}"
+          VER="${{ steps.meta.outputs.version }}"
+          BASE="${SKILL}-${VER}"
+          # .zip (Hermes) — conteúdo do diretório da skill
+          (cd "$SKILL" && zip -qr "../${BASE}.zip" . -x '*.git*' -x '__pycache__/*')
+          # .skill (OpenClaw) — tar.gz do diretório da skill
+          tar -czf "${BASE}.skill" "$SKILL"
+          # checksum
+          sha256sum "${BASE}.zip" "${BASE}.skill" > "${BASE}.sha256"
+          ls -la "${BASE}".*
+
+      - name: Generate release notes
+        run: |
+          SKILL="${{ steps.meta.outputs.skill }}"
+          VER="${{ steps.meta.outputs.version }}"
+          python3 - <<'EOF'
+          import json, pathlib
+          skill = "${{ steps.meta.outputs.skill }}"
+          ver = "${{ steps.meta.outputs.version }}"
+          rj = json.loads(pathlib.Path(f"{skill}/release.json").read_text())
+          lines = [f"# {skill} v{ver}", ""]
+          changelog = rj.get("changelog", {})
+          if ver in changelog:
+              lines.append("## Changelog")
+              for item in changelog[ver]:
+                  lines.append(f"- {item}")
+          upcoming = rj.get("upcoming")
+          if upcoming:
+              lines.append("")
+              lines.append("## Próximos passos")
+              for item in upcoming:
+                  lines.append(f"- {item}")
+          notes = "\n".join(lines) + "\n"
+          pathlib.Path("NOTES.md").write_text(notes)
+          print(notes)
+          EOF
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "${{ steps.meta.outputs.skill }} v${{ steps.meta.outputs.version }}"
+          body_path: NOTES.md
+          files: |
+            ${{ steps.meta.outputs.skill }}-${{ steps.meta.outputs.version }}.zip
+            ${{ steps.meta.outputs.skill }}-${{ steps.meta.outputs.version }}.skill
+            ${{ steps.meta.outputs.skill }}-${{ steps.meta.outputs.version }}.sha256
