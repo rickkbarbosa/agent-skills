@@ -76,6 +76,24 @@ Transforma texto gerado por LLMs em conteúdo editorialmente refinado: mais natu
 
 ---
 
+### 5. **Speechify TTS**
+Localização: `speechfy/`
+
+Texto-para-fala multi-provider que gera voice messages `.ogg` (Opus) a partir de texto usando a **Speechify API** (primária) com fallback automático para **Edge TTS** (Microsoft). Este skill permite:
+
+- Saída `.ogg` com codec Opus — voice bubble nativa no Telegram (via prefixo `MEDIA:`)
+- Fallback automático Edge TTS com conversão MP3→Opus via ffmpeg
+- Resolução robusta do binário edge-tts (env → PATH → locais conhecidos)
+- Suporte completo a SSML: emoções (`<speechify:style>`), prosody (pitch/rate/volume), pausas e ênfase
+- Resolução de chave via variável de ambiente ou vault-resolver
+
+**Requisitos:** `python3`, `ffmpeg` (libopus); `edge-tts` opcional (só fallback)
+**Sistemas Operacionais:** Linux, macOS
+
+**Leia mais:** [speechfy/SKILL.md](speechfy/SKILL.md)
+
+---
+
 ## 🚀 Como Usar
 
 Cada skill é um pacote independente contendo:
@@ -121,6 +139,16 @@ openclaw-skills/
 │   ├── release.json
 │   ├── scripts/
 │   ├── profiles/
+│   └── references/
+├── speechfy/
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── manifest.json
+│   ├── release.json
+│   ├── .env.example
+│   ├── scripts/
+│   ├── docs/
+│   ├── examples/
 │   └── references/
 └── zabbix-connector/
     ├── SKILL.md
@@ -284,6 +312,16 @@ openclaw-skills/
 │   ├── release.json
 │   ├── scripts/
 │   ├── profiles/
+│   └── references/
+├── speechfy/
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── manifest.json
+│   ├── release.json
+│   ├── .env.example
+│   ├── scripts/
+│   ├── docs/
+│   ├── examples/
 │   └── references/
 └── zabbix-connector/
     ├── SKILL.md
