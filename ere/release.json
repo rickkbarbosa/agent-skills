@@ -1,7 +1,11 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "date": "2026-08-23",
   "changelog": {
+    "1.4.0": [
+      "Instruções bilíngues EN + PT em SKILL.md, README.md, CLAUDE.md e AGENTS.md (frontmatter description e manifest também)",
+      "Pipeline, regras de ouro, perfis, mapeamento dos clássicos e seção pt-BR agora com conteúdo paralelo inglês/português"
+    ],
     "1.3.0": [
       "Português pt-BR (references/portuguese-writing-principles.md): 33 regras específicas da língua + checklist de anti-padrões, aprofundamento de Comunicação em Prosa Moderna (Othon M. Garcia) — ordem de colocação/inversão, período tenso vs frouxo, falsa coordenação, frase de arrastão/ladainha/fragmentária, paralelismo e correlações, gerúndio, concordância/regência, colocação pronominal, polissemia, anfibologia, pleonasmo, preciosismo, clichês, cacofonia/eco",
       "SKILL.md: seção 'Português (pt-BR)' com 12 regras de ouro da língua + anti-padrões pt-BR mais frequentes"

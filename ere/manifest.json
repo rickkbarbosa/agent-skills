@@ -1,10 +1,10 @@
 {
   "name": "ere",
-  "version": "1.3.0",
-  "description": "Editorial Refinement Engine — transforma texto gerado por LLMs em conteúdo editorialmente refinado com variação de ritmo, léxico, estrutura e estilo. Preserva fatos e entidades.",
+  "version": "1.4.0",
+  "description": "Editorial Refinement Engine — transforms LLM text into editorially refined prose preserving facts (English + Portuguese pt-BR). / Transforma texto de LLM em prosa editorial refinada preservando fatos (inglês + português pt-BR).",
   "author": "Rickk Barbosa",
   "license": "MIT",
-  "tags": ["editorial", "refinement", "writing", "humanization", "text-quality"],
+  "tags": ["editorial", "refinement", "writing", "humanization", "text-quality", "bilingual"],
   "platforms": ["hermes", "openclaw", "claude-code", "codex", "generic"],
   "requires": {
     "bins": ["python3"],

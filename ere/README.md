@@ -1,24 +1,30 @@
 # ERE — Editorial Refinement Engine
 
+Multi-agent skill that transforms LLM-generated text into editorially refined
+content. Compatible with **Hermes Agent**, **OpenClaw**, **Claude Code** and
+**Codex**. Bilingual instructions: **English** and **Portuguese (pt-BR)**. /
 Skill multi-agente que transforma texto gerado por LLMs em conteúdo
 editorialmente refinado. Compatível com **Hermes Agent**, **OpenClaw**,
-**Claude Code** e **Codex**.
+**Claude Code** e **Codex**. Instruções bilíngues: **inglês** e **português (pt-BR)**.
 
-## O que faz
+## What it does / O que faz
 
-- **Preserva fatos:** entidades, números, datas e citações são congelados antes da transformação
-- **Aplica motores editoriais:** estilo, estrutura, ritmo, léxico, conectores, introdução, contexto
-- **Remove padrões de IA:** 33 padrões catalogados (clichês, repetições, linguagem mecânica)
-- **Métricas quantitativas:** readability (Flesch), diff, composite quality score
-- **5 perfis:** default (jornalístico), technical, corporate, creative, minimal
+- **Preserves facts / preserva fatos:** entities, numbers, dates and quotes are frozen before transformation / entidades, números, datas e citações são congelados antes da transformação
+- **Applies editorial engines / aplica motores editoriais:** style, structure, rhythm, lexicon, connectors, intro, context / estilo, estrutura, ritmo, léxico, conectores, introdução, contexto
+- **Removes AI patterns / remove padrões de IA:** 33 catalogued patterns (clichés, repetitions, mechanical language) / 33 padrões catalogados
+- **Quantitative metrics / métricas quantitativas:** readability (Flesch), diff, composite quality score / legibilidade (Flesch), diff, score composto
+- **5 profiles / 5 perfis:** default (journalistic), technical, corporate, creative, minimal
 
-## Diferença do humanizer tradicional
+## Difference from traditional humanizer / Diferença do humanizer tradicional
 
-O humanizer original foca em remover padrões de detecção de IA. O ERE vai além: aplica
-técnicas editoriais reais (variação de ritmo, estrutura de parágrafos, riqueza lexical)
-para produzir texto com qualidade de editor humano — não apenas "indetectável".
+The original humanizer focuses on removing AI-detection patterns. ERE goes
+further: it applies real editorial techniques (rhythm variation, paragraph
+structure, lexical richness) to produce text with human-editor quality — not
+just "undetectable". / O humanizer original foca em remover padrões de
+detecção de IA. O ERE vai além: aplica técnicas editoriais reais para
+produzir texto com qualidade de editor humano — não apenas "indetectável".
 
-## Instalação
+## Installation / Instalação
 
 ### Hermes Agent
 
@@ -30,7 +36,7 @@ cp -r ere/ ~/.hermes/skills/ere/
 
 ```bash
 cp -r ere/ ~/.openclaw/skills/ere/
-# ou empacote como .skill (tar.gz do diretório)
+# or package as .skill (tar.gz of the directory)
 ```
 
 ### Claude Code
@@ -47,54 +53,57 @@ mkdir -p .agents/skills/ere
 cp -r ere/* .agents/skills/ere/
 ```
 
-## Uso
+## Usage / Uso
 
 ```
-ERE: refina este texto com perfil default
-[texto]
+ERE: refina este texto com perfil default       (PT)
+ERE: refine this text with default profile      (EN)
+[text / texto]
 
-ERE: perfil technical, nível 40
-[texto técnico]
+ERE: perfil technical, nível 40                 (PT)
+ERE: technical profile, level 40                (EN)
+[texto técnico / technical text]
 
-ERE: refina e analisa
-[texto]
+ERE: refina e analisa                           (PT)
+ERE: refine and analyze                         (EN)
+[text / texto]
 ```
 
-## Estrutura
+## Structure / Estrutura
 
 ```
 ere/
-├── SKILL.md                    # Instruções para o agente (dual-platform)
-├── CLAUDE.md                   # Contexto para Claude Code / Codex
-├── AGENTS.md                   # Regras de workspace
+├── SKILL.md                    # Agent instructions, bilingual / instruções para o agente (bilíngue)
+├── CLAUDE.md                   # Context for Claude Code / Codex (bilingual)
+├── AGENTS.md                   # Workspace rules (bilingual)
 ├── scripts/
-│   └── ere.py                 # Análise quantitativa (stdlib)
+│   └── ere.py                 # Quantitative analysis (stdlib) / análise quantitativa
 ├── profiles/
-│   └── default.yaml            # Perfis editoriais (5 perfis)
+│   └── default.yaml            # Editorial profiles / perfis editoriais
 ├── references/
-│   ├── patterns.md             # Catálogo de 33 padrões IA
-│   ├── writing-principles.md   # Princípios dos clássicos (Gopen & Swan, Strunk & White, Othon Garcia)
-│   ├── portuguese-writing-principles.md  # Regras do português pt-BR (Othon Garcia)
-│   └── ERE.md                  # SDD original (referência)
-├── manifest.json               # Metadados de distribuição
-├── release.json                # Changelog de releases
+│   ├── patterns.md             # 33 AI patterns / padrões de IA
+│   ├── writing-principles.md   # Classics' principles / princípios dos clássicos (Gopen & Swan, Strunk & White, Othon Garcia)
+│   ├── portuguese-writing-principles.md  # pt-BR language rules / regras do português pt-BR
+│   └── ERE.md                  # Architecture (SDD) / SDD original
+├── manifest.json               # Distribution metadata / metadados de distribuição
+├── release.json                # Release changelog / changelog de releases
 └── README.md
 ```
 
-## Requisitos
+## Requirements / Requisitos
 
-- Python 3.10+ (stdlib apenas — sem dependências externas)
-- Qualquer harness de agente que suporte skills em Markdown
+- Python 3.10+ (stdlib only — no external dependencies / stdlib apenas — sem dependências externas)
+- Any agent harness supporting Markdown skills / qualquer harness de agente que suporte skills em Markdown
 
-## Compatibilidade
+## Compatibility / Compatibilidade
 
-| Agente | Arquivo de entrada |
-|--------|--------------------|
+| Agent / Agente | Entry file / Arquivo de entrada |
+|--------------------|--------------------|
 | Hermes Agent | `SKILL.md` (metadata.hermes) |
 | OpenClaw | `SKILL.md` (metadata.openclaw) |
 | Claude Code | `SKILL.md` + `CLAUDE.md` |
 | Codex | `SKILL.md` + `AGENTS.md` |
 
-## Licença
+## License / Licença
 
 MIT

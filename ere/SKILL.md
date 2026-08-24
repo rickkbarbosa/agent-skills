@@ -1,18 +1,21 @@
 ---
 name: ere
 description: >-
-  Editorial Refinement Engine — transforma texto gerado por LLMs em conteúdo
-  editorialmente refinado: mais natural, menos previsível, com variação de
-  ritmo, léxico, estrutura e estilo. Preserva fatos, entidades e citações.
-  Alternativa com mais profundidade que o humanizer tradicional.
-version: 1.3.0
+  Editorial Refinement Engine — transforms LLM-generated text into
+  editorially refined prose: more natural, less predictable, with varied
+  rhythm, lexicon, structure and style, preserving facts, entities and
+  quotes. English and Portuguese (pt-BR). / Transforma texto gerado por
+  LLMs em prosa editorial refinada: mais natural, menos previsível, com
+  variação de ritmo, léxico, estrutura e estilo, preservando fatos,
+  entidades e citações. Inglês e português (pt-BR).
+version: 1.4.0
 author: Gabi (Hermes Agent) + Rickk Barbosa
 license: MIT
 platforms: [linux, darwin]
-tags: [editorial, refinement, writing, humanization, text-quality]
+tags: [editorial, refinement, writing, humanization, text-quality, bilingual]
 metadata:
   hermes:
-    tags: [editorial, refinement, writing, humanization, text-quality]
+    tags: [editorial, refinement, writing, humanization, text-quality, bilingual]
     category: productivity
     related_skills: []
     requires_toolsets: [terminal]
@@ -27,295 +30,304 @@ metadata:
 
 # ERE — Editorial Refinement Engine
 
-Transforma texto de IA em conteúdo editorial profissional — sem fabricar fatos,
-sem perder informações, sem soar como "texto de robô".
+Transforms AI text into professional editorial content — without fabricating
+facts, losing information, or sounding like "robot text". Works in **English**
+and **Portuguese (pt-BR)**. / Transforma texto de IA em conteúdo editorial
+profissional — sem fabricar fatos, sem perder informações, sem soar como
+"texto de robô". Funciona em **inglês** e **português (pt-BR)**.
 
-## Diferença do humanizer tradicional
+## What it does / O que faz
+
+- **Preserves facts:** entities, numbers, dates and quotes are frozen before any transformation / entidades, números, datas e citações são congelados antes da transformação
+- **Applies editorial engines:** style, structure, rhythm, lexicon, connectors, intro, context / aplica motores editoriais: estilo, estrutura, ritmo, léxico, conectores, introdução, contexto
+- **Removes AI patterns:** 33 catalogued patterns (clichés, repetitions, mechanical language) / 33 padrões catalogados (clichês, repetições, linguagem mecânica)
+- **Quantitative metrics:** readability (Flesch), diff, composite quality score / métricas quantitativas: legibilidade (Flesch), diff, score de qualidade composto
+- **5 profiles:** default (journalistic), technical, corporate, creative, minimal / 5 perfis: default (jornalístico), technical, corporate, creative, minimal
+
+## Difference from traditional humanizer / Diferença do humanizer tradicional
 
 | Humanizer (blader/humanizer) | ERE |
 |---|---|
-| Remove 33 padrões de "AI writing" | Aplica motores editoriais: estilo, ritmo, léxico, estrutura |
-| Foco: não parecer IA | Foco: qualidade editorial + legibilidade + naturalidade |
-| Única passagem | Pipeline com análise quantitativa |
-| Sem perfil editorial | 5 perfis: default, technical, corporate, creative, minimal |
+| Removes 33 "AI writing" patterns / remove 33 padrões de "AI writing" | Applies editorial engines: style, rhythm, lexicon, structure / aplica motores editoriais |
+| Focus: not sounding like AI / foco: não parecer IA | Focus: editorial quality + readability + naturalness / foco: qualidade editorial + legibilidade + naturalidade |
+| Single pass / única passagem | Pipeline with quantitative analysis / pipeline com análise quantitativa |
+| No editorial profile / sem perfil editorial | 5 profiles / 5 perfis |
 
-## Quando usar
+## When to use / Quando usar
 
-- "Refina este texto" / "Melhora a qualidade editorial deste artigo"
-- "Humaniza este conteúdo mantendo os fatos"
-- "Aplica perfil jornalístico neste texto técnico"
-- "ERE: refina com perfil creative nível 75"
+- "Refine this text" / "Refina este texto" — "Improve the editorial quality of this article" / "Melhora a qualidade editorial deste artigo"
+- "Humanize this content while keeping the facts" / "Humaniza este conteúdo mantendo os fatos"
+- "Apply a journalistic profile to this technical text" / "Aplica perfil jornalístico neste texto técnico"
+- "ERE: refine with creative profile level 75" / "ERE: refina com perfil creative nível 75"
 
-## Quando NÃO usar
+## When NOT to use / Quando NÃO usar
 
-- Tradução (use ferramenta de tradução)
-- Correção gramatical simples (use corretor ortográfico)
-- Geração de conteúdo do zero (use o modelo base)
-- Textos que dependem de formatação exata (código, tabelas, JSON)
+- Translation / tradução (use a translation tool)
+- Simple grammar correction / correção gramatical simples (use a spell-checker)
+- Generating content from scratch / geração de conteúdo do zero (use the base model)
+- Text that depends on exact formatting (code, tables, JSON) / textos que dependem de formatação exata (código, tabelas, JSON)
 
-## Como usar
+## How to use / Como usar
 
-### Invocação básica
-
-```
-ERE: refina este texto com perfil default
-[cole o texto aqui]
-```
-
-### Com perfil e nível
+### Basic invocation / Invocação básica
 
 ```
-ERE: perfil technical, nível 40
-[texto técnico]
+ERE: refina este texto com perfil default     (PT)
+ERE: refine this text with default profile    (EN)
+[cole o texto aqui / paste the text here]
 ```
 
-### Com análise de qualidade
+### With profile and level / Com perfil e nível
 
 ```
-ERE: refina e analisa
-[texto]
+ERE: perfil technical, nível 40               (PT)
+ERE: technical profile, level 40              (EN)
+[texto técnico / technical text]
 ```
 
-## Pipeline de Refinamento
+### With quality analysis / Com análise de qualidade
 
-Quando o ERE é invocado, siga este pipeline em sequência:
+```
+ERE: refina e analisa                         (PT)
+ERE: refine and analyze                       (EN)
+[texto / text]
+```
 
-### 1. PRESERVAÇÃO (Fact Preservation)
+## Refinement Pipeline / Pipeline de Refinamento
 
-**ANTES de qualquer transformação**, identifique e congele:
+When ERE is invoked, follow this pipeline in sequence. / Quando o ERE é
+invocado, siga este pipeline em sequência.
 
-- **Entidades nomeadas:** pessoas, empresas, produtos, locais
-- **Números e datas:** valores, percentuais, anos, horários
-- **Citações literais:** texto entre aspas, falas atribuídas
-- **Termos técnicos:** siglas, jargão do domínio
+### 1. PRESERVATION / PRESERVAÇÃO (Fact Preservation)
 
-**Regra:** estas informações NÃO podem ser alteradas, parafraseadas ou omitidas.
-Se aparecerem no texto original, devem aparecer idênticas no texto refinado.
+**Before any transformation**, identify and freeze: / **ANTES de qualquer transformação**, identifique e congele:
 
-### 2. ESTILO (Style Selector)
+- **Named entities / entidades nomeadas:** people, companies, products, places / pessoas, empresas, produtos, locais
+- **Numbers and dates / números e datas:** values, percentages, years, times / valores, percentuais, anos, horários
+- **Literal quotes / citações literais:** text in quotation marks, attributed speech / texto entre aspas, falas atribuídas
+- **Technical terms / termos técnicos:** acronyms, domain jargon / siglas, jargão do domínio
 
-Ajuste o registro conforme o perfil:
+**Rule / Regra:** this information CANNOT be altered, paraphrased or omitted. If it appears in the original, it must appear identically in the refined text. / estas informações NÃO podem ser alteradas, parafraseadas ou omitidas.
 
-| Perfil | Registro | Exemplo de tom |
+### 2. STYLE / ESTILO (Style Selector)
+
+Adjust register according to the profile / Ajuste o registro conforme o perfil:
+
+| Profile / Perfil | Register / Registro | Tone example / Exemplo de tom |
 |--------|----------|----------------|
-| default (journalistic) | Neutro-profissional | "O projeto foi lançado em março" |
-| technical | Objetivo-técnico | "A API retorna HTTP 200 com payload JSON" |
-| corporate | Formal-empresarial | "A organização implementou a iniciativa" |
-| creative | Expressivo-envolvente | "Março trouxe o projeto à vida" |
-| minimal | Direto-enxuto | "Projeto lançado em março" |
+| default (journalistic) | Neutral-professional / neutro-profissional | "The project was launched in March" / "O projeto foi lançado em março" |
+| technical | Objective-technical / objetivo-técnico | "The API returns HTTP 200 with a JSON payload" / "A API retorna HTTP 200 com payload JSON" |
+| corporate | Formal-business / formal-empresarial | "The organization implemented the initiative" / "A organização implementou a iniciativa" |
+| creative | Expressive-engaging / expressivo-envolvente | "March brought the project to life" / "Março trouxe o projeto à vida" |
+| minimal | Direct-lean / direto-enxuto | "Project launched in March" / "Projeto lançado em março" |
 
-### 3. ESTRUTURA (Structure Engine)
+### 3. STRUCTURE / ESTRUTURA (Structure Engine)
 
-- Varie a abertura: não comece sempre com sujeito + verbo
-- Alterne entre parágrafos descritivos e analíticos
-- Se o original tem 3 parágrafos de background, condense em 1-2
-- Se o original pula direto para detalhes sem contexto, adicione 1 frase de abertura
-- Respeite o `paragraph_size` do perfil
+- Vary the opening: do not always start with subject + verb / varie a abertura: não comece sempre com sujeito + verbo
+- Alternate descriptive and analytical paragraphs / alterne entre parágrafos descritivos e analíticos
+- If the original has 3 background paragraphs, condense to 1-2 / se o original tem 3 parágrafos de background, condense em 1-2
+- If the original jumps straight to details without context, add 1 framing sentence / se o original pula direto para detalhes sem contexto, adicione 1 frase de abertura
+- Respect the profile's `paragraph_size` / respeite o `paragraph_size` do perfil
 
-### 4. RITMO (Rhythm Engine)
+### 4. RHYTHM / RITMO (Rhythm Engine)
 
-- **Varie o comprimento das frases.** Se o original tem 5 frases de ~20 palavras,
-  produza algo como: 8, 22, 5, 18, 12 palavras
-- Quebre períodos muito longos (>40 palavras em pt-BR, >35 em en)
-- Una fragmentos muito curtos consecutivos se soarem telegráficos
-- Evite mais de 3 frases com mesma estrutura sintática em sequência
-- Alvo: desvio padrão entre 5 e 12 palavras (medido pelo `ere.py analyze`)
+- **Vary sentence length / varie o comprimento das frases.** If the original has 5 sentences of ~20 words, produce something like: 8, 22, 5, 18, 12 words
+- Break very long periods (>40 words in pt-BR, >35 in EN) / quebre períodos muito longos (>40 palavras em pt-BR, >35 em en)
+- Join consecutive ultra-short fragments if they sound telegraphic / una fragmentos muito curtos consecutivos se soarem telegráficos
+- Avoid more than 3 sentences with the same syntactic structure in a row / evite mais de 3 frases com mesma estrutura sintática em sequência
+- Target: standard deviation between 5 and 12 words (measured by `ere.py analyze`) / alvo: desvio padrão entre 5 e 12 palavras (medido pelo `ere.py analyze`)
 
-### 5. LÉXICO (Lexical Engine)
+### 5. LEXICON / LÉXICO (Lexical Engine)
 
-- **Substitua palavras repetidas** em parágrafo próximo (distância < 50 palavras)
-- **Elimine clichês de IA:**
-  - "é importante notar que" → remova ou use "note que"
-  - "desempenha um papel fundamental" → "é essencial para"
-  - "no mundo de hoje" / "no cenário atual" → remova
-  - "vale ressaltar" / "cabe destacar" → remova
-  - "não apenas... mas também" → simplifique
-  - "através de" (quando não é movimento físico) → "por meio de" ou "com"
-  - "enquanto" repetido como conector → varie com "ao passo que", "já", "por outro lado"
-- **Vocabulário:** use o campo `verbosity` do perfil para calibrar
-  - low: vocabulário enxuto, sem floreios
-  - high: vocabulário rico, com sinônimos precisos
+- **Replace repeated words** within nearby paragraphs (distance < 50 words) / **substitua palavras repetidas** em parágrafo próximo (distância < 50 palavras)
+- **Eliminate AI clichés / elimine clichês de IA:**
+  - "it is important to note that" → remove or use "note that" / "é importante notar que" → remova ou use "note que"
+  - "plays a fundamental role" → "is essential for" / "desempenha um papel fundamental" → "é essencial para"
+  - "in today's world" / "no mundo de hoje" → remove / remova
+  - "it is worth noting" / "vale ressaltar" → remove / remova
+  - "not only... but also" / "não apenas... mas também" → simplify / simplifique
+  - "through" (non-physical) → "by means of" / "através de" (não físico) → "por meio de" ou "com"
+- **Vocabulary / vocabulário:** use the profile's `verbosity` field — low: lean, no flourish / enxuto; high: rich, precise synonyms / rico, com sinônimos precisos
 
-### 6. CONECTORES (Connector Engine)
+### 6. CONNECTORS / CONECTORES (Connector Engine)
 
-- **Varie conectores.** Se o original usa "além disso" 3 vezes, use "também",
-  "ainda", "ademais", "some-se a isso"
-- **Reduza densidade.** Muitos conectores tornam o texto mecânico.
-  Alvo: 1 conector a cada 3-4 frases (verificado pelo `ere.py analyze`)
-- **Evite:** "primeiramente... segundamente... finalmente" (mecânico)
-  Prefira transições implícitas por sentido
+- **Vary connectors / varie conectores.** If the original uses "furthermore" 3 times, use "also", "moreover", "in addition" / se o original usa "além disso" 3 vezes, use "também", "ainda", "ademais"
+- **Reduce density / reduza densidade.** Target: 1 connector every 3-4 sentences (verified by `ere.py analyze`) / alvo: 1 conector a cada 3-4 frases
+- **Avoid / evite:** "firstly... secondly... finally" (mechanical) / "primeiramente... segundamente... finalmente" (mecânico)
 
-### 7. INTRODUÇÃO (Intro Generator)
+### 7. INTRODUCTION / INTRODUÇÃO (Intro Generator)
 
-- Varie o padrão de abertura:
-  - **Fato:** "Em março de 2026, o projeto atingiu 10 mil usuários"
-  - **Pergunta:** "O que acontece quando uma ferramenta open source atinge maturidade?"
-  - **Cena:** "Era uma manhã de deploy quando o alerta disparou"
-  - **Contraste:** "Enquanto o mercado apostava em IA proprietária, a equipe foi na direção oposta"
-  - **Direto:** "O projeto foi lançado. Os resultados surpreenderam."
-- A abertura deve corresponder ao perfil (creative usa mais variação; technical é mais direto)
+- Vary the opening pattern / varie o padrão de abertura:
+  - **Fact / fato:** "In March 2026, the project reached 10,000 users" / "Em março de 2026, o projeto atingiu 10 mil usuários"
+  - **Question / pergunta:** "What happens when an open-source tool reaches maturity?" / "O que acontece quando uma ferramenta open source atinge maturidade?"
+  - **Scene / cena:** "It was a deploy morning when the alert fired" / "Era uma manhã de deploy quando o alerta disparou"
+  - **Contrast / contraste:** "While the market bet on proprietary AI, the team went the other way" / "Enquanto o mercado apostava em IA proprietária, a equipe foi na direção oposta"
+  - **Direct / direto:** "The project launched. The results surprised." / "O projeto foi lançado. Os resultados surpreenderam."
+- The opening must match the profile (creative varies more; technical is more direct) / a abertura deve corresponder ao perfil (creative usa mais variação; technical é mais direto)
 
-### 8. CONTEXTO (Context Engine)
+### 8. CONTEXT / CONTEXTO (Context Engine)
 
-- Se o perfil tem `context: true`, enriqueça com informações implícitas no próprio texto
-- **NUNCA invente fatos, dados, citações ou referências externas**
-- Use apenas informações que já estão no texto ou são de conhecimento geral
-  e indiscutível (ex: "São Paulo é a maior cidade do Brasil")
-- Exemplo: se o texto menciona "Docker", pode adicionar "a plataforma de
-  containers" como aposição — isso é conhecimento geral, não invenção
+- If the profile has `context: true`, enrich with information implicit in the text itself / se o perfil tem `context: true`, enriqueça com informações implícitas no próprio texto
+- **NEVER invent facts, data, quotes or external references / NUNCA invente fatos, dados, citações ou referências externas**
+- Use only information already in the text or general undisputed knowledge / use apenas informações que já estão no texto ou são de conhecimento geral e indiscutível
+- Example / exemplo: if the text mentions "Docker", you may add "the container platform" as an apposition — general knowledge, not invention / se o texto menciona "Docker", pode adicionar "a plataforma de containers" como aposição — conhecimento geral, não invenção
 
-### 9. REVISÃO (AI Auditor)
+### 9. REVIEW / REVISÃO (AI Auditor)
 
-Após o refinamento, verifique:
+After refinement, verify / após o refinamento, verifique:
 
-- [ ] Nomes, números e datas estão idênticos ao original?
-- [ ] Citações literais não foram parafraseadas?
-- [ ] Nenhuma informação foi adicionada que não estava no original?
-- [ ] Não há repetição de palavras em parágrafos adjacentes?
-- [ ] As frases variam em comprimento?
-- [ ] O texto não contém clichês de IA?
-- [ ] O tom corresponde ao perfil solicitado?
+- [ ] Names, numbers and dates identical to the original? / nomes, números e datas estão idênticos ao original?
+- [ ] Literal quotes not paraphrased? / citações literais não foram parafraseadas?
+- [ ] No information added that was not in the original? / nenhuma informação foi adicionada que não estava no original?
+- [ ] No repeated words in adjacent paragraphs? / não há repetição de palavras em parágrafos adjacentes?
+- [ ] Sentences vary in length? / as frases variam em comprimento?
+- [ ] No AI clichés? / o texto não contém clichês de IA?
+- [ ] Tone matches the requested profile? / o tom corresponde ao perfil solicitado?
 
-## Análise Quantitativa
+## Quantitative Analysis / Análise Quantitativa
 
-Após gerar o texto refinado, execute o helper para métricas:
+After generating the refined text, run the helper for metrics / após gerar o texto refinado, execute o helper para métricas:
 
 ```bash
-# Salvar original e refinado
+# Save original and refined / salvar original e refinado
 echo "$ORIGINAL" > /tmp/ere_original.txt
 echo "$REFINED" > /tmp/ere_refined.txt
 
-# Analisar
+# Analyze / analisar
 python3 scripts/ere.py analyze /tmp/ere_refined.txt
 python3 scripts/ere.py diff /tmp/ere_original.txt /tmp/ere_refined.txt
 ```
 
-### Interpretação dos scores
+### Score interpretation / Interpretação dos scores
 
-| Score | Significado |
+| Score | Meaning / Significado |
 |-------|-------------|
-| 90-100 | Excelente — pronto para publicação |
-| 75-89 | Bom — pequenas melhorias possíveis |
-| 60-74 | Regular — revisar ritmo e léxico |
-| <60 | Insatisfatório — reaplicar refinamento |
+| 90-100 | Excellent — ready to publish / excelente — pronto para publicação |
+| 75-89 | Good — minor improvements possible / bom — pequenas melhorias possíveis |
+| 60-74 | Fair — review rhythm and lexicon / regular — revisar ritmo e léxico |
+| <60 | Unsatisfactory — reapply refinement / insatisfatório — reaplicar refinamento |
 
-## Perfis disponíveis
+## Profiles / Perfis
 
-| Perfil | Nível padrão | Ideal para |
+| Profile / Perfil | Default level / Nível padrão | Ideal for / Ideal para |
 |--------|-------------|------------|
-| `default` | 60 | Artigos, blog posts, conteúdo geral |
-| `technical` | 40 | Documentação, tutoriais, specs |
-| `corporate` | 50 | Comunicados, relatórios, apresentações |
-| `creative` | 75 | Storytelling, marketing, opinião |
-| `minimal` | 25 | Resumos, bullet points, notas |
+| `default` | 60 | Articles, blog posts, general content / artigos, blog posts, conteúdo geral |
+| `technical` | 40 | Documentation, tutorials, specs / documentação, tutoriais, specs |
+| `corporate` | 50 | Announcements, reports, presentations / comunicados, relatórios, apresentações |
+| `creative` | 75 | Storytelling, marketing, opinion / storytelling, marketing, opinião |
+| `minimal` | 25 | Summaries, bullet points, notes / resumos, bullet points, notas |
 
-Para usar: `ERE: perfil creative nível 80`
+Usage / uso: `ERE: creative profile level 80` / `ERE: perfil creative nível 80`
 
-## Níveis de refinamento
+## Refinement levels / Níveis de refinamento
 
-| Nível | Efeito |
+| Level / Nível | Effect / Efeito |
 |-------|--------|
-| 0-25 | Correções leves: ritmo, clichês, conectores repetidos |
-| 25-50 | Reestruturação moderada: varia parágrafos, melhora léxico |
-| 50-75 | Estilo editorial completo: intro, estrutura, contexto |
-| 75-100 | Reescrita profunda: preserva apenas fatos e entidades |
+| 0-25 | Light corrections: rhythm, clichés, repeated connectors / correções leves: ritmo, clichês, conectores repetidos |
+| 25-50 | Moderate restructuring: vary paragraphs, improve lexicon / reestruturação moderada: varia parágrafos, melhora léxico |
+| 50-75 | Full editorial style: intro, structure, context / estilo editorial completo: intro, estrutura, contexto |
+| 75-100 | Deep rewrite: preserves only facts and entities / reescrita profunda: preserva apenas fatos e entidades |
 
-## Regras de ouro
+## Golden Rules / Regras de ouro
 
-1. **NUNCA invente.** Sem fatos, dados, citações ou referências que não estejam no original.
-2. **NUNCA omita.** Toda informação factual do original deve aparecer no refinado.
-3. **NUNCA altere entidades.** Nomes, números, datas são sagrados.
-4. **SEMPRE varie.** Ritmo, léxico, conectores, estrutura — a variação é o que torna o texto humano.
-5. **O texto refinado deve ser indistinguível de um texto escrito por um bom editor humano** — não por uma IA tentando não parecer IA.
+1. **NEVER invent / NUNCA invente.** No facts, data, quotes or references not in the original / sem fatos, dados, citações ou referências que não estejam no original.
+2. **NEVER omit / NUNCA omita.** Every factual piece of the original must appear in the refined text / toda informação factual do original deve aparecer no refinado.
+3. **NEVER alter entities / NUNCA altere entidades.** Names, numbers, dates are sacred / nomes, números, datas são sagrados.
+4. **ALWAYS vary / SEMPRE varie.** Rhythm, lexicon, connectors, structure — variation is what makes text human / ritmo, léxico, conectores, estrutura — a variação é o que torna o texto humano.
+5. **The refined text must be indistinguishable from text written by a good human editor** — not an AI trying not to sound like AI / **o texto refinado deve ser indistinguível de um texto escrito por um bom editor humano** — não por uma IA tentando não parecer IA.
 
-## Princípios dos clássicos de escrita
+## Classics' writing principles / Princípios dos clássicos de escrita
 
-O ERE incorpora orientações de três obras de referência sobre refinamento de
-escrita. O catálogo completo (46 princípios + checklist de anti-padrões,
-organizados por categoria) está em `references/writing-principles.md`.
-Fontes: **[GS]** *The Science of Scientific Writing* (Gopen & Swan),
+ERE incorporates guidance from three reference works on writing refinement.
+The full catalogue (46 principles + anti-pattern checklist, organized by
+category) is in `references/writing-principles.md`. Sources / fontes:
+**[GS]** *The Science of Scientific Writing* (Gopen & Swan),
 **[SW]** *The Elements of Style* (Strunk & White), **[OG]** *Comunicação em
 Prosa Moderna* (Othon M. Garcia).
 
-### Mapeamento para o pipeline
+### Pipeline mapping / Mapeamento para o pipeline
 
-| Etapa do pipeline | Princípios aplicáveis |
+| Pipeline stage / Etapa | Applicable principles / Princípios aplicáveis |
 |---|---|
-| 1. Preservação | F1, F2 (fatos vs. indícios; validade das declarações) |
-| 2. Estilo | D1 (voz ativa), D2 (declarações positivas), D3 (segundo plano), C7 (substantivos/verbos), C6 (palavras simples) |
-| 3. Estrutura | A1 (planejamento), A2 (parágrafo-unidade), A3 (tópico frasal), A4 (desenvolvimento), A5 (coerência), A7 (um desenho) |
-| 4. Ritmo | B5 (uma unidade, um ponto), B8 (desdobrar períodos), E3 (fronteira de orações) |
-| 5. Léxico | C2 (precisão), C3 (generalização+especificação), C4 (concreto), C5 (omitir palavras), C8 (qualificadores) |
-| 6. Conectores | A5 (transição), E3 (pontuação de fronteira) |
-| 7. Introdução | A3 (tópico frasal), B7 (contexto antes do novo) |
-| 8. Contexto | C3 (especificação), B7 (contexto primeiro) |
-| 9. Revisão | B2 (posição de ênfase), B3 (posição de tópico), B4 (dado-novo), F4 (falácias), F5 (lacunas lógicas) |
+| 1. Preservation / preservação | F1, F2 (facts vs. clues; validity of claims) |
+| 2. Style / estilo | D1 (active voice), D2 (positive statements), D3 (background), C7 (nouns/verbs), C6 (plain words) |
+| 3. Structure / estrutura | A1 (planning), A2 (paragraph unit), A3 (topic sentence), A4 (development), A5 (coherence), A7 (one design) |
+| 4. Rhythm / ritmo | B5 (one unit, one point), B8 (unfold labyrinthine periods), E3 (clause boundaries) |
+| 5. Lexicon / léxico | C2 (precision), C3 (generalization+specification), C4 (concrete), C5 (omit words), C8 (qualifiers) |
+| 6. Connectors / conectores | A5 (transition), E3 (boundary punctuation) |
+| 7. Introduction / introdução | A3 (topic sentence), B7 (context before new) |
+| 8. Context / contexto | C3 (specification), B7 (context first) |
+| 9. Review / revisão | B2 (stress position), B3 (topic position), B4 (given-new), F4 (fallacies), F5 (logical gaps) |
 
-### Regras de ouro dos clássicos (as mais transformadoras)
+### Golden rules of the classics (most transformative) / Regras de ouro dos clássicos (as mais transformadoras)
 
-1. **Sujeito seguido do verbo** [GS] — nada com mais de ~8-10 palavras entre eles; material interposto é lido como interrupção e perde importância.
-2. **Posição de ênfase no fim** [GS][SW] — feche cada frase com a informação nova que merece destaque; nunca com verbo fraco ou anticlimático.
-3. **Dado no início, novo no fim** [GS] — posição de tópico = informação já mencionada (liga para trás); posição de ênfase = novidade. É o "problema nº 1 da escrita profissional".
-4. **Uma unidade, um ponto** [GS] — "frase longa demais" = mais candidatos a ênfase do que posições disponíveis. Divida ou crie posições secundárias (; e :).
-5. **Desdobre períodos labirínticos** [OG] — >35-40 palavras ou 3+ subordinadas antes da principal = reescreva, não pontue.
-6. **Aproxime termos relacionados** [OG][SW] — modificador longe do modificado gera ambiguidade; quando conflitar ênfase vs. clareza, a clareza vence.
-7. **Toda generalização exige especificação** [OG] — declaração geral precisa de fato, dado, exemplo ou razão logo a seguir; tópico frasal + desenvolvimento é o padrão.
-8. **Omita palavras desnecessárias** [SW] — "every word tell"; corte "a questão de saber se", "devido ao fato de que", qualificadores de enchimento (muito, bastante, meio).
-9. **Declarações positivas** [SW] — diga o que é, não o que não é; elimine condicionais de hesitação (poderia, talvez) sem incerteza real.
-10. **Clareza acima da forma** [OG] — elegância oca e fraseado bonito falseiam as ideias; se o sentido exigir releitura, reescreva.
-11. **Ação no verbo** [GS] — "quem faz o quê?"; ação central escondida em nominalização ou verbo vazio perde as pistas estruturais.
-12. **Fatos ≠ indícios** [OG] — evidência de indício pede "parece/provavelmente/sugere"; inferência apresentada como fato é falácia.
+1. **Subject followed by the verb** [GS] — nothing longer than ~8-10 words between them; interposed material reads as interruption / **sujeito seguido do verbo** — nada com mais de ~8-10 palavras entre eles.
+2. **Stress position at the end** [GS][SW] — close each sentence with the new information that deserves emphasis; never with a weak verb / **posição de ênfase no fim** — feche cada frase com a informação nova que merece destaque.
+3. **Given at the start, new at the end** [GS] — topic position = already-mentioned info; stress position = novelty / **dado no início, novo no fim** — posição de tópico = informação já mencionada.
+4. **One unit, one point** [GS] — "sentence too long" = more stress candidates than positions. Split or create secondary positions (; and :) / **uma unidade, um ponto** — divida ou crie posições secundárias.
+5. **Unfold labyrinthine periods** [OG] — >35-40 words or 3+ subordinate clauses before the main one: rewrite, don't punctuate / **desdobre períodos labirínticos** — reescreva, não pontue.
+6. **Keep related terms close** [OG][SW] — modifier far from modified creates ambiguity; when emphasis conflicts with clarity, clarity wins / **aproxime termos relacionados** — quando conflitar ênfase vs. clareza, a clareza vence.
+7. **Every generalization needs specification** [OG] — general claim needs fact, data, example or reason right after / **toda generalização exige especificação** — tópico frasal + desenvolvimento é o padrão.
+8. **Omit needless words** [SW] — "every word tell"; cut "the question of whether", fillers (very, really) / **omita palavras desnecessárias** — corte enchimentos e qualificadores.
+9. **Positive statements** [SW] — say what is, not what is not; remove hesitant conditionals (could, maybe) without real uncertainty / **declarações positivas** — diga o que é, não o que não é.
+10. **Clarity above form** [OG] — empty elegance falsifies ideas; if the meaning needs re-reading, rewrite / **clareza acima da forma** — se o sentido exigir releitura, reescreva.
+11. **Action in the verb** [GS] — "who does what?"; action hidden in nominalization loses structural cues / **ação no verbo** — ação central escondida em nominalização perde as pistas estruturais.
+12. **Facts ≠ clues** [OG] — clue-level evidence needs "seems/probably/suggests"; inference stated as fact is fallacy / **fatos ≠ indícios** — inferência apresentada como fato é falácia.
 
-### Anti-padrões mais frequentes
+### Most frequent anti-patterns / Anti-padrões mais frequentes
 
-- Comma splice e frase quebrada no meio de oração dependente [SW]
-- Frase que termina com material fraco ocupando a posição de ênfase [GS]
-- Informação nova estreando na posição de tópico [GS]
-- Termos genéricos onde caberia palavra específica ("árvore" → "palmeira") [OG]
-- Superlativos gratuitos e "um dos mais" [SW]
-- Petição de princípio: a declaração usada como prova ("dizer a mesma coisa com outras palavras") [OG]
-- Falsa causalidade: correlação tratada como causa [OG]
-- Passiva sem agente quando o agente é conhecido [SW][GS]
+- Comma splice and broken sentence mid-dependent-clause [SW]
+- Sentence ending with weak material in the stress position [GS]
+- New information opening in the topic position [GS]
+- Generic terms where a specific word fits ("tree" → "palm") [OG]
+- Gratuitous superlatives and "one of the most" [SW]
+- Begging the question: the claim used as proof [OG]
+- False causality: correlation treated as cause [OG]
+- Agentless passive when the agent is known [SW][GS]
 
-## Português (pt-BR)
+## Portuguese (pt-BR) / Português (pt-BR)
 
-Refinar texto em português exige regras próprias da língua — ordem de
-colocação, colocação pronominal, regência, gerúndio, vícios de linguagem.
-O catálogo completo (33 princípios organizados em G/H/I/J/K + checklist de
-anti-padrões pt-BR) está em `references/portuguese-writing-principles.md`,
-extraído de *Comunicação em Prosa Moderna* (Othon M. Garcia).
+Refining text in Portuguese demands language-specific rules — word order,
+pronoun placement, verb government, gerund usage, language vices. The full
+catalogue (33 principles organized in G/H/I/J/K + pt-BR anti-pattern
+checklist) is in `references/portuguese-writing-principles.md`, extracted
+from *Comunicação em Prosa Moderna* (Othon M. Garcia). / Refinar texto em
+português exige regras próprias da língua — ordem de colocação, colocação
+pronominal, regência, gerúndio, vícios de linguagem. O catálogo completo
+está em `references/portuguese-writing-principles.md`.
 
-### Regras de ouro do português
+### Portuguese golden rules / Regras de ouro do português
 
-1. **Ordem direta é a norma; inversão só com propósito** [G1] — anteponha termo apenas para ênfase, clareza, ritmo ou eufonia; inversão gratuita soa empolada.
-2. **Antepôs objeto/predicativo? Retome com pronome** [G2] — "o homem... fê-lo"; sem a retomada (torneio pleonástico), a inversão fica truncada.
-3. **"E" nem sempre é adição** [G5] — falsa coordenação: causa → "porque", consequência → "por isso", oposição → "mas". Explicite a relação lógica.
-4. **Período tenso: principal no fim para suspense; frouxo: principal primeiro para texto direto** [G3] — nunca alongue a prótase além da atenção do leitor.
-5. **Frase de arrastão e ladainha são defeitos** [G7][G8] — "Então... mas aí... então..."; parágrafo amarrado por "e" — subordine e varie conectivos.
-6. **Gerúndio: ação secundária, nunca adjetivo** [I1] — "tendo objeto próprio" → "com objeto próprio"; evite "vou estar fazendo".
-7. **Anfibolia: o leitor precisa saber quem faz o quê** [J3] — "O pai viu o filho sair" é ambíguo; pronome com referente único.
-8. **Pleonasmo vicioso é erro; intencional é ênfase** [J4] — corte "subir para cima", "planejamento prévio"; preserve "vi com meus próprios olhos" só com carga expressiva real.
-9. **Preciosismo é vício, não virtude** [J5] — "óbito" → "morte"; se a palavra exige dicionário e há sinônimo comum, substitua.
-10. **Cacofonia e eco quebram a leitura** [K1] — leia em voz alta: "boca dela", série de "ção".
-11. **Colocação pronominal: norma culta sem artificialidade** [I5] — próclise após negativas/advérbios/relativos; ênclise em início; sem "me parece" em texto formal quando a norma pede atração.
-12. **Carga valorativa contamina texto objetivo** [J8] — "burocrata" vs. "funcionário"; troque pelo termo neutro se o fato não sustenta o juízo.
+1. **Direct order is the norm; inversion only with purpose** [G1] — front a term only for emphasis, clarity, rhythm or euphony; gratuitous inversion sounds stilted / **ordem direta é a norma; inversão só com propósito**.
+2. **Fronted object/predicative? Resume with a pronoun** [G2] — "o homem... fê-lo"; without the resumption the inversion is truncated / **antepôs objeto/predicativo? retome com pronome**.
+3. **"E" is not always addition** [G5] — false coordination: cause → "porque", consequence → "por isso", opposition → "mas" / **"e" nem sempre é adição** — explicite a relação lógica.
+4. **Tense period: main clause at the end for suspense; loose: main clause first for direct text** [G3] / **período tenso: principal no fim para suspense; frouxo: principal primeiro para texto direto**.
+5. **Drag-on sentences and litany are defects** [G7][G8] — "Então... mas aí... então..."; paragraphs chained by "e" — subordinate and vary connectors / **frase de arrastão e ladainha são defeitos**.
+6. **Gerund: secondary action, never adjective** [I1] — "tendo objeto próprio" → "com objeto próprio"; avoid "vou estar fazendo" / **gerúndio: ação secundária, nunca adjetivo**.
+7. **Amphibology: the reader must know who does what** [J3] — "O pai viu o filho sair" is ambiguous; pronoun with a single referent / **anfibolia: o leitor precisa saber quem faz o quê**.
+8. **Vicious pleonasm is an error; intentional is emphasis** [J4] — cut "subir para cima", "planejamento prévio"; keep "vi com meus próprios olhos" only with real expressive weight / **pleonasmo vicioso é erro; intencional é ênfase**.
+9. **Preciosity is a vice, not a virtue** [J5] — "óbito" → "morte"; if the word requires a dictionary and there is a common synonym, replace / **preciosismo é vício, não virtude**.
+10. **Cacophony and echo break reading** [K1] — read aloud: "boca dela", "ção" series / **cacofonia e eco quebram a leitura** — leia em voz alta.
+11. **Pronoun placement: cultured norm without artificiality** [I5] — proclisis after negatives/adverbs/relatives; enclisis at start / **colocação pronominal: norma culta sem artificialidade**.
+12. **Evaluative load contaminates objective text** [J8] — "burocrata" vs. "funcionário"; use the neutral term if the fact doesn't support the judgment / **carga valorativa contamina texto objetivo**.
 
-### Anti-padrões pt-BR mais frequentes
+### Most frequent pt-BR anti-patterns / Anti-padrões pt-BR mais frequentes
 
-- Falsa coordenação: "e" escondendo causa/consequência/oposição [G5]
-- Frase de arrastão: "Então... mas aí... então... aí..." [G7]
-- Fragmento vicioso: gerúndio isolado por ponto por descuido [G10]
-- Correlações quebradas: "não tanto... mas também" [H2]
-- Solecismos: "haviam pessoas", "fazem cinco anos", "a gente vamos" [I3]
-- Regência errada: "assistir o filme", "preferir X do que Y" [I4]
-- Pleonasmo vicioso: "subir para cima", "entrar para dentro", "surpresa inesperada" [J4]
-- Clichês: "vale ressaltar", "cabe destacar", "frio de rachar" [J6]
-- Muletas retóricas: "no que tange a", "com vistas a", "faz-se mister" [J9]
-- Cacofonia: "boca dela", "cada lado" [K1]
+- False coordination: "e" hiding cause/consequence/opposition [G5]
+- Drag-on sentence: "Então... mas aí... então... aí..." [G7]
+- Vicious fragment: gerund isolated by a period by carelessness [G10]
+- Broken correlations: "não tanto... mas também" [H2]
+- Solecisms: "haviam pessoas", "fazem cinco anos", "a gente vamos" [I3]
+- Wrong government: "assistir o filme", "preferir X do que Y" [I4]
+- Vicious pleonasm: "subir para cima", "entrar para dentro", "surpresa inesperada" [J4]
+- Clichés: "vale ressaltar", "cabe destacar", "frio de rachar" [J6]
+- Rhetorical crutches: "no que tange a", "com vistas a", "faz-se mister" [J9]
+- Cacophony: "boca dela", "cada lado" [K1]
 
-## Exemplo
+## Example / Exemplo
 
-### Entrada
+### Input / Entrada (PT)
+
 ```
 O projeto de automação residencial foi desenvolvido pela equipe em 2025.
 O projeto utiliza sensores IoT para monitorar o ambiente. Além disso,
@@ -324,7 +336,8 @@ notar que o projeto foi premiado na feira de tecnologia. O projeto também
 oferece integração com assistentes virtuais como Alexa e Google Home.
 ```
 
-### Saída (perfil default, nível 60)
+### Output / Saída (default profile, level 60 / perfil default, nível 60)
+
 ```
 Premiado na feira de tecnologia de 2025, o projeto de automação residencial
 nasceu com uma proposta ambiciosa: integrar sensores IoT, controle mobile
@@ -338,10 +351,11 @@ elimina a fricção de aprender uma nova interface.
 O resultado é uma casa que responde — sem que o morador precise pensar nisso.
 ```
 
-### Métricas
-- Original: 5 frases, ~11 palavras/frase (monótono)
-- Refinado: 6 frases, comprimentos 8, 22, 18, 14, 17, 12 (variado)
-- Palavra "projeto": 6x no original, 1x no refinado
+### Metrics / Métricas
+
+- Original: 5 sentences, ~11 words/sentence (monotonous) / 5 frases, ~11 palavras/frase (monótono)
+- Refined: 6 sentences, lengths 8, 22, 18, 14, 17, 12 (varied) / 6 frases, comprimentos 8, 22, 18, 14, 17, 12 (variado)
+- Word "projeto": 6x in the original, 1x in the refined / 6x no original, 1x no refinado
 - Flesch: 45 → 62
 
 ## Pitfalls
@@ -362,20 +376,20 @@ returns the `default` profile silently. Verify with `ere.py profile <name>` befo
 The `pgpy` library fails with `ModuleNotFoundError: No module named 'imghdr'` because
 `imghdr` was removed from stdlib in Python 3.13. ERE uses only stdlib for this reason.
 
-## Arquivos
+## Files / Arquivos
 
-| Arquivo | Função |
+| File / Arquivo | Function / Função |
 |---------|--------|
-| `scripts/ere.py` | Análise quantitativa: readability, diff, quality score |
-| `profiles/default.yaml` | Perfis editoriais: default, technical, corporate, creative, minimal |
-| `references/patterns.md` | Catálogo de padrões de IA a evitar (33 padrões) |
-| `references/writing-principles.md` | Princípios dos clássicos de escrita: 46 regras + anti-padrões (Gopen & Swan, Strunk & White, Othon Garcia) |
-| `references/portuguese-writing-principles.md` | Português pt-BR: 33 regras da língua (ordem, colocação pronominal, regência, gerúndio, vícios) + anti-padrões (Othon Garcia) |
-| `references/ERE.md` | Documento de arquitetura completo (SDD original) |
+| `scripts/ere.py` | Quantitative analysis / análise quantitativa: readability, diff, quality score |
+| `profiles/default.yaml` | Editorial profiles / perfis editoriais: default, technical, corporate, creative, minimal |
+| `references/patterns.md` | AI patterns to avoid / padrões de IA a evitar (33 padrões) |
+| `references/writing-principles.md` | Classics' writing principles / princípios dos clássicos: 46 rules + anti-patterns (Gopen & Swan, Strunk & White, Othon Garcia) |
+| `references/portuguese-writing-principles.md` | pt-BR language rules / português pt-BR: 33 regras da língua + anti-padrões (Othon Garcia) |
+| `references/ERE.md` | Architecture document (original SDD) / documento de arquitetura completo (SDD original) |
 
-## Compatibilidade entre agentes
+## Agent compatibility / Compatibilidade entre agentes
 
-| Agente | Como carrega |
+| Agent / Agente | How it loads / Como carrega |
 |--------|--------------|
 | Hermes Agent | `SKILL.md` (metadata.hermes) |
 | OpenClaw | `SKILL.md` (metadata.openclaw) |
