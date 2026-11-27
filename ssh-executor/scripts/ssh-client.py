@@ -33,7 +33,7 @@ import paramiko.ed25519key
 import paramiko.ecdsakey
 
 
-VAULT_RESOLVER_DEFAULT = "/opt/data/bin/vault-resolver"
+VAULT_RESOLVER_DEFAULT = "vault-resolver"
 
 def _resolve_vault_bin() -> str:
     """Validate and resolve the vault binary path. Rejects non-executable or missing binaries."""

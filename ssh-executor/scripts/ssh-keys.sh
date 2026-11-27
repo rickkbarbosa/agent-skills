@@ -21,7 +21,7 @@
 # =============================================================================
 set -euo pipefail
 
-VAULT_RESOLVER="${VAULT_RESOLVER_BIN:-/opt/data/bin/vault-resolver}"
+VAULT_RESOLVER="${VAULT_RESOLVER_BIN:-vault-resolver}"
 ACTION="${1:-help}"
 
 usage() {
@@ -60,7 +60,7 @@ resolve_privkey_b64() {
 import json, subprocess, sys
 safe = sys.argv[1]
 vault = sys.argv[2]
-va = "/opt/data/bin/vault-resolver"
+va = "vault-resolver"
 for key in [f"{vault}/ssh_private_key", f"ssh-{safe}/ssh_private_key"]:
     inp = json.dumps({"ids": [key]})
     try:

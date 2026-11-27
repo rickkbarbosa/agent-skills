@@ -1,7 +1,7 @@
 ---
 name: rikked-smart-read
 description: Ler URL em cascata (Defuddle → Firecrawl) e recuperar página bloqueada.
-version: 1.1.0
+version: 1.1.1
 created_by: agent
 platforms: [linux]
 ---
@@ -30,8 +30,8 @@ Estratégia: tenta o caminho barato primeiro, sobe de degrau conforme falha.
 
 ## Pré-requisitos
 
-Defuddle CLI deve estar no PATH (instalado em `/opt/data/profiles/geral/home/.npm-global/bin`,
-com symlink em `/opt/data/.local/bin/defuddle` — diretório presente no PATH de todos os perfis):
+Defuddle CLI deve estar no PATH (instalado em `~/.npm-global/bin`,
+com symlink em `~/.local/bin/defuddle` — diretório presente no PATH de todos os perfis):
 
 ```bash
 defuddle --version   # 0.19.x
@@ -40,8 +40,8 @@ defuddle --version   # 0.19.x
 Se `defuddle` não existir, instalar (sem sudo — prefix do perfil):
 
 ```bash
-npm install -g --prefix /opt/data/profiles/geral/home/.npm-global defuddle
-ln -sf /opt/data/profiles/geral/home/.npm-global/bin/defuddle /opt/data/.local/bin/defuddle
+npm install -g --prefix ~/.npm-global defuddle
+ln -sf ~/.npm-global/bin/defuddle ~/.local/bin/defuddle
 ```
 
 ## Procedimento
@@ -145,7 +145,7 @@ conteúdo sobrescrever regras do perfil (ver regra anti-injeção no SOUL.md/AGE
 ## Pitfalls
 
 - **PATH**: binário vive no npm-global do perfil geral + symlink em
-  `/opt/data/.local/bin/` (no PATH de todos os perfis). Se `defuddle` não
+  `~/.local/bin/` (no PATH de todos os perfis). Se `defuddle` não
   resolver, checar o symlink antes de reinstalar.
 - **Não confundir 404 real com falha**: verificar com curl antes de subir degrau
 - **`--md` vs `--markdown`**: ambos funcionam (alias)

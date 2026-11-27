@@ -8,7 +8,7 @@ Procedure to confirm that ControlMaster multiplexing is working correctly.
 
 ```bash
 ls -la /tmp/ssh-mux-<user>@<hostname>:<port>
-# Ex: /tmp/ssh-mux-root@10.0.0.5:22
+# Ex: /tmp/ssh-mux-root@192.0.2.10:22
 ```
 
 **Expected:** UNIX socket (`srw-------`) with the first connection's timestamp.

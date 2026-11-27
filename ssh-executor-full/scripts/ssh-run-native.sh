@@ -179,7 +179,7 @@ resolve_ssh_pass() {
   python3 - "$vault_item" <<'PY'
 import json, subprocess, sys, os, shutil
 vault_item = sys.argv[1]
-vr_raw = os.environ.get("VAULT_RESOLVER_BIN", "/opt/data/bin/vault-resolver")
+vr_raw = os.environ.get("VAULT_RESOLVER_BIN", "vault-resolver")
 # Validate: must be absolute path or findable in PATH
 if "/" in vr_raw:
     vr = os.path.abspath(vr_raw)
@@ -260,7 +260,7 @@ resolve_sudo_pass() {
   python3 - "$vault_item" <<'PY'
 import json, subprocess, sys, os, shutil
 vault_item = sys.argv[1]
-vr_raw = os.environ.get("VAULT_RESOLVER_BIN", "/opt/data/bin/vault-resolver")
+vr_raw = os.environ.get("VAULT_RESOLVER_BIN", "vault-resolver")
 if "/" in vr_raw:
     vr = os.path.abspath(vr_raw)
     if not os.path.isfile(vr) or not os.access(vr, os.X_OK):

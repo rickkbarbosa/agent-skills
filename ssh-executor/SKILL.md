@@ -47,7 +47,7 @@ See `references/vault-backends.md` for setup guides for each platform.
 
 ### Hermes Agent / OpenClaw (native)
 ```bash
-# vault-resolver is auto-detected at /opt/data/bin/vault-resolver
+# vault-resolver is auto-detected at vault-resolver
 # Store a key:
 ssh-keys.sh store my-server ~/.ssh/id_rsa
 # Use:
@@ -72,7 +72,7 @@ ssh-run.sh --host ${{ secrets.SSH_HOST }} \
 
 ## Server Discovery
 
-The remote server inventory (aliases, IPs, ports, users) lives in the **wiki** at `/opt/data/wiki/entities/remote-servers.md`. When the user mentions an alias not in `~/.ssh/config`, check this file first — it contains the full table of all known servers.
+The remote server inventory (aliases, IPs, ports, users) lives in the **wiki** at `<your-wiki>/entities/remote-servers`. When the user mentions an alias not in `~/.ssh/config`, check this file first — it contains the full table of all known servers.
 
 **Warning:** The actual `~/.ssh/config` may differ from what the wiki documents. In particular, the `User` directive is often **not** present for individual hosts. Always pass `--user <user>` explicitly in that case. The wiki contains the per-host user table.
 
@@ -201,7 +201,7 @@ ssh-run.sh --host <your-host> -- 'docker ps'
 - `--control-persist <seconds>` — how long the master socket stays alive after the last command (default: **180s**)
 - `--control-close` — close the master socket immediately after the command (for clean audit session termination)
 
-**Socket path:** `/tmp/ssh-mux-%r@%h:%p` (e.g. `/tmp/ssh-mux-root@10.0.0.5:22`)
+**Socket path:** `/tmp/ssh-mux-%r@%h:%p` (e.g. `/tmp/ssh-mux-root@192.0.2.10:22`)
 
 **Important:** Multiplexing only works when all commands to the same host use the **same** user and port. If alternating between `root@host` and `user@host`, each combination gets its own socket.
 
@@ -223,7 +223,7 @@ The skill supports pluggable vault backends via the `VAULT_RESOLVER_BIN` environ
 
 ### vault-resolver specifics (Hermes Agent)
 
-Path: `/opt/data/bin/vault-resolver` (hardcoded in scripts; override with `VAULT_RESOLVER_BIN`).
+Path: `vault-resolver` (hardcoded in scripts; override with `VAULT_RESOLVER_BIN`).
 
 Key storage convention:
 - SSH keys: item `ssh-<name>` with field `ssh_private_key` (base64)
@@ -272,7 +272,7 @@ This way, `--vault-key` will work normally in future sessions.
 | `timed out` (SSH connection) | Wrong port or hostname — Python backend wasn't resolving SSH config | Now resolves HostName/Port/User from `~/.ssh/config` automatically |
 | `authentication failed` | (a) SSH key was never deployed to server's `authorized_keys` — Paramiko rejects during key exchange; (b) vault-resolver returned key from wrong field (notes vs field) | (a) Fall back to direct SSH with local key (see "Fallback without vault-key" below) and confirm the key works; then optionally store with `ssh-keys.sh store <name> <path>`; (b) Use `ssh-keys.sh store` to recreate in correct format |
 | `ssh-keys.sh` timeout (~30s) | vault-resolver authentication via bw CLI was slow (~18s) | Direct API rewrite reduces to ~2s with session cache |
-| `PermissionError: /tmp/.bw_hermes/api_session.json` | vault-resolver cache created by different UID (e.g. 1000 vs 10000) | Set `BITWARDENCLI_APPDATA_DIR` to a writable directory, e.g. `BITWARDENCLI_APPDATA_DIR=/opt/data/tmp/bw-cache` before calling vault-resolver or ssh-run.sh with --vault-key |
+| `PermissionError: /tmp/.bw_hermes/api_session.json` | vault-resolver cache created by different UID (e.g. 1000 vs 10000) | Set `BITWARDENCLI_APPDATA_DIR` to a writable directory, e.g. `BITWARDENCLI_APPDATA_DIR=<hermes-home>/tmp/bw-cache` before calling vault-resolver or ssh-run.sh with --vault-key |
 | `cat` with redirections or short pipes blocked as "dangerous" (exit 99) | `ssh-run.sh` heuristic detects `2>/dev/null`, pipes `|` or `&&`/`||` as potentially dangerous, even for read-only commands | Simplify the command: remove redirections, split into separate commands, or run with `ssh -i ~/.ssh/id_rsa` directly without the wrapper |
 | `find` command with pipe blocked as "dangerous" (exit 99) | False positive from heuristic: `find ... | while read d; do ts=$(stat -c %Y "$d"); ...` contains `stat` + pipes that trigger the dangerous command detector, even though it's read-only | Simplify the command to avoid pipes with `stat`: (a) use `ls -1` + separate loop, (b) run in two SSH calls, or (c) use `--confirm-dangerous` **only when the command is provably read-only** |
 | `ControlSocket /tmp/ssh-mux-... already exists` | Master socket from a previous session is still active (within ControlPersist) | Normal and expected — means multiplexing is working. To force a new socket, use `--control-close` on the previous command or wait for TTL to expire |
@@ -294,10 +294,10 @@ This way, `--vault-key` will work normally in future sessions.
 
 ### Ensuring vault-resolver is accessible
 
-ssh-executor scripts use `/opt/data/bin/vault-resolver` (hardcoded path).
+ssh-executor scripts use `vault-resolver` (hardcoded path).
 
 ```bash
-export PATH="/opt/data/bin:$PATH"
+export PATH="<hermes-home>/bin:$PATH"
 ```
 
 ## Server-to-Server rsync (without ForwardAgent)

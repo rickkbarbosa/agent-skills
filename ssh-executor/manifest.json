@@ -1,6 +1,6 @@
 {
   "slug": "ssh-executor",
-  "version": "2.4.2",
+  "version": "2.4.3",
   "displayName": "SSH Executor",
   "description": "Lightweight SSH remote execution — key-based auth only. Vault-backed keys via ssh-agent. No sudo, no password auth. Minimal attack surface.",
   "author": "Rickk Barbosa & Gabi",
