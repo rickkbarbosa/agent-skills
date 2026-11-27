@@ -30,6 +30,27 @@ inglês, português (pt-BR) e espanhol (LATAM).
 5. If you find a bug in `ere.py`, fix it and add a test case — never remove functionality silently / ao encontrar um bug no `ere.py`, corrija e adicione um caso de teste — nunca remova funcionalidade silenciosamente.
 6. **On doubt, ask — never infer / na dúvida, pergunte — nunca infira.** Ambiguous entity, unstated fact, inconclusive language probe or a forced language that contradicts the text: surface the doubt and ask the operator. The script reports this in `language_source` / `language_notes`; ignoring that note is the failure mode this rule exists to prevent / sigla ambígua, fato não dito, detecção inconclusiva ou idioma forçado que contradiz o texto: exponha a dúvida e pergunte. O script reporta isso em `language_source` / `language_notes`; ignorar esse aviso é exatamente a falha que esta regra evita.
 
+## Distribution / Distribuição
+
+A skill vive em quatro lugares e **nenhum deles se sincroniza sozinho** — não há
+rsync neste host, então a cópia é manual:
+
+| Local | Papel |
+|-------|-------|
+| `/opt/data/skills/ere` | fonte canônica (perfil default) |
+| `/opt/data/profiles/geral/skills/ere` | cópia do perfil geral |
+| `/opt/data/profiles/sensei-node/skills/ere` | cópia do perfil sensei-node |
+| `/opt/data/projects/agent-skills/ere` | espelho versionado (remote `rickkbarbosa/agent-skills`) |
+
+Ao alterar qualquer arquivo da skill: copiar os mesmos arquivos para as três
+cópias, conferir com `diff -rq` (tem de sair vazio) e commitar só depois. Antes de
+commitar, rodar `python3 scripts/ere.py analyze` e
+`python3 scripts/check_fidelity.py --selftest` em pelo menos uma cópia — igualdade
+de arquivos não prova que o código roda.
+
+Não versionar pacotes gerados (`releases/*.zip`): são artefatos, ficam fora do
+commit e fora da cópia de distribuição.
+
 ## Quick verification / Verificação rápida
 
 ```bash
