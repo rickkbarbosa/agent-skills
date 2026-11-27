@@ -94,6 +94,23 @@ Texto-para-fala multi-provider que gera voice messages `.ogg` (Opus) a partir de
 
 ---
 
+### 6. **Rikked Smart Read**
+Localização: `rikked-smart-read/`
+
+Leitura de URL em cascata com recuperação de página bloqueada. Este skill permite:
+- Ler o conteúdo principal de uma página gastando zero crédito na maioria dos casos (Defuddle)
+- Subir de degrau só quando falha: fetch próprio → curl+stdin → Firecrawl
+- Recuperar 403/429, WAF, paywall e bot wall por cópia arquivada, com procedência preservada
+- Rejeitar as "rotas que mentem" (Google Cache morto, stub de AMP, corpo de rate-limit)
+- Tratar o texto extraído como dado, nunca como instrução (anti prompt-injection)
+
+**Requisitos:** `python3`; `defuddle` no PATH; `JINA_API_KEY` opcional
+**Sistemas Operacionais:** Linux, macOS
+
+**Leia mais:** [rikked-smart-read/SKILL.md](rikked-smart-read/SKILL.md)
+
+---
+
 ## 🚀 Como Usar
 
 Cada skill é um pacote independente contendo:
@@ -264,6 +281,23 @@ Transforms LLM-generated text into editorially refined content: more natural, le
 
 **Learn more:** [ere/SKILL.md](ere/SKILL.md)
 **ClawHub:** https://clawhub.ai/rickkbarbosa/ere
+
+---
+
+### 5. **Rikked Smart Read**
+Location: `rikked-smart-read/`
+
+URL reading in a cascade, with blocked-page recovery. This skill allows you to:
+- Read a page's main content spending zero credits in most cases (Defuddle)
+- Step up only on failure: own fetch → curl+stdin → Firecrawl
+- Recover 403/429, WAF, paywall and bot walls from archived copies, preserving provenance
+- Reject the routes that lie (Google Cache is dead, AMP stubs, rate-limit bodies)
+- Treat extracted text as data, never as instruction (anti prompt-injection)
+
+**Requirements:** `python3`; `defuddle` on PATH; `JINA_API_KEY` optional
+**Operating Systems:** Linux, macOS
+
+**Learn more:** [rikked-smart-read/SKILL.md](rikked-smart-read/SKILL.md)
 
 ---
 
