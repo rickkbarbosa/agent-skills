@@ -1,10 +1,10 @@
 {
   "name": "ere",
-  "version": "1.4.0",
-  "description": "Editorial Refinement Engine — transforms LLM text into editorially refined prose preserving facts (English + Portuguese pt-BR). / Transforma texto de LLM em prosa editorial refinada preservando fatos (inglês + português pt-BR).",
+  "version": "1.5.0",
+  "description": "Editorial Refinement Engine — transforms LLM text into editorially refined prose preserving facts (English, Portuguese pt-BR, Spanish LATAM). / Transforma texto de LLM em prosa editorial refinada preservando fatos (inglês, português pt-BR, espanhol LATAM).",
   "author": "Rickk Barbosa",
   "license": "MIT",
-  "tags": ["editorial", "refinement", "writing", "humanization", "text-quality", "bilingual"],
+  "tags": ["editorial", "refinement", "writing", "humanization", "text-quality", "trilingual", "spanish", "es-LATAM"],
   "platforms": ["hermes", "openclaw", "claude-code", "codex", "generic"],
   "requires": {
     "bins": ["python3"],
@@ -29,9 +29,9 @@
   },
   "files": {
     "skill": "SKILL.md",
-    "scripts": ["scripts/ere.py"],
+    "scripts": ["scripts/ere.py", "scripts/check_fidelity.py"],
     "profiles": ["profiles/default.yaml"],
-    "references": ["references/patterns.md", "references/writing-principles.md", "references/portuguese-writing-principles.md", "references/ERE.md"]
+    "references": ["references/patterns.md", "references/writing-principles.md", "references/portuguese-writing-principles.md", "references/spanish-writing-principles.md", "references/ERE.md"]
   },
   "entrypoint": "SKILL.md"
 }

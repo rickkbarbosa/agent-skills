@@ -1,7 +1,18 @@
 {
-  "version": "1.4.0",
-  "date": "2026-08-23",
+  "version": "1.5.0",
+  "date": "2026-11-27",
   "changelog": {
+    "1.5.0": [
+      "Espanhol (LATAM) como terceira língua: references/spanish-writing-principles.md com 89 regras em 5 categorias (N norma/pontuação/sintaxe, O ordem/coesão/parágrafo, P precisão lexical/vícios, Q estilo/armonia/composição, R técnicas de composição), extraídas de Curso de redacción: teoría y práctica de la composición y del estilo (Gonzalo Martín Vivaldi, 33ª ed., Paraninfo, 2000, 62 lições)",
+      "Checklist de 23 anti-padrões em espanhol e seção 'Notas de uso en español de América' (voseo, ustedes, leísmo/laísmo regional, pretérito simple vs. compuesto, «qué tan», dequeísmo, léxico regional)",
+      "SKILL.md: seção 'Español (LATAM)' com 14 regras de ouro + anti-padrões, invocação em ES, limiares de ritmo e clichês de IA em espanhol",
+      "ere.py: suporte a espanhol — normalização de tags (es, es-MX, es-419, latam, español…), contador silábico com ditongos/hiatos, índice Fernández-Huerta, detecção de passiva com ser/estar + particípio, conectores simples e multi-palavra",
+      "ere.py: proteção de abreviações no split de frases (Sr., Dr., etc., pág., EE. UU.) e idioma padrão lido do perfil em vez de pt-BR fixo",
+      "ere.py: detecção automática de idioma (comando detect / analyze auto) por palavras funcionais, ortografia (ã/õ/ç/nh/lh/ão vs ñ/¿/¡/ión) e terminações verbais (-ou/-aram vs -ó/-aron), com fallback para o idioma do perfil quando inconclusivo; SKILL.md ganhou a seção 'Language routing'",
+      "Regra dura 'Dúvida → perguntar' (Golden Rule 6 + seção própria): entidade ambígua, lacuna factual, idioma/variante em dúvida → perguntar em vez de inferir; máximo de 3 perguntas objetivas e hipótese declarada na entrega quando a tarefa é reversível",
+      "ere.py: `analyze` passa a reportar language_source (detected|profile|explicit) e language_notes — aviso explícito quando a detecção é inconclusiva ou quando o idioma forçado contradiz o texto, para que a dúvida não vire inferência silenciosa",
+      "scripts/check_fidelity.py: auditoria mecânica da etapa 1 (entidades/números/citações congelados x texto refinado), com citações comparadas case-sensitive; exit 1 em qualquer ausência. O score composto passa a ser documentado com F como proxy de similaridade"
+    ],
     "1.4.0": [
       "Instruções bilíngues EN + PT em SKILL.md, README.md, CLAUDE.md e AGENTS.md (frontmatter description e manifest também)",
       "Pipeline, regras de ouro, perfis, mapeamento dos clássicos e seção pt-BR agora com conteúdo paralelo inglês/português"

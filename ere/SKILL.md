@@ -4,18 +4,18 @@ description: >-
   Editorial Refinement Engine — transforms LLM-generated text into
   editorially refined prose: more natural, less predictable, with varied
   rhythm, lexicon, structure and style, preserving facts, entities and
-  quotes. English and Portuguese (pt-BR). / Transforma texto gerado por
-  LLMs em prosa editorial refinada: mais natural, menos previsível, com
-  variação de ritmo, léxico, estrutura e estilo, preservando fatos,
-  entidades e citações. Inglês e português (pt-BR).
-version: 1.4.0
+  quotes. English, Portuguese (pt-BR) and Spanish (LATAM). / Transforma
+  texto gerado por LLMs em prosa editorial refinada: mais natural, menos
+  previsível, com variação de ritmo, léxico, estrutura e estilo, preservando
+  fatos, entidades e citações. Inglês, português (pt-BR) e espanhol (LATAM).
+version: 1.5.0
 author: Gabi (Hermes Agent) + Rickk Barbosa
 license: MIT
 platforms: [linux, darwin]
-tags: [editorial, refinement, writing, humanization, text-quality, bilingual]
+tags: [editorial, refinement, writing, humanization, text-quality, trilingual, spanish]
 metadata:
   hermes:
-    tags: [editorial, refinement, writing, humanization, text-quality, bilingual]
+    tags: [editorial, refinement, writing, humanization, text-quality, trilingual, spanish]
     category: productivity
     related_skills: []
     requires_toolsets: [terminal]
@@ -31,17 +31,19 @@ metadata:
 # ERE — Editorial Refinement Engine
 
 Transforms AI text into professional editorial content — without fabricating
-facts, losing information, or sounding like "robot text". Works in **English**
-and **Portuguese (pt-BR)**. / Transforma texto de IA em conteúdo editorial
-profissional — sem fabricar fatos, sem perder informações, sem soar como
-"texto de robô". Funciona em **inglês** e **português (pt-BR)**.
+facts, losing information, or sounding like "robot text". Works in **English**,
+**Portuguese (pt-BR)** and **Spanish (LATAM)**. / Transforma texto de IA em
+conteúdo editorial profissional — sem fabricar fatos, sem perder informações,
+sem soar como "texto de robô". Funciona em **inglês**, **português (pt-BR)**
+e **espanhol (LATAM)**.
 
 ## What it does / O que faz
 
 - **Preserves facts:** entities, numbers, dates and quotes are frozen before any transformation / entidades, números, datas e citações são congelados antes da transformação
 - **Applies editorial engines:** style, structure, rhythm, lexicon, connectors, intro, context / aplica motores editoriais: estilo, estrutura, ritmo, léxico, conectores, introdução, contexto
 - **Removes AI patterns:** 33 catalogued patterns (clichés, repetitions, mechanical language) / 33 padrões catalogados (clichês, repetições, linguagem mecânica)
-- **Quantitative metrics:** readability (Flesch), diff, composite quality score / métricas quantitativas: legibilidade (Flesch), diff, score de qualidade composto
+- **Quantitative metrics:** readability (Flesch / Fernández-Huerta for ES), diff, composite quality score / métricas quantitativas: legibilidade (Flesch / Fernández-Huerta para ES), diff, score de qualidade composto
+- **Language-specific catalogues:** pt-BR (Othon Garcia) and ES/LATAM (Martín Vivaldi) / catálogos por língua: pt-BR (Othon Garcia) e ES/LATAM (Martín Vivaldi)
 - **5 profiles:** default (journalistic), technical, corporate, creative, minimal / 5 perfis: default (jornalístico), technical, corporate, creative, minimal
 
 ## Difference from traditional humanizer / Diferença do humanizer tradicional
@@ -74,7 +76,8 @@ profissional — sem fabricar fatos, sem perder informações, sem soar como
 ```
 ERE: refina este texto com perfil default     (PT)
 ERE: refine this text with default profile    (EN)
-[cole o texto aqui / paste the text here]
+ERE: refina este texto con perfil default     (ES)
+[cole o texto aqui / paste the text here / pega el texto aquí]
 ```
 
 ### With profile and level / Com perfil e nível
@@ -82,7 +85,8 @@ ERE: refine this text with default profile    (EN)
 ```
 ERE: perfil technical, nível 40               (PT)
 ERE: technical profile, level 40              (EN)
-[texto técnico / technical text]
+ERE: perfil technical, nivel 40               (ES)
+[texto técnico / technical text / texto técnico]
 ```
 
 ### With quality analysis / Com análise de qualidade
@@ -90,7 +94,8 @@ ERE: technical profile, level 40              (EN)
 ```
 ERE: refina e analisa                         (PT)
 ERE: refine and analyze                       (EN)
-[texto / text]
+ERE: refina y analiza                         (ES)
+[texto / text / texto]
 ```
 
 ## Refinement Pipeline / Pipeline de Refinamento
@@ -132,7 +137,7 @@ Adjust register according to the profile / Ajuste o registro conforme o perfil:
 ### 4. RHYTHM / RITMO (Rhythm Engine)
 
 - **Vary sentence length / varie o comprimento das frases.** If the original has 5 sentences of ~20 words, produce something like: 8, 22, 5, 18, 12 words
-- Break very long periods (>40 words in pt-BR, >35 in EN) / quebre períodos muito longos (>40 palavras em pt-BR, >35 em en)
+- Break very long periods (>40 words in pt-BR and ES, >35 in EN) / quebre períodos muito longos (>40 palavras em pt-BR e espanhol, >35 em inglês)
 - Join consecutive ultra-short fragments if they sound telegraphic / una fragmentos muito curtos consecutivos se soarem telegráficos
 - Avoid more than 3 sentences with the same syntactic structure in a row / evite mais de 3 frases com mesma estrutura sintática em sequência
 - Target: standard deviation between 5 and 12 words (measured by `ere.py analyze`) / alvo: desvio padrão entre 5 e 12 palavras (medido pelo `ere.py analyze`)
@@ -147,12 +152,15 @@ Adjust register according to the profile / Ajuste o registro conforme o perfil:
   - "it is worth noting" / "vale ressaltar" → remove / remova
   - "not only... but also" / "não apenas... mas também" → simplify / simplifique
   - "through" (non-physical) → "by means of" / "através de" (não físico) → "por meio de" ou "com"
+  - ES: "es importante destacar que", "cabe señalar que", "en el mundo actual" → remove or state the fact directly / remova ou diga o fato direto
+  - ES: "no solo... sino también" → simplify; "a través de" (non-physical) → "mediante" or "con"
 - **Vocabulary / vocabulário:** use the profile's `verbosity` field — low: lean, no flourish / enxuto; high: rich, precise synonyms / rico, com sinônimos precisos
 
 ### 6. CONNECTORS / CONECTORES (Connector Engine)
 
 - **Vary connectors / varie conectores.** If the original uses "furthermore" 3 times, use "also", "moreover", "in addition" / se o original usa "além disso" 3 vezes, use "também", "ainda", "ademais"
-- **Reduce density / reduza densidade.** Target: 1 connector every 3-4 sentences (verified by `ere.py analyze`) / alvo: 1 conector a cada 3-4 frases
+- **Reduce density, never logic / reduza densidade, nunca a lógica.** Target: 1 connector every 3-4 sentences (verified by `ere.py analyze`) — a ceiling against mechanical chains, not a quota / alvo: 1 conector a cada 3-4 frases — teto contra cadeias mecânicas, não cota
+- **A connector that carries the relation stays / conector que carrega a relação fica.** Cutting «sin embargo», «no obstante», «but» because the count runs high deletes the link between the two sentences; journalistic prose often sits below the target and that is correct. Measure, do not manufacture / cortar «sin embargo» porque a contagem está alta apaga o vínculo entre as frases; texto jornalístico costuma ficar abaixo do alvo e está certo. Meça, não fabrique
 - **Avoid / evite:** "firstly... secondly... finally" (mechanical) / "primeiramente... segundamente... finalmente" (mecânico)
 
 ### 7. INTRODUCTION / INTRODUÇÃO (Intro Generator)
@@ -168,7 +176,7 @@ Adjust register according to the profile / Ajuste o registro conforme o perfil:
 ### 8. CONTEXT / CONTEXTO (Context Engine)
 
 - If the profile has `context: true`, enrich with information implicit in the text itself / se o perfil tem `context: true`, enriqueça com informações implícitas no próprio texto
-- **NEVER invent facts, data, quotes or external references / NUNCA invente fatos, dados, citações ou referências externas**
+- **NEVER invent facts, data, quotes or external references / NUNCA invente fatos, dados, citações ou referências externas.** If the missing fact blocks the rewrite, ask (see «Dúvida → perguntar») / se o dado faltante impede a reescrita, pergunte.
 - Use only information already in the text or general undisputed knowledge / use apenas informações que já estão no texto ou são de conhecimento geral e indiscutível
 - Example / exemplo: if the text mentions "Docker", you may add "the container platform" as an apposition — general knowledge, not invention / se o texto menciona "Docker", pode adicionar "a plataforma de containers" como aposição — conhecimento geral, não invenção
 
@@ -183,6 +191,46 @@ After refinement, verify / após o refinamento, verifique:
 - [ ] Sentences vary in length? / as frases variam em comprimento?
 - [ ] No AI clichés? / o texto não contém clichês de IA?
 - [ ] Tone matches the requested profile? / o tom corresponde ao perfil solicitado?
+- [ ] No silent inference: every assumption is in the original or declared in the delivery — otherwise the question was asked? / sem inferência silenciosa: toda hipótese está no original ou declarada na entrega — caso contrário, a pergunta foi feita?
+
+**Mechanical check / Checagem mecânica:** write the step-1 inventory to JSON and diff it against the refined text. The manual checklist below misses quote-level drift — an adjective re-agreed inside a quotation, a word capitalized inside a quote that starts mid-sentence, a number rewritten into a round figure.
+
+```bash
+python3 scripts/check_fidelity.py refined.txt frozen.json --json
+```
+
+Exit `0` = every frozen item present, `1` = missing (listed per category), `2` = usage/IO error. Run it before reporting metrics: a fidelity failure outranks any score.
+
+## Language routing / Roteamento de idioma
+
+The target language is decided **once, before any engine runs**, in this order:
+
+1. **Explicit tag** in the invocation — `ERE: ... es`, `es-MX`, `en`, `pt-BR`. Always wins.
+2. **The text itself** — `ere.py detect` (or `analyze <file> auto`) probes function
+   words, orthography (`ã/õ/ç/nh/lh/ão` vs `ñ/¿/¡/ión/iones`) and verb endings
+   (`-ou/-aram` vs `-ó/-aron`). Portuguese and Spanish share *de, que, a, e, no,
+   como* — the probe never decides on a single word.
+3. **The profile's `language`** when the probe is inconclusive: fewer than 1.5
+   points of evidence or a margin under 1.0 between the top two languages. Short
+   titles ("Relatório anual") and technical strings ("API REST, JSON") are
+   expected to land here — and the script says so out loud.
+
+`analyze` reports `language_source` (`detected` | `profile` | `explicit`) and a
+`language_notes` list. **Read it.** An inconclusive probe or a forced language
+that contradicts the probe is a doubt, not a decision: surface the note and ask
+the operator which language/variant to use before refining a long text. Measuring
+a whole article under the wrong language is exactly the silent inference this
+skill forbids (§«Dúvida → perguntar»).
+
+Mixed pt/es text reports the dominant language; the editorial pass should flag the
+intrusions ("La plataforma **foi** lançada") instead of re-labelling the paragraph.
+Metrics follow the same routing: `analyze <file> [lang|auto]`.
+
+```bash
+python3 scripts/ere.py detect texto.txt          # probe only
+python3 scripts/ere.py analyze texto.txt         # auto-detect + metrics
+python3 scripts/ere.py analyze texto.txt es-MX   # force Spanish (LATAM)
+```
 
 ## Quantitative Analysis / Análise Quantitativa
 
@@ -207,6 +255,12 @@ python3 scripts/ere.py diff /tmp/ere_original.txt /tmp/ere_refined.txt
 | 60-74 | Fair — review rhythm and lexicon / regular — revisar ritmo e léxico |
 | <60 | Unsatisfactory — reapply refinement / insatisfatório — reaplicar refinamento |
 
+`factual_fidelity` is a **similarity proxy** (`similarity × 100 + 10`), not a fact
+check: a level-60+ restructuring lowers it by construction. Report fidelity from
+`check_fidelity.py` and label the composite's F as a proxy — never present a low
+F as lost facts, and never raise the score by shrinking the rewrite instead of
+fixing the text.
+
 ## Profiles / Perfis
 
 | Profile / Perfil | Default level / Nível padrão | Ideal for / Ideal para |
@@ -230,20 +284,63 @@ Usage / uso: `ERE: creative profile level 80` / `ERE: perfil creative nível 80`
 
 ## Golden Rules / Regras de ouro
 
-1. **NEVER invent / NUNCA invente.** No facts, data, quotes or references not in the original / sem fatos, dados, citações ou referências que não estejam no original.
+1. **NEVER invent / NUNCA invente.** No facts, data, quotes or references not in the original / sem fatos, dados, citações ou referências que não estejam no original. When a gap blocks the rewrite, **ask** — see «Dúvida → perguntar» / quando a lacuna impede a reescrita, **pergunte**.
 2. **NEVER omit / NUNCA omita.** Every factual piece of the original must appear in the refined text / toda informação factual do original deve aparecer no refinado.
 3. **NEVER alter entities / NUNCA altere entidades.** Names, numbers, dates are sacred / nomes, números, datas são sagrados.
 4. **ALWAYS vary / SEMPRE varie.** Rhythm, lexicon, connectors, structure — variation is what makes text human / ritmo, léxico, conectores, estrutura — a variação é o que torna o texto humano.
 5. **The refined text must be indistinguishable from text written by a good human editor** — not an AI trying not to sound like AI / **o texto refinado deve ser indistinguível de um texto escrito por um bom editor humano** — não por uma IA tentando não parecer IA.
+6. **On doubt, ask — do not infer / Na dúvida, pergunte — não infira.** A silent inference is the most expensive editorial error: the prose comes out clean and the fact comes out wrong / inferência silenciosa é o erro editorial mais caro: o texto fica impecável e o fato fica errado.
+
+## Dúvida → perguntar / Doubt → ask
+
+**Regra dura: na dúvida, não infira — pergunte.** / **Hard rule: on doubt, do not
+infer — ask.** Inferência silenciosa é o erro editorial mais caro: a prosa sai
+limpa e o fato sai errado.
+
+### Pergunte quando / Ask when
+
+- **Entidade ambígua:** sigla sem expansão que admite duas leituras, nome
+  repetido, número sem unidade, data sem ano, cargo sem instituição.
+- **Lacuna factual:** a reescrita precisaria dizer quem fez, quando ou quanto, e
+  o texto não diz.
+- **Idioma, variante ou mercado:** `ere.py detect` volta inconclusivo, ou
+  `language_notes` acusa conflito entre o idioma forçado e o texto, ou o público é
+  LATAM e a variante muda a correção (voseo, «qué tan», leísmo peninsular).
+- **Registro e público:** quando a escolha altera o resultado e não está no pedido
+  nem no perfil — técnico vs. jornalístico, peninsular vs. americano.
+
+### Não pergunte quando / Don't ask when
+
+- o perfil já responde (nível, `paragraph_size`, tom, `language`);
+- a informação está no próprio texto ou é consenso indisputável;
+- é detalhe cosmético e reversível.
+
+### Como perguntar / How to ask
+
+- no máximo 3 perguntas objetivas, na língua do operador;
+- cada uma com a opção recomendada primeiro e o motivo em uma linha;
+- sem resposta e com tarefa reversível: siga com a hipótese menos destrutiva e
+  **declare a hipótese na primeira linha da entrega** («Assumi X porque…» / «Asumí
+  X porque…»).
+
+### Nunca / Never
+
+- preencher lacuna com o dado plausível;
+- «corrigir» um fato para uma versão mais verossímil;
+- converter incerteza em afirmação (etapa 8, Context) ou esconder a hipótese no
+  meio do texto.
 
 ## Classics' writing principles / Princípios dos clássicos de escrita
 
-ERE incorporates guidance from three reference works on writing refinement.
-The full catalogue (46 principles + anti-pattern checklist, organized by
-category) is in `references/writing-principles.md`. Sources / fontes:
+ERE incorporates guidance from reference works on writing refinement. The
+general catalogue (46 principles + anti-pattern checklist, organized by
+category) is in `references/writing-principles.md`; the language-specific
+catalogues are in `references/portuguese-writing-principles.md` (pt-BR) and
+`references/spanish-writing-principles.md` (ES/LATAM). Sources / fontes:
 **[GS]** *The Science of Scientific Writing* (Gopen & Swan),
 **[SW]** *The Elements of Style* (Strunk & White), **[OG]** *Comunicação em
-Prosa Moderna* (Othon M. Garcia).
+Prosa Moderna* (Othon M. Garcia), **[MV]** *Curso de redacción: teoría y
+práctica de la composición y del estilo* (Gonzalo Martín Vivaldi).
 
 ### Pipeline mapping / Mapeamento para o pipeline
 
@@ -324,6 +421,83 @@ está em `references/portuguese-writing-principles.md`.
 - Rhetorical crutches: "no que tange a", "com vistas a", "faz-se mister" [J9]
 - Cacophony: "boca dela", "cada lado" [K1]
 
+## Español (LATAM) / Spanish (LATAM)
+
+Refinar texto en español exige reglas propias de la lengua: la coma cambia el
+referente, el orden de los elementos responde al interés de quien escribe, el
+régimen preposicional y el gerundio concentran los errores más frecuentes, y el
+estilo se juega en cuatro cualidades —claridad, concisión, sencillez y
+naturalidad—. El catálogo completo (89 reglas en N/O/P/Q/R, checklist de
+anti-padrones y notas de uso americano) está en
+`references/spanish-writing-principles.md`, extraído de *Curso de redacción:
+teoría y práctica de la composición y del estilo* (Gonzalo Martín Vivaldi). /
+Spanish refinement has its own rules: the comma changes the referent, word
+order follows the writer's emphasis, prepositional government and the gerund
+concentrate the most frequent errors, and style is decided by four qualities —
+clarity, concision, simplicity, naturalness.
+
+### Reglas de oro del español / Spanish golden rules
+
+1. **La coma decide el referente** [N1] — «los niños que estaban en el patio» selecciona; «los niños, que estaban en el patio», explica. Decide si el modificador restringe o comenta antes de puntuarlo.
+2. **El verbo no va al final** [O3] — «Una bicicleta Luis compró» es latinismo; abre con el verbo para destacar la acción o mantén sujeto-verbo-complementos.
+3. **Nada largo entre sujeto y verbo** [P13] — el inciso que los separa obliga al lector a saltar; llévalo al principio o al final.
+4. **Pasiva solo con motivo** [N6] — agente conocido → activa; sujeto de cosa → «se». La pasiva con «ser» entra por traducción y alarga la frase.
+5. **Gerundio: simultáneo y con el mismo sujeto** [N10] — si la acción es posterior («huyó siendo detenido») o califica a un sustantivo («una caja conteniendo»), reescribe.
+6. **Cada preposición tiene su régimen** [N9] — «ganar por cinco puntos», «cocinas de gas», «pastillas contra el mareo»: la preposición la pide el verbo o el sustantivo, no la moda.
+7. **«De que» solo cuando el verbo lo pide** [N18] — «pienso que», «confío en que», «tengo el convencimiento de que».
+8. **El verbo comodín empobrece** [P4-P8] — «se produjeron dieciséis muertos» → «murieron dieciséis personas»; «hacer un viaje» → «viajar»; «decir un soneto» → «recitar un soneto».
+9. **Conciso es denso, no corto** [Q15] — lo contrario de la concisión no es la longitud: es la vaguedad y el exceso de palabras.
+10. **Sencillez y naturalidad: la difícil facilidad** [Q16] — el léxico propio, depurado; naturalidad no es escribir como se habla.
+11. **Armonía: lo largo al final, sin cacofonía** [Q1][Q2] — complemento breve junto al verbo, largo al cierre; lee en voz alta y rompe las terminaciones que riman sin querer.
+12. **Mostrar, no adjetivar** [Q4][Q18] — «la tarde era hermosa» no dice nada; el detalle concreto, sí.
+13. **Abrir por lo más importante** [R12][R13] — en noticia y reportaje: orden descendente de interés y entradilla que se sostiene sola.
+14. **El español de América manda** — voseo, «ustedes», pretérito simple, «qué tan», «acá», «recién»: no son vicios; se conservan según el público (ver «Notas de uso en español de América» en el catálogo).
+
+### Anti-padrones más frecuentes en español / Most frequent Spanish anti-patterns
+
+- Coma entre sujeto y verbo por rutina; coma ante «y» sin ambigüedad [N2][N3]
+- Gerundio de posterioridad o adjetival: «huyó siendo detenido», «una caja conteniendo» [N10]
+- «Pienso de que», «habían muchas personas», «debe de venir» por obligación [N13][N18]
+- «Si no» por «sino» y viceversa [N14]
+- Pasiva con «ser» con agente explícito [N6]
+- «Cosa», «algo», «esto/eso» como comodines [P1-P3]
+- Muletillas: «producir», «tema», «evento remarcable» [P8][P15]
+- Incisos que rompen la unidad del período [P13]
+- Condicional de rumor: «habrían participado» [P17]
+- Adjetivos valorativos sin hecho que los sostenga [Q18]
+- Frases hechas y metáforas gastadas: «mar de confusiones» [Q7]
+
+## Adding a language to ERE / Adicionar um idioma ao ERE
+
+ERE ships one coded catalogue per language plus a metrics path per language.
+Adding another one touches four layers, in this order:
+
+1. **Catalogue** — `references/<lang>-writing-principles.md`, written in the
+   language it describes (a pt-BR catalogue in Portuguese, an ES one in
+   Spanish). Lettered categories (G-K for pt-BR, N/O/P/Q/R for ES), every entry
+   with *Idea / rule label in that language / Example* and the source
+   lesson, then an anti-pattern checklist. Merge duplicate entries and
+   renumber before writing — every code is cited from somewhere else.
+2. **SKILL.md** — description, version, files table row, a golden-rules block
+   citing the codes, an anti-pattern block, invocation examples, and the
+   rhythm/cliché lines of pipeline steps 4 and 5.
+3. **`scripts/ere.py`** — normalize the tag first (`es-MX`, `es-419`, `latam`,
+   `español`…), then dispatch explicitly: syllable counter for that language
+   (diphthongs/triphthongs/hiatus, not plain vowel groups), its readability
+   formula (pt-BR: Martins; ES: Fernández-Huerta `206.84 − 60·S/W − 1.02·W/S`),
+   passive-voice patterns, connectors including multi-word ones.
+4. **Distribution metadata** — manifest `references`, `release.json`, README,
+   CLAUDE.md, AGENTS.md ("N languages" wording, per-language invocation).
+
+**Never add a language by widening the final `else`.** Dispatch on explicit
+codes, or the new language silently inherits the previous one's formula and
+syllable rules and the metrics look plausible while being wrong.
+
+Verify with a real sample before declaring done: `analyze` in the new language,
+then `diff` + `score` against a refined version, and read the numbers for
+plausibility — Spanish prose should land roughly 50-70 on Fernández-Huerta for
+journalistic text, not near the English or pt-BR bands.
+
 ## Example / Exemplo
 
 ### Input / Entrada (PT)
@@ -376,6 +550,40 @@ returns the `default` profile silently. Verify with `ere.py profile <name>` befo
 The `pgpy` library fails with `ModuleNotFoundError: No module named 'imghdr'` because
 `imghdr` was removed from stdlib in Python 3.13. ERE uses only stdlib for this reason.
 
+### Language dispatch: the trailing `else` is not a default
+
+`analyze_text` used to branch `language == "pt-BR"` else → English, so any
+third code (`es`, `es-MX`, `pt`) received English syllables, English Flesch and
+English passives — numbers that look reasonable and are meaningless. Normalize
+the tag with an alias map and dispatch on explicit codes; keep the fallback as
+a deliberate choice documented next to it.
+
+### Sentence splitting breaks on abbreviations
+
+A naive split on `(?<=[.!?])\s+(?=[A-Z])` turns `Sr. García`, `Dr. Silva`,
+`etc.` and `EE. UU.` into extra sentences, inflating sentence count and
+depressing readability. Protect the known abbreviations with placeholder
+tokens before splitting and restore the original casing afterwards — restoring
+the lowercase form silently rewrites the text being measured.
+
+### A language probe must be allowed to abstain
+
+Detection that always returns a best guess converts a doubt into a silent
+decision. Score function words, orthography and verb endings, then return
+*inconclusive* when the evidence is thin (under ~1.5 points, or a margin under
+~1 point between the top two languages) and let the caller fall back to the
+declared default. Always report which source decided (`detected` | `profile` |
+`explicit`) and emit a note when the fallback was used or a forced language
+contradicted the probe — the operator can only correct what the output admits.
+
+### Passive-voice counts inflate on nouns and double-count agent phrases
+
+`ser/estar + -ado/-ido` also matches nouns (`fue una pérdida`, `es el resultado`),
+and `participle + por` re-counts the construction the auxiliary pattern already
+caught (`fueron revisados por`). Allow only adverbs between auxiliary and
+participle, exclude a short noun list, and dedupe overlapping spans — otherwise
+the passive count moves for reasons that have nothing to do with the text.
+
 ## Files / Arquivos
 
 | File / Arquivo | Function / Função |
@@ -385,7 +593,9 @@ The `pgpy` library fails with `ModuleNotFoundError: No module named 'imghdr'` be
 | `references/patterns.md` | AI patterns to avoid / padrões de IA a evitar (33 padrões) |
 | `references/writing-principles.md` | Classics' writing principles / princípios dos clássicos: 46 rules + anti-patterns (Gopen & Swan, Strunk & White, Othon Garcia) |
 | `references/portuguese-writing-principles.md` | pt-BR language rules / português pt-BR: 33 regras da língua + anti-padrões (Othon Garcia) |
+| `references/spanish-writing-principles.md` | ES (LATAM) language rules / espanhol: regras de pontuação, ordem, léxico, estilo e composição + anti-padrões (Martín Vivaldi) |
 | `references/ERE.md` | Architecture document (original SDD) / documento de arquitetura completo (SDD original) |
+| `scripts/check_fidelity.py` | Mechanical fidelity audit of step 1 / checagem mecânica da preservação: `frozen.json` vs. refined text, exit 1 on any missing item |
 
 ## Agent compatibility / Compatibilidade entre agentes
 

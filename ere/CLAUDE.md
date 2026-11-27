@@ -2,10 +2,10 @@
 
 Editorial refinement skill for Claude Code / Codex. Transforms LLM-generated
 text into quality editorial prose, preserving facts, entities and quotes.
-Bilingual: English and Portuguese (pt-BR). / Skill de refinamento editorial
-para Claude Code / Codex. Transforma texto gerado por LLMs em prosa
-editorial de qualidade, preservando fatos, entidades e citações. Bilíngue:
-inglês e português (pt-BR).
+Trilingual: English, Portuguese (pt-BR) and Spanish (LATAM). / Skill de
+refinamento editorial para Claude Code / Codex. Transforma texto gerado por
+LLMs em prosa editorial de qualidade, preservando fatos, entidades e citações.
+Trilíngue: inglês, português (pt-BR) e espanhol (LATAM).
 
 ## How to use / Como usar
 
@@ -46,6 +46,8 @@ siga o pipeline de 9 etapas documentado em `SKILL.md`:
 
 ```bash
 python3 scripts/ere.py analyze arquivo.txt      # quality metrics / métricas de qualidade
+python3 scripts/ere.py analyze texto.txt es     # Spanish metrics (Fernández-Huerta) / métricas em espanhol
+python3 scripts/ere.py detect texto.txt        # language probe: pt-BR | es | en
 python3 scripts/ere.py diff original.txt refined.txt  # comparison / comparação
 python3 scripts/ere.py profile technical         # inspect profile / inspeciona perfil
 ```
@@ -56,11 +58,15 @@ classics' writing principles (Gopen & Swan, Strunk & White, Othon Garcia) in
 `references/writing-principles.md` — consult when refining structure, clarity,
 precision or argumentation. For Portuguese text, also consult
 `references/portuguese-writing-principles.md` (word order, pronoun placement,
-verb government, gerund, language vices).
+verb government, gerund, language vices). For Spanish text, consult
+`references/spanish-writing-principles.md` (punctuation, word order, gerund,
+ser/estar, dequeísmo, leísmo/loísmo, lexical precision, composition).
 
 Requires Python 3.10+ (stdlib apenas). Documento de arquitetura em
 `references/ERE.md`; catálogo de padrões de IA em `references/patterns.md`;
 princípios dos clássicos (Gopen & Swan, Strunk & White, Othon Garcia) em
 `references/writing-principles.md`. Para texto em português, consulte também
 `references/portuguese-writing-principles.md` (ordem de colocação, colocação
-pronominal, regência, gerúndio, vícios de linguagem).
+pronominal, regência, gerúndio, vícios de linguagem). Para texto em espanhol,
+consulte `references/spanish-writing-principles.md` (pontuação, ordem,
+gerúndio, ser/estar, dequeísmo, leísmo/loísmo, precisão lexical, composição).

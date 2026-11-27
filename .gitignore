@@ -4,3 +4,6 @@ __pycache__/
 
 # Local env (never commit real credentials)
 .env
+
+# Pacotes de distribuicao gerados (artefatos, nao fonte)
+*/releases/*.zip
