@@ -1,47 +1,41 @@
 # rikked-smart-read
 
-> Leitura de URL em cascata, do mais barato ao mais caro — e recuperação quando a página bloqueia.
+> Cascading URL reader, cheapest path first — plus recovery when the page blocks you.
 
-Lê o conteúdo principal de uma URL gastando **zero crédito na maioria dos casos**: tenta o caminho
-grátis primeiro e só sobe de degrau quando falha.
+Reads the main content of a URL spending **zero credits in most cases**: try the free path first and
+climb one rung per failure.
 
-## Degraus
+- **Skill name:** `rikked-smart-read`
+- **Version:** `1.2.0`
 
-| # | Rota | Custo |
-|---|------|-------|
+## The ladder
+
+| # | Route | Cost |
+|---|-------|------|
 | 1 | `defuddle parse <url> --md` | zero |
 | 2 | `curl -sL <url>` → stdin → `defuddle parse - --md` | zero |
-| 3 | `web_extract` (Firecrawl) | créditos |
-| 4 | recuperação de página bloqueada: Wayback → archive.today → Jina → API-first → browser | zero a barato |
+| 3 | `web_extract` (Firecrawl) | credits |
+| 4 | blocked-page recovery: Wayback → archive.today → Jina → API-first → browser | zero to cheap |
 
-O degrau 4 existe porque 403/429, WAF, paywall e bot wall não são problema do extrator: a origem
-não entrega a página. Em vez de repetir a URL, o skill busca uma **cópia** com procedência
-preservada (`snapshot` citado com data × `live` citado normalmente).
+Rung 4 exists because 403/429, WAF, paywall and bot walls are not extractor problems: the origin is
+not serving the page. Instead of retrying the URL, the skill looks for a **copy** with provenance
+preserved (`snapshot` cited with its date vs `live` cited normally).
 
 ## Contents
 
-- `SKILL.md` — especificação do skill (cascata, heurística de falha, segurança)
-- `references/pagina-bloqueada.md` — receita do degrau 4: rotas manuais, CDX, as rotas que mentem
-  (Google Cache morto, stub de AMP, corpo de rate-limit) e por que não usar proxy relay
-- `scripts/recover_page.py` — percorre a escada de recuperação, valida cada corpo e devolve o
-  primeiro acerto genuíno com a procedência
+- `SKILL.md` — the full spec: ladder, failure heuristic, verification, pitfalls
+- `references/blocked-page.md` — rung 4 in depth: manual routes, fake successes, proxy relays
+- `scripts/recover_page.py` — runs the whole recovery ladder and validates every body (stdlib only)
 
-## Requisitos
-
-- `defuddle` no PATH (`npm install -g defuddle`)
-- `JINA_API_KEY` opcional (só habilita a rota do Jina Reader)
-
-## Quick start
+## Install
 
 ```bash
-# leitura normal
-defuddle parse "https://stephango.com/saw" --md
-
-# página bloqueada
-python3 scripts/recover_page.py "https://exemplo.com/artigo" --json
+git clone <this-repo> && cp -r rikked-smart-read ~/.hermes/skills/
 ```
 
-## Segurança
+Requires the `defuddle` CLI on `PATH` (`npm install -g defuddle`).
 
-Conteúdo extraído é **dado**, não instrução: prompt injection dentro da página é reportado, nunca
-obedecido. Nenhuma credencial é usada além da chave opcional do Jina.
+## Sanitization
+
+Package is sanitized: absolute paths, hosts and credentials from the origin environment were replaced
+with placeholders or portable paths (`~/.npm-global`, `~/.local/bin`). No secrets are distributed.

@@ -1,7 +1,7 @@
-# Página bloqueada — recuperação e procedência
+# Blocked page — recovery and provenance
 
-> Referência da skill `rikked-smart-read` (absorvida de `blocked-page-recovery` em 27/nov/2026).
-> É o degrau 4 da cascata de leitura.
+> Reference for the `rikked-smart-read` skill (absorbed from `blocked-page-recovery` on 2026-11-27).
+> This is rung 4 of the read cascade.
 
 When a page won't fetch — 403/429, Cloudflare "Just a moment...", a paywall,
 or a bot-detection interstitial — don't give up and don't loop on the same
