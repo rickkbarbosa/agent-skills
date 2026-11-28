@@ -1,7 +1,12 @@
 {
-  "version": "2.0.0",
+  "version": "2.0.1",
   "date": "2026-11-27",
   "changelog": {
+    "2.0.1": [
+      "Example fixes after the 2.0.0 release: Calibre search keyword `author:` instead of `autor:` (the wrong field silently returned nothing)",
+      "Portuguese identifiers left inside code samples translated (`safe_key`, `groups`, `<wrong_id>`/`<right_id>`, `last_id_before_restore`, `ANTHOLOGY TITLE AUTHOR`)",
+      "Script inventory block and placeholder credentials in OPDS examples cleaned up; duplicated sentence removed from the dedup section"
+    ],
     "2.0.0": [
       "Language normalized to English across SKILL.md, all 31 references and the 5 scripts (headings, prose, code comments and user-facing messages)",
       "SKILL.md expanded from 523 to 1698 lines; 88 sections (was 36) covering the day-to-day operations learned in production",

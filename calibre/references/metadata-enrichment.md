@@ -96,7 +96,7 @@ def query_open_library(title, authors):
 ### Extractable fields
 | Field | JSON path | calibredb --field |
 |-------|-------------|-------------------|
-| Publisher | `doc["publisher"][0]` | `publisher:Nome` |
+| Publisher | `doc["publisher"][0]` | `publisher:Name` |
 | Year | `doc["first_publish_year"]` | `pubdate:2017-01-01` |
 | ISBN | `doc["isbn"][0]` | `isbn:9788543810553` |
 

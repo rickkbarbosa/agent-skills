@@ -40,7 +40,7 @@ cat /tmp/gbooks-progress.log | grep -oP 'OK \(\d+ bytes\)' | sort | uniq -c | so
 
 ### Remove incorrect ISBN
 ```sql
-DELETE FROM identifiers WHERE book = <id_errado> AND type = 'isbn';
+DELETE FROM identifiers WHERE book = <wrong_author_id> AND type = 'isbn';
 ```
 
 ### Remove incorrect cover

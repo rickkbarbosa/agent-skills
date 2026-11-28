@@ -1,7 +1,7 @@
 ---
 name: calibre-integration
 description: "Operate a Calibre-Web library: MCP/OPDS search, calibredb metadata writes, cover and duplicate audits, batch import and trash recovery"
-version: 2.0.0
+version: 2.0.1
 tags: [calibre, mcp, calibredb, books, metadata, casaos-library]
 metadata:
   hermes:
@@ -128,19 +128,19 @@ curl -s -m3 http://calibre-mcp:8085/ 2>&1
 cd <skill-dir>
 python3 scripts/calibre-cli.py \
   --url http://<GATEWAY_IP>:8083 \
-  --user admin --password <password> \
+  --user admin --password PASSWORD \
   search "Stephen King"
 
 # View a book's details by ID
 python3 scripts/calibre-cli.py \
   --url http://<GATEWAY_IP>:8083 \
-  --user admin --password <password> \
+  --user admin --password PASSWORD \
   details 7520
 
 # List shelves
 python3 scripts/calibre-cli.py \
   --url http://<GATEWAY_IP>:8083 \
-  --user admin --password <password> \
+  --user admin --password PASSWORD \
   shelves
 ```
 
@@ -184,7 +184,7 @@ ready:
 ```bash
 # ID from the database (a known title is safer than fuzzy search)
 DOCKER_HOST=unix:///var/run/docker.sock docker exec calibre-web \
-  sqlite3 /books/metadata.db "SELECT id,title FROM books WHERE title LIKE '%<trecho>%';"
+  sqlite3 /books/metadata.db "SELECT id,title FROM books WHERE title LIKE '%<excerpt>%';"
 
 # export (--library-path is required)
 DOCKER_HOST=unix:///var/run/docker.sock docker exec calibre-web \
@@ -374,7 +374,7 @@ Call them by name directly:
 
 ### Search Books
 ```
-search_books(query="autor:Asimov", limit=5)
+search_books(query="author:Asimov", limit=5)
 ```
 Search syntax: `title:`, `author:`, `tag:`, `series:`, or free text.
 
@@ -387,7 +387,7 @@ Returns: title, authors, publisher, language, formats, has_cover, tags.
 ### Shelves
 ```
 list_shelves()
-create_shelf(name="Favoritos", public=false)
+create_shelf(name="Favorites", public=false)
 get_shelf_contents(shelf_id=1)
 add_book_to_shelf(shelf_id=1, book_id=357)
 remove_book_from_shelf(shelf_id=1, book_id=357)
@@ -475,7 +475,7 @@ but `-s` (set password) works without that problem.
 | Syntax | Example | Works? |
 |:--------|:--------|:---------:|
 | **Colon** | `--field title:"A Espera de Um Milagre"` | ✅ Yes |
-| **Equals** | `--field title=A Espera de Um Milagre` | ❌ **No** — "is not a known field" |
+| **Equals** | `--field title=A Time to Kill` | ❌ **No** — "is not a known field" |
 
 **Always use `:` (colon)** between field and value, especially when the
 value contains spaces. The `=` syntax makes the calibredb parser interpret the
@@ -522,7 +522,7 @@ calibredb set_metadata <id> --field title=Complete Title
   import os, sqlite3
   conn = sqlite3.connect('/books/metadata.db')
   c = conn.cursor()
-  for bid in [LISTA_DE_IDS]:
+  for bid in [LIST_OF_IDS]:
       c.execute('UPDATE books SET has_cover = 0 WHERE id = ?', (bid,))
   conn.commit()
   conn.close()
@@ -665,10 +665,10 @@ calibredb set_metadata <id> --field title=Complete Title
 - **UNIQUE constraint on books_tags_link**: when migrating duplicate tags via
   SQLite, DELETE the existing links BEFORE the UPDATE:
   ```sql
-  DELETE FROM books_tags_link WHERE tag = <errada> AND book IN 
-    (SELECT book FROM books_tags_link WHERE tag = <certa>);
-  UPDATE books_tags_link SET tag = <certa> WHERE tag = <errada>;
-  DELETE FROM tags WHERE id = <errada>;
+  DELETE FROM books_tags_link WHERE tag = <wrong_id> AND book IN 
+    (SELECT book FROM books_tags_link WHERE tag = <right_id>);
+  UPDATE books_tags_link SET tag = <right_id> WHERE tag = <wrong_id>;
+  DELETE FROM tags WHERE id = <wrong_id>;
   ```
 - **`--field authors:` may fail with a UNIQUE constraint** — when the target
   author already exists in the `authors` table, calibredb tries to create a duplicate and
@@ -682,14 +682,14 @@ calibredb set_metadata <id> --field title=Complete Title
   -- BEFORE moving, remove existing UNIQUE (book, author) conflicts
   -- If the book is already linked to the correct author, the UPDATE would fail
   DELETE FROM books_authors_link
-  WHERE author = <id_errado>
-    AND book IN (SELECT book FROM books_authors_link WHERE author = <id_correto>);
+  WHERE author = <wrong_author_id>
+    AND book IN (SELECT book FROM books_authors_link WHERE author = <right_author_id>);
   
   -- 1. Move books from the duplicate author to the correct one
-  UPDATE books_authors_link SET author = <id_correto> WHERE author = <id_errado>;
+  UPDATE books_authors_link SET author = <right_author_id> WHERE author = <wrong_author_id>;
   
   -- 2. Delete the duplicate author (only works if no links are left)
-  DELETE FROM authors WHERE id = <id_errado>;
+  DELETE FROM authors WHERE id = <wrong_author_id>;
   ```
   ⚠️ Without the prior `DELETE`, the `UPDATE` fails with `UNIQUE constraint failed:
   books_authors_link.book, books_authors_link.author` if the book is already
@@ -846,8 +846,8 @@ UPDATE books_authors_link SET author = <target_author_id> WHERE book = <book_id>
 -- Use: calibredb set_metadata <id> --field authors:\"Author Name\"
 
 -- Create a new author and link it
-INSERT OR IGNORE INTO authors (name, sort) VALUES ('Nome Autor', 'Autor, Nome');
-UPDATE books_authors_link SET author = (SELECT id FROM authors WHERE name = 'Nome Autor') WHERE book = <book_id>;
+INSERT OR IGNORE INTO authors (name, sort) VALUES ('Author Name', 'Last, First');
+UPDATE books_authors_link SET author = (SELECT id FROM authors WHERE name = 'Author Name') WHERE book = <book_id>;
 
 -- Set ISBN
 INSERT OR REPLACE INTO identifiers (book, type, val) VALUES (<book_id>, 'isbn', '9781234567890');
@@ -1279,7 +1279,7 @@ associated file (empty `data` table).
 ```sql
 SELECT b.id, b.title FROM books b
 WHERE NOT EXISTS (SELECT 1 FROM data d WHERE d.book=b.id)
-  AND b.id > <ultimo_id_antes_do_restore>;
+  AND b.id > <last_id_before_restore>;
 ```
 
 **Fix**: remove the ghosts and check whether a good copy of the same
@@ -1301,7 +1301,7 @@ multiple directories with different names. Common patterns:
 | `George R. R. Martin` | `George R.R. Martin` | Merge |
 | `J. R. R. Tolkien` | `J.R.R Tolkien` / `J.R.R. Tolkien` | Merge |
 | `Arthur C. Clarke` | `Arthur C. Clark` | Merge (Clarke is correct) |
-| `Millar, Mark` | `Mark Millar` | Merge keeping the `Sobrenome, Nome` format |
+| `Millar, Mark` | `Mark Millar` | Merge keeping the `Last, First` format |
 
 ### Detecting author variants
 
@@ -1385,20 +1385,20 @@ of Torre Negra are treated as identical after the subtitle is stripped.
 
 ```python
 # Safe approach: FULL title + same author
-def chave_segura(titulo, autor):
-    t = titulo.lower().strip()
+def safe_key(title, author):
+    t = title.lower().strip()
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
     # Removes only numbers in parentheses at the END (ID suffix)
     t = re.sub(r"\s*\(\d+\)\s*$", "", t)
     # Does NOT remove subtitles! Does NOT remove punctuation!
-    a = autor.lower().strip()
+    a = author.lower().strip()
     return f"{t}|{a}"
 
 # Group by key -> if more than 1, they are REAL duplicates
 # Show the user before deleting
-for chave, items in grupos.items():
+for key, items in groups.items():
     if len(items) >= 2:
-        for lid, tit, aut in items:
+        for lid, title, author in items:
             score = get_metadata_score(lid)
         # Confirm with the user before removing!
 ```
@@ -1446,7 +1446,6 @@ for t, c in sorted(dups.items(), key=lambda x: -x[1]):
 📖 See `references/sqlite-metadata-ops.md` for the complete schema and more recipes.
 
 📖 See `references/audit-health-check.md` for the complete audit workflow: counts, duplicates (exact + normalized), ghosts (no format), empty files, missing ISBN/Tags, and author inconsistencies — with remote SSH and direct SQL support.
-recipes.
 
 ## Reading Books — Extracting Content and Producing a Summary
 
@@ -1593,9 +1592,9 @@ Credentials are resolved in this order: CLI flags → env vars → `.env` → de
 
 ```
 scripts/
-├── calibre-cli.py         ← Portable standalone (OPDS direto, Python stdlib)
-├── calibre-mcp.py          ← MCP via JSON-RPC (requer HTTP POST ao sidecar; sem suporte SSE)
-├── gbooks-cover-fix.py     ← Google Books capas + ISBN (SQLite), 1 worker, 2.5s delay
+├── calibre-cli.py          ← Portable standalone (direct OPDS, Python stdlib)
+├── calibre-mcp.py          ← MCP via JSON-RPC (HTTP POST to the sidecar; no SSE support)
+├── gbooks-cover-fix.py     ← Google Books covers + ISBN (SQLite), 1 worker, 2.5s delay
 ├── gbooks-429-retry.py     ← 429 retry: only processes IDs that were rate-limited
 └── gbooks-isbn-only.py     ← ISBN only (no cover), 3s delay, for post-coverage batches
 ```
@@ -1617,7 +1616,7 @@ Main enrichment script via Google Books. Lessons learned:
   In these cases, look up the cover of the **original anthology** on Open Library:
   ```bash
   # Search for the anthology that contains the short story
-  openlibrary.org/search.json?q=TITULO+DA+COLETANEA+AUTOR
+  openlibrary.org/search.json?q=ANTHOLOGY+TITLE+AUTHOR
   # Apply the anthology's cover to the individual short story
   ```
   Open Library's coverage for English-language anthologies is better than Google

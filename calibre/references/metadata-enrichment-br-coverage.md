@@ -17,7 +17,7 @@
   ```
 
 ### Open Library Search API
-- **Endpoint:** `https://openlibrary.org/search.json?q=intitle:"{titulo}"+inauthor:"{autor}"&limit=3`
+- **Endpoint:** `https://openlibrary.org/search.json?q=intitle:"{title}"+inauthor:"{author}"&limit=3`
 - **pt-BR coverage:** ~0% for Brazilian editions. Titles exist in the textual catalog, but with no ISBN or cover associated.
 - **International coverage:** ~30% find publisher/pubdate.
 

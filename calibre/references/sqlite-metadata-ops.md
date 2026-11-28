@@ -14,7 +14,7 @@ CREATE TABLE books (
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     pubdate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     series_index REAL DEFAULT 1.0,
-    author_sort TEXT,                   -- "Sobrenome, Nome"
+    author_sort TEXT,                   -- "Last, First"
     path TEXT NOT NULL DEFAULT "",       -- folder relative to the library: "Author/Book (id)"
     uuid TEXT,
     has_cover BOOL DEFAULT 0,

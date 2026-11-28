@@ -16,7 +16,7 @@ For 200+ books, running calibredb set_metadata one by one is **very slow**
 ### 1. Find untagged books by author
 
 ```sql
-SELECT a.name AS autor, GROUP_CONCAT(b.id) AS ids, COUNT(*) AS qtd
+SELECT a.name AS author, GROUP_CONCAT(b.id) AS ids, COUNT(*) AS count
 FROM books b
 JOIN books_authors_link bal ON b.id = bal.book
 JOIN authors a ON bal.author = a.id
@@ -81,12 +81,12 @@ Before applying new tags, merge variations that already exist:
 
 ```sql
 -- 1. Remove links where the book already has the right tag (avoids UNIQUE violation)
-DELETE FROM books_tags_link WHERE tag = <errada> AND book IN 
-  (SELECT book FROM books_tags_link WHERE tag = <certa>);
+DELETE FROM books_tags_link WHERE tag = <wrong_id> AND book IN 
+  (SELECT book FROM books_tags_link WHERE tag = <right_id>);
 -- 2. Migrate the remaining links
-UPDATE books_tags_link SET tag = <certa> WHERE tag = <errada>;
+UPDATE books_tags_link SET tag = <right_id> WHERE tag = <wrong_id>;
 -- 3. Delete the old tag
-DELETE FROM tags WHERE id = <errada>;
+DELETE FROM tags WHERE id = <wrong_id>;
 ```
 
 Examples of common merges:

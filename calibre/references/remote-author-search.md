@@ -24,7 +24,7 @@ rm -f /tmp/ssh-vault-key
 
 ## ⚠️ CRITICAL: `--search 'author:X'` does FUZZY MATCHING
 
-The `calibredb list --search 'author:Nome'` **does not filter by exact author**. It
+The `calibredb list --search 'author:Name'` **does not filter by exact author**. It
 returns any author whose name contains/approximates the searched term. Real case
 (session 2026-08): searching `author:Stephen King` returned **99 results**, of
 which:

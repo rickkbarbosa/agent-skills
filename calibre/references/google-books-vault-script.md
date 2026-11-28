@@ -10,7 +10,7 @@ a cover or without an ISBN. Runs from outside the calibre-web container (uses `d
 ## Architecture
 
 ```
-vault-resolver resolve google-books/apiKey → chave em RAM (nunca em disco)
+vault-resolver resolve google-books/apiKey → key in RAM (never on disk)
          │
          ▼
   Google Books API (/books/v1/volumes)
