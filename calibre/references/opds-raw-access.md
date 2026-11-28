@@ -87,7 +87,7 @@ With the real DB ID in hand:
 curl -s -u "$AUTH" "http://$GW:8083/opds/book/$DB_ID"
 
 # Via direct search (always works)
-curl -s -u "$AUTH" "http://$GW:8083/opds/search?query=$TITULO"
+curl -s -u "$AUTH" "http://$GW:8083/opds/search?query=$TITLE"
 ```
 
 Searching by title gives more information than the `/opds/book/{id}` endpoint

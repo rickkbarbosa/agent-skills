@@ -166,7 +166,7 @@ Option A — **Open Library API** (stable, headless):
 5. Coverage: ~30% (better for English books)
 
 Option B — **fetch-ebook-metadata** (native calibre, but unstable in headless):
-1. `fetch-ebook-metadata -t "Titulo" -a "Autor" --opf /tmp/meta.opf`
+1. `fetch-ebook-metadata -t "Title" -a "Author" --opf /tmp/meta.opf`
 2. `calibredb set_metadata <id> /tmp/meta.opf`
 3. See `references/metadata-enrichment.md` for details
 

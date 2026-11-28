@@ -55,7 +55,7 @@ POST to the received endpoint:
   "params": {
     "name": "search_books",
     "arguments": {
-      "query": "autor:Asimov",
+      "query": "author:Asimov",
       "limit": 5
     }
   }

@@ -84,7 +84,7 @@ for bid, path in c.fetchall():
         fixed += 1
 conn.commit()
 conn.close()
-print(f'{fixed} livros corrigidos (has_cover=1 -> 0)')
+print(f'{fixed} books fixed (has_cover=1 -> 0)')
 EOF
 ```
 

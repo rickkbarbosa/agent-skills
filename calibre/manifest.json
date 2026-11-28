@@ -1,6 +1,6 @@
 {
   "name": "calibre-integration",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Operate a Calibre-Web library end to end: MCP/OPDS search, calibredb metadata writes, cover and duplicate audits, batch import, ghost cleanup and .caltrash recovery. / Opera uma biblioteca Calibre-Web de ponta a ponta: busca via MCP/OPDS, escrita de metadados com calibredb, auditoria de capas e duplicatas, importação em lote, limpeza de fantasmas e recuperação do .caltrash.",
   "author": "Rickk Barbosa",
   "license": "MIT",

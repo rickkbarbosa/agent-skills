@@ -203,7 +203,7 @@ the end of the script), making recovery impossible.
 5. **Always show the decisions for review** before executing removal:
    ```python
    print("REVIEW: removing the following:")
-   for g in grupos:
+   for g in groups:
        print(f"  Keeping ID={g['keep']} | Removing IDs={g['remove']}")
    
    # Ask for confirmation

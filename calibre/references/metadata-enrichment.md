@@ -16,7 +16,7 @@ Qt WebEngine fails (no GPU/Vulkan) → only the `Google` plugin (direct HTTP) an
 | Flag | Function | Default |
 |------|--------|---------|
 | `-d N` / `--timeout N` | Timeout per book (s) | **30** |
-| `-p NOME` / `--plugin NOME` | Specific plugin (repeatable) | All |
+| `-p NAME` / `--plugin NAME` | Specific plugin (repeatable) | All |
 | `--opf CAMINHO` | Save the result as OPF | Text on screen |
 | `-c CAMINHO` | Download the cover to the file | Does not download |
 
@@ -38,7 +38,7 @@ uses direct HTTP and works, but can be slow.
 ### Applying
 ```bash
 # 1. Save OPF (with increased timeout)
-fetch-ebook-metadata -t "Titulo" -a "Autor" --opf /tmp/meta.opf -d 45
+fetch-ebook-metadata -t "Title" -a "Author" --opf /tmp/meta.opf -d 45
 
 # 2. Apply to the book
 calibredb set_metadata --with-library /books <id> /tmp/meta.opf

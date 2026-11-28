@@ -1,7 +1,7 @@
 ---
 name: calibre-integration
 description: "Operate a Calibre-Web library: MCP/OPDS search, calibredb metadata writes, cover and duplicate audits, batch import and trash recovery"
-version: 2.0.1
+version: 2.0.2
 tags: [calibre, mcp, calibredb, books, metadata, casaos-library]
 metadata:
   hermes:
@@ -1070,7 +1070,7 @@ identityfile ~/.ssh/id_rsa
 **Solution:** always use `-F /dev/null` to ignore the profile's config:
 
 ```bash
-ssh -F /dev/null -i /tmp/minha-chave user@host "comando"
+ssh -F /dev/null -i /tmp/my-key user@host "command"
 ```
 
 This makes SSH use only the default settings, ignoring any

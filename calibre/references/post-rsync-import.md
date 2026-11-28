@@ -187,9 +187,9 @@ for i, folder in enumerate(new_paths, 1):
         capture_output=True, text=True, timeout=10
     )
     files = [f for f in r.stdout.strip().split("\n") if f.strip()]
-    arquivos_livro = [f for f in arquivos
+    book_files = [f for f in files
                       if not re.search(r"\.(opf|jpg|jpeg|png|gif|db)$", f, re.I)]
-    if not arquivos_livro:
+    if not book_files:
         continue  # skips empty folders
 
     r2 = subprocess.run(
@@ -312,7 +312,7 @@ docker exec calibre-web sqlite3 /books/metadata.db '
   SELECT "TOTAL", COUNT(*) FROM books;
   SELECT "COM_CAPA", COUNT(*) FROM books WHERE has_cover=1;
   SELECT "GHOSTS", COUNT(*) FROM books b WHERE NOT EXISTS (SELECT 1 FROM data d WHERE d.book=b.id);
-  SELECT "AUTORES", COUNT(DISTINCT author_sort) FROM books;
+  SELECT "AUTHORS", COUNT(DISTINCT author_sort) FROM books;
 '
 ```
 

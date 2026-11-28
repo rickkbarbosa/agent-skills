@@ -14,7 +14,7 @@ vault-resolver resolve google-books/apiKey → key in RAM (never on disk)
          │
          ▼
   Google Books API (/books/v1/volumes)
-  query: intitle:{titulo}+inauthor:{autor}&langRestrict=pt
+  query: intitle:{title}+inauthor:{author}&langRestrict=pt
          │
          ├── imageLinks.thumbnail → download → validar bytes → docker cp → calibredb set_metadata --field cover:
          └── volumeInfo.industryIdentifiers → ISBN → SQLite INSERT OR REPLACE INTO identifiers

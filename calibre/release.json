@@ -1,7 +1,11 @@
 {
-  "version": "2.0.1",
+  "version": "2.0.2",
   "date": "2026-11-27",
   "changelog": {
+    "2.0.2": [
+      "Last Portuguese tokens removed from code samples: `minha-chave`, `usuario@SERVIDOR`, `arquivos_livro`, `$TITULO`, `{titulo}`/`{autor}`, `-t \"Titulo\" -a \"Autor\"`, `AUTORES`, `author:NOME AUTOR`, `autor:Asimov`, `for g in grupos`",
+      "Print message in the cover audit script now in English"
+    ],
     "2.0.1": [
       "Example fixes after the 2.0.0 release: Calibre search keyword `author:` instead of `autor:` (the wrong field silently returned nothing)",
       "Portuguese identifiers left inside code samples translated (`safe_key`, `groups`, `<wrong_id>`/`<right_id>`, `last_id_before_restore`, `ANTHOLOGY TITLE AUTHOR`)",

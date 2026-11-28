@@ -16,7 +16,7 @@ chmod 600 /tmp/ssh-vault-key
 # 2. List the author's books via calibredb in the remote container
 ssh -F /dev/null -i /tmp/ssh-vault-key -o StrictHostKeyChecking=no \
   <user>@<IP> "docker exec calibre-web sh -c \
-  \"calibredb list --library-path /books --search 'author:NOME AUTOR' --for-machine\""
+  \"calibredb list --library-path /books --search 'author:FULL NAME' --for-machine\""
 
 # 3. Clean up the key after use
 rm -f /tmp/ssh-vault-key

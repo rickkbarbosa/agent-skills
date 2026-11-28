@@ -28,7 +28,7 @@ operation (removing duplicates, migrating tags, etc.).
 When Calibre runs on another server, use SSH + docker exec:
 
 ```bash
-ssh -i /caminho/id_rsa usuario@SERVIDOR \
+ssh -i /path/to/id_rsa user@SERVER \
   "docker exec calibre-web COMANDO"
 ```
 
