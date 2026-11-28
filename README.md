@@ -111,6 +111,24 @@ Leitura de URL em cascata com recuperação de página bloqueada. Este skill per
 
 ---
 
+### 7. **Calibre Integration**
+Localização: `calibre/`
+
+Operar uma biblioteca **Calibre-Web** de ponta a ponta. Este skill permite:
+- Buscar e ler via MCP nativo (`search_books`, `get_book_details`, `list_shelves`) com fallback OPDS
+- Escrever metadata com `calibredb` (sintaxe de `--field`, `--library-path` obrigatório, `add_format`)
+- Auditar integridade: livros só-metadata, `author_sort` corrompido, capas ausentes ou quebradas
+- Detectar duplicatas com chave segura (sem destruir séries) e fazer a segunda passada pós-merge
+- Importar em lote, limpar fantasmas e recuperar livros do `.caltrash`
+- Enriquecer com Google Books/Open Library (ajuste de 503/429) e resolver credenciais no vault
+
+**Requisitos:** `python3`; acesso ao `docker` do host do Calibre-Web; `sqlite3` no container
+**Sistemas Operacionais:** Linux, macOS
+
+**Leia mais:** [calibre/SKILL.md](calibre/SKILL.md)
+
+---
+
 ## 🚀 Como Usar
 
 Cada skill é um pacote independente contendo:
@@ -166,6 +184,14 @@ openclaw-skills/
 │   ├── scripts/
 │   ├── docs/
 │   ├── examples/
+│   └── references/
+├── calibre/
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── manifest.json
+│   ├── release.json
+│   ├── .env.example
+│   ├── scripts/
 │   └── references/
 └── zabbix-connector/
     ├── SKILL.md
@@ -301,6 +327,24 @@ URL reading in a cascade, with blocked-page recovery. This skill allows you to:
 
 ---
 
+### 6. **Calibre Integration**
+Location: `calibre/`
+
+Operate a **Calibre-Web** library end to end. This skill lets you:
+- Search and read through native MCP tools (`search_books`, `get_book_details`, `list_shelves`) with an OPDS fallback
+- Write metadata with `calibredb` (`--field` syntax, mandatory `--library-path`, `add_format`)
+- Audit integrity: metadata-only books, corrupted `author_sort`, missing or broken covers
+- Detect duplicates with a safe key (never destroying series) and run the post-merge second pass
+- Import in batch, clean ghosts and recover books from `.caltrash`
+- Enrich with Google Books/Open Library (503/429 tuning) and resolve credentials from the vault
+
+**Requirements:** `python3`; `docker` access to the Calibre-Web host; `sqlite3` inside the container
+**Operating Systems:** Linux, macOS
+
+**Read more:** [calibre/SKILL.md](calibre/SKILL.md)
+
+---
+
 ## 🚀 How to Use
 
 Each skill is an independent package containing:
@@ -356,6 +400,14 @@ openclaw-skills/
 │   ├── scripts/
 │   ├── docs/
 │   ├── examples/
+│   └── references/
+├── calibre/
+│   ├── SKILL.md
+│   ├── README.md
+│   ├── manifest.json
+│   ├── release.json
+│   ├── .env.example
+│   ├── scripts/
 │   └── references/
 └── zabbix-connector/
     ├── SKILL.md

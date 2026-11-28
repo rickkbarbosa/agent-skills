@@ -33,12 +33,12 @@ Usage:
   python3 scripts/calibre-mcp.py details 129 --verbose
 
   # Custom endpoint
-  python3 scripts/calibre-mcp.py search "Asimov" --url http://192.168.1.100:8085
+  python3 scripts/calibre-mcp.py search "Asimov" --url http://<host>:8085
 
 Auth mode (for the MCP sidecar — via env or .env file):
   CALIBRE_WEB_URL=http://calibre-web:8083
   CALIBRE_WEB_USER=admin
-  CALIBRE_WEB_PASS=admin123
+  CALIBRE_WEB_PASS=<password>
   MCP_SERVER_URL=http://calibre-mcp:8085
 """
 
@@ -241,7 +241,7 @@ def main():
         if args.json:
             print(json.dumps({"book_id": args.book_id, "details": detail}, indent=2, ensure_ascii=False))
         else:
-            print(f"📖 Detalhes do livro ID {args.book_id}:")
+            print(f"📖 Book details ID {args.book_id}:")
             print(detail_text)
 
     elif args.command == "shelves":
@@ -254,9 +254,9 @@ def main():
             print(json.dumps(shelves, indent=2, ensure_ascii=False))
         else:
             if not shelves:
-                print("📂 Nenhuma prateleira encontrada")
+                print("📂 No shelves found")
                 return
-            print(f"📂 Prateleiras ({len(shelves)}):")
+            print(f"📂 Shelves ({len(shelves)}):")
             for s in shelves:
                 text = s.get("text", "") if isinstance(s, dict) else str(s)
                 print(f"  📁 {text}")
@@ -280,7 +280,7 @@ def main():
         if args.json:
             print(json.dumps(result, indent=2, ensure_ascii=False))
         else:
-            print(f"✅ Prateleira \"{args.name}\" criada")
+            print(f"✅ Shelf \"{args.name}\" created")
 
     elif args.command == "add-to-shelf":
         result = client.call_tool(
@@ -290,7 +290,7 @@ def main():
         if args.json:
             print(json.dumps(result, indent=2, ensure_ascii=False))
         else:
-            print(f"✅ Livro {args.book_id} added to shelf {args.shelf_id}")
+            print(f"✅ Book {args.book_id} added to shelf {args.shelf_id}")
 
     elif args.command == "remove-from-shelf":
         result = client.call_tool(
@@ -300,14 +300,14 @@ def main():
         if args.json:
             print(json.dumps(result, indent=2, ensure_ascii=False))
         else:
-            print(f"✅ Livro {args.book_id} removido da prateleira {args.shelf_id}")
+            print(f"✅ Book {args.book_id} removed from shelf {args.shelf_id}")
 
     elif args.command == "delete-shelf":
         result = client.call_tool("delete_shelf", {"shelf_id": args.shelf_id})
         if args.json:
             print(json.dumps(result, indent=2, ensure_ascii=False))
         else:
-            print(f"✅ Prateleira {args.shelf_id} deletada")
+            print(f"✅ Shelf {args.shelf_id} deleted")
 
     elif args.command == "audit":
         result = client.call_tool("list_books_missing", {"field": args.field})
@@ -315,7 +315,7 @@ def main():
         if args.json:
             print(json.dumps({"field": args.field, "books": books}, indent=2, ensure_ascii=False))
         else:
-            print(f"🔍 Livros sem campo \"{args.field}\":")
+            print(f"🔍 Books missing field \"{args.field}\":")
             for b in books if isinstance(books, list) else [books]:
                 text = b.get("text", "") if isinstance(b, dict) else str(b)
                 print(f"  ⚠️  {text}")

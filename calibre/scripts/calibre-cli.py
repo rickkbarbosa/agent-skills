@@ -35,7 +35,7 @@ Usage:
 Auth (.env file, env vars, or --user/--pass):
   CALIBRE_WEB_URL=http://calibre-web:8083
   CALIBRE_WEB_USER=admin
-  CALIBRE_WEB_PASS=admin123
+  CALIBRE_WEB_PASS=<password>
 """
 
 import argparse
@@ -399,7 +399,7 @@ def get_credentials(args) -> tuple[str, str, str]:
     """Resolve credentials: CLI flags > env vars > defaults."""
     url = args.url or os.environ.get("CALIBRE_WEB_URL", "http://calibre-web:8083")
     user = getattr(args, "user", None) or os.environ.get("CALIBRE_WEB_USER", "admin")
-    pwd = getattr(args, "password", None) or os.environ.get("CALIBRE_WEB_PASS", "admin123")
+    pwd = getattr(args, "password", None) or os.environ.get("CALIBRE_WEB_PASS", "<password>")
     return url, user, pwd
 
 
@@ -547,7 +547,7 @@ def main():
             print(f"💡 Or use calibredb (inside the container):")
             print(f"   docker exec calibre-web calibredb add /books/...  # not for shelf management")
         else:
-            print(f"✅ Livro {args.book_id} added to shelf {args.shelf_id}")
+            print(f"✅ Book {args.book_id} added to shelf {args.shelf_id}")
 
     elif args.command == "export":
         client.export_book(args.book_id)

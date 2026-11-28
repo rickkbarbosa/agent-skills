@@ -1,0 +1,74 @@
+{
+  "name": "calibre-integration",
+  "version": "2.0.0",
+  "description": "Operate a Calibre-Web library end to end: MCP/OPDS search, calibredb metadata writes, cover and duplicate audits, batch import, ghost cleanup and .caltrash recovery. / Opera uma biblioteca Calibre-Web de ponta a ponta: busca via MCP/OPDS, escrita de metadados com calibredb, auditoria de capas e duplicatas, importação em lote, limpeza de fantasmas e recuperação do .caltrash.",
+  "author": "Rickk Barbosa",
+  "license": "MIT",
+  "tags": ["calibre", "calibre-web", "mcp", "opds", "calibredb", "sqlite", "ebooks", "metadata", "library", "docker"],
+  "platforms": ["hermes", "openclaw", "generic"],
+  "requires": {
+    "bins": ["python3", "docker"],
+    "python": "3.10+"
+  },
+  "metadata": {
+    "hermes": {
+      "category": "devops",
+      "related_skills": ["casaos-library", "media-content-pipeline", "vault-resolver"],
+      "requires_toolsets": ["terminal"]
+    },
+    "openclaw": {
+      "os": ["linux", "darwin"],
+      "requires": {
+        "bins": ["python3"],
+        "optional_bins": ["mcporter", "curl", "sqlite3"]
+      },
+      "install": {
+        "pip": null
+      }
+    }
+  },
+  "files": {
+    "skill": "SKILL.md",
+    "scripts": [
+      "scripts/calibre-cli.py",
+      "scripts/calibre-mcp.py",
+      "scripts/gbooks-cover-fix.py",
+      "scripts/gbooks-429-retry.py",
+      "scripts/gbooks-isbn-only.py"
+    ],
+    "references": [
+      "references/audit-health-check.md",
+      "references/background-exec-lifecycle.md",
+      "references/container-health-check.md",
+      "references/cover-audit.md",
+      "references/cover-management.md",
+      "references/dedup-pitfall-series-normalization.md",
+      "references/docker-api-exec-pattern.md",
+      "references/duplicate-detection-recipe.md",
+      "references/file-retrieval-patterns.md",
+      "references/gbooks-cover-mismatch.md",
+      "references/google-books-remote-ssh.md",
+      "references/google-books-vault-script.md",
+      "references/hermes-redaction-and-remote-enrichment.md",
+      "references/kavita-integration.md",
+      "references/mcp-protocol-format.md",
+      "references/mcp-sse-client-pattern.md",
+      "references/metadata-cleanup-workflow.md",
+      "references/metadata-enrichment.md",
+      "references/metadata-enrichment-br-coverage.md",
+      "references/opds-raw-access.md",
+      "references/pdf-text-extraction.md",
+      "references/post-rsync-import.md",
+      "references/reader-formats.md",
+      "references/remote-author-search.md",
+      "references/remote-troubleshooting.md",
+      "references/report-pdf-generation.md",
+      "references/single-book-ingest.md",
+      "references/speechify-integration.md",
+      "references/sqlite-metadata-ops.md",
+      "references/tag-application-workflow.md",
+      "references/trash-recovery-and-merge.md"
+    ]
+  },
+  "entrypoint": "SKILL.md"
+}

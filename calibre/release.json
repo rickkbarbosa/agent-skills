@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "date": "2026-11-27",
+  "changelog": {
+    "2.0.0": [
+      "Language normalized to English across SKILL.md, all 31 references and the 5 scripts (headings, prose, code comments and user-facing messages)",
+      "SKILL.md expanded from 523 to 1701 lines; 88 sections (was 36) covering the day-to-day operations learned in production",
+      "New: pre-flight container check (does calibre-web exist / run?) with manual `docker run` recovery when there is no compose CLI",
+      "New: Calibre-Web admin password reset via `cps.py -s`, including the password-validation rules the UI enforces",
+      "New: `calibredb --field` syntax (colon, not equals), mandatory `--library-path`, and the write-lock behaviour of the SQLite escape hatch",
+      "New: the `title_sort` trigger — why `UPDATE books` fails through the sqlite3 CLI and which tables are safe to touch directly",
+      "New: ISBN lives in `identifiers`, not in `books`; cover flags can be set without a cover file on disk",
+      "New: single-book ingest recipe (add → metadata → chown, `add_format` for a second format, OPF vs database drift)",
+      "New: PermissionError on convert tasks traced to the book directory being owned by root, not to the file",
+      "New: Google Books 503/429 tuning (1 worker, 2.5s delay, backoff) and the measured outcome of a 440-book run",
+      "New: integrity audits — metadata-only books, corrupted author_sort, cross-server comparison of two libraries",
+      "New: duplicate detection without destroying series (the 181-book incident), safe dedup key, post-merge second pass",
+      "New: `.caltrash` recovery, author-directory merge, ghost entries created by batch `calibredb add`",
+      "New: 31 references (was 0) — covers, tags, SQLite ops, enrichment, Kavita, Speechify, PDF reports, remote SSH troubleshooting",
+      "Scripts: added `gbooks-cover-fix.py`, `gbooks-429-retry.py` and `gbooks-isbn-only.py`; the vault resolver is now resolved from PATH instead of a hardcoded absolute path",
+      "Sanitized for publication: internal IPs, hostnames, SSH user, default credentials and absolute local paths replaced with placeholders"
+    ],
+    "1.8.0": [
+      "Initial public release: MCP tools for search/shelves, OPDS fallback, calibredb commands, book extraction and reading workflow"
+    ]
+  }
+}
