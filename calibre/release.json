@@ -4,7 +4,7 @@
   "changelog": {
     "2.0.0": [
       "Language normalized to English across SKILL.md, all 31 references and the 5 scripts (headings, prose, code comments and user-facing messages)",
-      "SKILL.md expanded from 523 to 1701 lines; 88 sections (was 36) covering the day-to-day operations learned in production",
+      "SKILL.md expanded from 523 to 1698 lines; 88 sections (was 36) covering the day-to-day operations learned in production",
       "New: pre-flight container check (does calibre-web exist / run?) with manual `docker run` recovery when there is no compose CLI",
       "New: Calibre-Web admin password reset via `cps.py -s`, including the password-validation rules the UI enforces",
       "New: `calibredb --field` syntax (colon, not equals), mandatory `--library-path`, and the write-lock behaviour of the SQLite escape hatch",
